@@ -3,7 +3,8 @@
 本目录基于官方 [FtcRobotController](https://github.com/FIRST-Tech-Challenge/FtcRobotController) 的 **FTC SDK 12.0.0** 模板。队伍代码全部在 `TeamCode/` 下；上层 `FtcRobotController/` 模块是官方 SDK，**不要修改**。官方原始 README / release notes 保留在 [SDK-UPSTREAM-README.md](SDK-UPSTREAM-README.md)。
 
 > 当前代码状态、已经上机验证了什么、哪些还是假设，统一看 [reports/STATUS.md](reports/STATUS.md)。  
-> 本页偏“怎么编译和代码结构”，硬件/控制细节见 [docs/技术档案.md](../docs/技术档案.md)。
+> 本页偏“怎么编译和代码结构”，硬件/控制细节见 [docs/技术档案.md](../docs/技术档案.md)。  
+> **想从零系统学这套代码**：回到项目根目录读 [LEARN.md](../LEARN.md)（12 章课程，以本目录的程序为教材）。
 
 ## 快速构建
 

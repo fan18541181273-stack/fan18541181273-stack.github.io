@@ -16,6 +16,7 @@
 20106 在 FIRST Tech Challenge 2026–27 赛季的开源机器人项目：官方 FTC SDK 12.0.0 上的 Java 代码、工程记录、飞轮调参与自动整定报告、技术研究，以及 APEX POLLINATOR 宣传片创意包。
 
 - **项目网页**：<https://fan18541181273-stack.github.io/ftc-20106/>
+- **从零开始学**：[ftc-20106/LEARN.md](ftc-20106/LEARN.md) —— 12 章课程，以本仓库真实程序为教材
 - **项目总览**：[ftc-20106/README.md](ftc-20106/README.md)
 - **阅读指引**：[ftc-20106/READING-GUIDE.md](ftc-20106/READING-GUIDE.md)
 - **代码**：[ftc-20106/FtcRobotController/](ftc-20106/FtcRobotController/)

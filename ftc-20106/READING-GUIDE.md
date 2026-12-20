@@ -3,6 +3,8 @@
 > 先看这一页，再按你的时间或角色挑文件。  
 > 最后整理：2026-12-20。当前事实以 **2026-12-17 的 [STATUS.md](FtcRobotController/reports/STATUS.md)** 为代码/实验状态的最高优先级。
 
+> **零基础学习者先看这里**：本页是“仓库导航”；真正的课程在 **[LEARN.md](LEARN.md)**。它从 FTC 控制系统的组成、OpMode 生命周期和最少 Java 语法讲起，再逐章拆解 `Robot`、`gogogo`、子系统、飞轮控制、自动、Dashboard 与视觉研究。读完 [第 1 章](learn/01-FTC程序全景与运行原理.md) 和 [第 2 章](learn/02-读懂我们的比赛程序-gogogo与Robot.md)，再回到本页按角色查资料。
+
 ## 先记住三件事
 
 1. **“写完了”不等于“跑通了”。** 代码、参数、上机验证是三种不同状态；`STATUS.md` 会逐项标注。
@@ -42,7 +44,8 @@
 
 | 你是… | 先看 | 再看 |
 |---|---|---|
-| **队长 / 教练 / 评委** | [README](README.md) 的“核心成果” → [STATUS.md](FtcRobotController/reports/STATUS.md) | [工程笔记（历史）](docs/history/工程笔记-2026-12-08.md) → [PID 报告](docs/PID自动整定报告.md) → [宣传片创意](creative/00_START_HERE.md) |
+| **零基础新队员 / 没有 FTC 基础** | [LEARN.md](LEARN.md) → [第 1 章](learn/01-FTC程序全景与运行原理.md) → [第 2 章](learn/02-读懂我们的比赛程序-gogogo与Robot.md) | 按 [四周路线](learn/11-练习测验与四周路线.md) 学第 3–10 章；需要时再查本页 |
+| **队长 / 教练 / 导师** | [LEARN.md](LEARN.md) 的学习地图 → [第 11 章·四周路线](learn/11-练习测验与四周路线.md) | [README](README.md) 的“核心成果” → [STATUS.md](FtcRobotController/reports/STATUS.md) → [工程笔记（历史）](docs/history/工程笔记-2026-12-08.md) |
 | **新队员 / 第一次接触本仓库** | 本页“只有 5 分钟” + [技术档案](docs/技术档案.md) | [代码说明](FtcRobotController/README.md) → 挑一个 OpMode 看源码 → 跟一次部署 |
 | **机器人程序员** | [代码说明](FtcRobotController/README.md) → [技术档案](docs/技术档案.md) → [STATUS.md](FtcRobotController/reports/STATUS.md) | [gogogo.java](FtcRobotController/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/TeleOp/gogogo.java) → 各子系统 → [AutoPath.java](FtcRobotController/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/AutoPath.java) |
 | **调参 / 控制方向** | [tuning.md](FtcRobotController/reports/tuning.md) → [shooter-plan.md](FtcRobotController/reports/shooter-plan.md) → [shooter-tuning-guide.md](FtcRobotController/reports/shooter-tuning-guide.md) | [2026-12-16 日志](FtcRobotController/reports/log/2026-12-16.md) → [PID 报告](docs/PID自动整定报告.md) → [tools/tuner](FtcRobotController/tools/tuner/README.md) |
@@ -57,6 +60,7 @@
 
 | 文档 | 日期 | 用途 | 状态 |
 |---|---|---|---|
+| [LEARN.md](LEARN.md) + [learn/](learn/) | 12-20 新增 | 以本仓库真实程序为教材的 12 章课程、四周路线和练习 | **学习主线**；基于 12-17 状态 |
 | [STATUS.md](FtcRobotController/reports/STATUS.md) | 12-17 | 当前代码/硬件/部署/未验证项 | **当前权威** |
 | [tuning.md](FtcRobotController/reports/tuning.md) | 12-16 | 所有上机调参数据 | **当前权威**（按程序区分） |
 | [shooter-plan.md](FtcRobotController/reports/shooter-plan.md) / [shooter-tuning-guide.md](FtcRobotController/reports/shooter-tuning-guide.md) | 12-16 | 飞轮 kS/kV/电压/位置任务的清单与操作指南 | 当前任务 |
@@ -82,11 +86,13 @@
 - `archive/code/`：合并前后与旧程序的快照，可能有重复或冲突的命名。
 - `research/vision/`、`research/aim/` 的所有长文都从正文开始硬啃：先看各自的 README 和“结论/推荐阅读路径”。
 - `research/mechanical/` 的原始数据目录：本仓库未收录其原始素材，正文和 `tools/` 才是可读部分。
+- `research/_notes/`、`research/daily/`：原始调研笔记和每日情报，未润色、时效性强，不是入门教材。
+- `creative/`、`team/CNSHQ3/`：宣传片创意与其他队伍情报，不属于 FTC 编程学习主线；有兴趣再读。
 - `docs/history/CLAUDE-旧协作约定.md`：当时给 AI 会话的约定，文件结构后来发生了变化；当前开发约定看 [技术档案](docs/技术档案.md) 和 [代码说明](FtcRobotController/README.md)。
 
 ---
 
 ## 快速链接
 
-- [代码总入口](FtcRobotController/README.md) ｜ [研究总入口](research/README.md) ｜ [PID 报告](docs/PID自动整定报告.md) ｜ [创意总入口](creative/00_START_HERE.md)
+- [零基础课程入口](LEARN.md) ｜ [一页速查卡](learn/13-一页速查卡与代码地图.md) ｜ [代码总入口](FtcRobotController/README.md) ｜ [研究总入口](research/README.md) ｜ [PID 报告](docs/PID自动整定报告.md) ｜ [创意总入口](creative/00_START_HERE.md)
 - [文档索引](docs/README.md) ｜ [开源说明](docs/开源说明.md) ｜ [第三方归属](NOTICE.md)

@@ -8,7 +8,21 @@
 
 > **已开源**：队伍代码 MIT，文档/研究 CC BY 4.0；照片与视频保留所有权利。  
 > GitHub：[ftc-20106](https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/tree/main/ftc-20106)｜网页入口：[fan18541181273-stack.github.io/ftc-20106](https://fan18541181273-stack.github.io/ftc-20106/)  
-> 发布范围、脱敏与第三方素材说明见 [docs/开源说明.md](docs/开源说明.md)；想快速开始阅读，直接看 [READING-GUIDE.md](READING-GUIDE.md)。
+> 发布范围、脱敏与第三方素材说明见 [docs/开源说明.md](docs/开源说明.md)；想了解项目全貌看 [READING-GUIDE.md](READING-GUIDE.md)，想从零按课程学习看 [LEARN.md](LEARN.md)。
+
+---
+
+## 从零开始学
+
+> **从零到 20106：FTC 机器人程序深度学习** —— 一套 12 章的课程，从 OpMode 生命周期到飞轮控制、自动、Dashboard 和视觉研究，**全部以本仓库的真实程序为教材**。
+
+- **课程入口**：[LEARN.md](LEARN.md)
+- **第一课**：[第 1 章 · FTC 程序全景与运行原理](learn/01-FTC程序全景与运行原理.md)
+- **四周路线与练习**：[第 11 章](learn/11-练习测验与四周路线.md)
+- **只想看风险**：[第 10 章 · 已知不足、风险与下一步](learn/10-已知不足风险与下一步.md)
+- **只想查表**：[附录 A · 一页速查卡与代码地图](learn/13-一页速查卡与代码地图.md)
+
+完全不会 FTC 可以读；没有机器人也能完成大部分阅读和离线练习。不需要先学完整个 Java，第 1 章会补足读懂本仓库所需的语法。
 
 ---
 
@@ -47,6 +61,7 @@
 
 | 目录 | 内容 | 从这里进 |
 |---|---|---|
+| `LEARN.md` + `learn/` | **以本仓库为教材的 12 章 FTC 程序深度学习课程 + 速查附录**：生命周期、架构、底盘、机构、飞轮、自动、Dashboard、工程、视觉与练习 | [开始学习](LEARN.md) · [课程地图](LEARN.md#课程地图) · [速查卡](learn/13-一页速查卡与代码地图.md) |
 | `FtcRobotController/` | 完整可编译的 Android Studio 工程（官方 SDK 12.0.0 + 队伍 `TeamCode`），含实验看板、日志、调参记录、部署与整定工具 | [代码说明](FtcRobotController/README.md) · [当前状态](FtcRobotController/reports/STATUS.md) |
 | `research/` | 编程研究总报告、视觉专项、移动自瞄、机械逆向、每日情报与调研笔记 | [研究资料库](research/README.md) |
 | `docs/` | 技术档案、PID 自动整定报告（Markdown + Word 原稿 + 配图）、工具环境、历史快照 | [文档索引](docs/README.md) · [技术档案](docs/技术档案.md) · [PID 报告](docs/PID自动整定报告.md) |
@@ -59,13 +74,14 @@
 
 ---
 
-## 最值得先看的 5 个文件
+## 最值得先看的 6 个文件
 
-1. **[STATUS.md](FtcRobotController/reports/STATUS.md)** — 当前代码、硬件、部署版本与“未验证项”的唯一权威看板（12-17）。
-2. **[ShooterSubsystem.java](FtcRobotController/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/ShooterSubsystem.java)** — 生产飞轮控制律：`kS + kV·target + kP·error`，并按 `V_REF/V_bus` 做电压补偿。
-3. **[2026-12-16 实验日志](FtcRobotController/reports/log/2026-12-16.md)** — 从读旧会话、改控制律、扫点到把参数写回默认值并部署的完整过程。
-4. **[FTC-编程研究总报告.md](research/FTC-编程研究总报告.md)** — 规则、框架、自动、视觉、控制、流程、案例与路线的总入口。
-5. **[creative/00_START_HERE.md](creative/00_START_HERE.md)** — “STILL. 3,500 RPM.” / “F1 ON A GYM FLOOR” 等四条宣传片方案。
+1. **[LEARN.md](LEARN.md)** — 零基础也能进入的 12 章深度学习课程，以本仓库真实代码为教材；不知道从哪里开始就先看它。
+2. **[STATUS.md](FtcRobotController/reports/STATUS.md)** — 当前代码、硬件、部署版本与“未验证项”的唯一权威看板（12-17）。
+3. **[ShooterSubsystem.java](FtcRobotController/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/ShooterSubsystem.java)** — 生产飞轮控制律：`kS + kV·target + kP·error`，并按 `V_REF/V_bus` 做电压补偿。
+4. **[2026-12-16 实验日志](FtcRobotController/reports/log/2026-12-16.md)** — 从读旧会话、改控制律、扫点到把参数写回默认值并部署的完整过程。
+5. **[FTC-编程研究总报告.md](research/FTC-编程研究总报告.md)** — 规则、框架、自动、视觉、控制、流程、案例与路线的总入口。
+6. **[creative/00_START_HERE.md](creative/00_START_HERE.md)** — “STILL. 3,500 RPM.” / “F1 ON A GYM FLOOR” 等四条宣传片方案。
 
 ---
 
@@ -97,6 +113,10 @@
 ### 4. 宣传片创意
 
 `creative/` 是给 20106 / HDKWA 的 BIOBUZZ 宣传片方案包：4 条剪法、逐拍表、补拍清单、剪映执行手册、中英字幕、海报与 213 条可筛选的视频/音乐/音效/字体资源。核心概念是 **“不要把它拍成车，把它拍成蜂巢里的 F1”**。
+
+### 5. 把程序变成教材
+
+[LEARN.md](LEARN.md) 把上面这些代码、数据和失败整理成 12 章课程：先讲 FTC 程序如何运行，再读 `Robot` 和 `gogogo`，接着拆底盘、机构、飞轮、自动、Dashboard 和视觉研究，最后用四周路线、练习和测验检查自己是否真的学会。每章都链接到本仓库的源码与实验记录，不用再去找“另外一个玩具示例”。
 
 ---
 
@@ -135,7 +155,7 @@ cd FtcRobotController
 ## 开源与许可证
 
 - 已发布到 [GitHub 仓库](https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/tree/main/ftc-20106) 和 [项目网页](https://fan18541181273-stack.github.io/ftc-20106/)。
-- 队伍代码与脚本：**MIT**（[LICENSE](LICENSE)）；文档、研究与创意文本：**CC BY 4.0**（[LICENSE-CONTENT](LICENSE-CONTENT)）；照片和视频保留所有权利。
+- 队伍代码与脚本：**MIT**（[LICENSE](LICENSE)）；文档、研究与创意文本（含 [LEARN.md](LEARN.md) 和 `learn/` 课程）：**CC BY 4.0**（[LICENSE-CONTENT](LICENSE-CONTENT)）；照片和视频保留所有权利。
 - 官方 SDK 保留其 **BSD-3-Clause-Clear** 许可证（[FtcRobotController/LICENSE](FtcRobotController/LICENSE)）；第三方归属见 [NOTICE.md](NOTICE.md)。
 - 未纳入：约 1 GB 的第三方工具、APK 与构建缓存、机械研究的约 140 MB 第三方原始素材、私人邮件配置和设备日志。详情见 [docs/开源说明.md](docs/开源说明.md)。
 - 机器人代码最后一次已知成功编译是 2026-12-17；发布时受环境限制没有重跑 Gradle，欢迎按 [代码说明](FtcRobotController/README.md) 本地验证。
