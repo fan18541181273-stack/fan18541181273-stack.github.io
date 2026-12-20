@@ -1,0 +1,648 @@
+﻿# javap 原始输出：BIOBUZZ 簇定义（F5 簇名 / F6 簇成员偏移）的可复现证据
+# 来源：Vision-12.0.0.aar -> classes.jar
+# 命令：javap -p -c -constants -classpath classes.jar org.firstinspires.ftc.vision.apriltag.AprilTagGameDatabase
+# 抓取：2026-12-03（lead 独立复现，关闭 review 的 P0-4）
+Compiled from "AprilTagGameDatabase.java"
+public class org.firstinspires.ftc.vision.apriltag.AprilTagGameDatabase {
+  public org.firstinspires.ftc.vision.apriltag.AprilTagGameDatabase();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static org.firstinspires.ftc.vision.apriltag.AprilTagLibrary getCurrentGameTagLibrary();
+    Code:
+       0: new           #7                  // class org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder
+       3: dup
+       4: invokespecial #9                  // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder."<init>":()V
+       7: invokestatic  #10                 // Method getSampleTagLibrary:()Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary;
+      10: invokevirtual #16                 // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.addLibrary:(Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary;)Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder;
+      13: invokestatic  #20                 // Method getBioBuzzTagLibrary:()Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary;
+      16: invokevirtual #16                 // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.addLibrary:(Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary;)Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder;
+      19: invokevirtual #23                 // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.build:()Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary;
+      22: areturn
+
+  public static org.firstinspires.ftc.vision.apriltag.AprilTagLibrary getCenterStageTagLibrary();
+    Code:
+       0: new           #7                  // class org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder
+       3: dup
+       4: invokespecial #9                  // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder."<init>":()V
+       7: iconst_1
+       8: ldc           #26                 // String BlueAllianceLeft
+      10: ldc2_w        #28                 // double 2.0d
+      13: new           #30                 // class org/firstinspires/ftc/robotcore/external/matrices/VectorF
+      16: dup
+      17: ldc           #32                 // float 60.25f
+      19: ldc           #33                 // float 41.41f
+      21: ldc           #34                 // float 4.0f
+      23: invokespecial #35                 // Method org/firstinspires/ftc/robotcore/external/matrices/VectorF."<init>":(FFF)V
+      26: getstatic     #38                 // Field org/firstinspires/ftc/robotcore/external/navigation/DistanceUnit.INCH:Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;
+      29: new           #44                 // class org/firstinspires/ftc/robotcore/external/navigation/Quaternion
+      32: dup
+      33: ldc           #46                 // float 0.3535534f
+      35: ldc           #47                 // float -0.6123724f
+      37: ldc           #48                 // float 0.6123724f
+      39: ldc           #49                 // float -0.3535534f
+      41: lconst_0
+      42: invokespecial #50                 // Method org/firstinspires/ftc/robotcore/external/navigation/Quaternion."<init>":(FFFFJ)V
+      45: invokevirtual #53                 // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.addTag:(ILjava/lang/String;DLorg/firstinspires/ftc/robotcore/external/matrices/VectorF;Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;Lorg/firstinspires/ftc/robotcore/external/navigation/Quaternion;)Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder;
+      48: iconst_2
+      49: ldc           #57                 // String BlueAllianceCenter
+      51: ldc2_w        #28                 // double 2.0d
+      54: new           #30                 // class org/firstinspires/ftc/robotcore/external/matrices/VectorF
+      57: dup
+      58: ldc           #32                 // float 60.25f
+      60: ldc           #59                 // float 35.41f
+      62: ldc           #34                 // float 4.0f
+      64: invokespecial #35                 // Method org/firstinspires/ftc/robotcore/external/matrices/VectorF."<init>":(FFF)V
+      67: getstatic     #38                 // Field org/firstinspires/ftc/robotcore/external/navigation/DistanceUnit.INCH:Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;
+      70: new           #44                 // class org/firstinspires/ftc/robotcore/external/navigation/Quaternion
+      73: dup
+      74: ldc           #46                 // float 0.3535534f
+      76: ldc           #47                 // float -0.6123724f
+      78: ldc           #48                 // float 0.6123724f
+      80: ldc           #49                 // float -0.3535534f
+      82: lconst_0
+      83: invokespecial #50                 // Method org/firstinspires/ftc/robotcore/external/navigation/Quaternion."<init>":(FFFFJ)V
+      86: invokevirtual #53                 // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.addTag:(ILjava/lang/String;DLorg/firstinspires/ftc/robotcore/external/matrices/VectorF;Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;Lorg/firstinspires/ftc/robotcore/external/navigation/Quaternion;)Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder;
+      89: iconst_3
+      90: ldc           #60                 // String BlueAllianceRight
+      92: ldc2_w        #28                 // double 2.0d
+      95: new           #30                 // class org/firstinspires/ftc/robotcore/external/matrices/VectorF
+      98: dup
+      99: ldc           #32                 // float 60.25f
+     101: ldc           #62                 // float 29.41f
+     103: ldc           #34                 // float 4.0f
+     105: invokespecial #35                 // Method org/firstinspires/ftc/robotcore/external/matrices/VectorF."<init>":(FFF)V
+     108: getstatic     #38                 // Field org/firstinspires/ftc/robotcore/external/navigation/DistanceUnit.INCH:Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;
+     111: new           #44                 // class org/firstinspires/ftc/robotcore/external/navigation/Quaternion
+     114: dup
+     115: ldc           #46                 // float 0.3535534f
+     117: ldc           #47                 // float -0.6123724f
+     119: ldc           #48                 // float 0.6123724f
+     121: ldc           #49                 // float -0.3535534f
+     123: lconst_0
+     124: invokespecial #50                 // Method org/firstinspires/ftc/robotcore/external/navigation/Quaternion."<init>":(FFFFJ)V
+     127: invokevirtual #53                 // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.addTag:(ILjava/lang/String;DLorg/firstinspires/ftc/robotcore/external/matrices/VectorF;Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;Lorg/firstinspires/ftc/robotcore/external/navigation/Quaternion;)Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder;
+     130: iconst_4
+     131: ldc           #63                 // String RedAllianceLeft
+     133: ldc2_w        #28                 // double 2.0d
+     136: new           #30                 // class org/firstinspires/ftc/robotcore/external/matrices/VectorF
+     139: dup
+     140: ldc           #32                 // float 60.25f
+     142: ldc           #65                 // float -29.41f
+     144: ldc           #34                 // float 4.0f
+     146: invokespecial #35                 // Method org/firstinspires/ftc/robotcore/external/matrices/VectorF."<init>":(FFF)V
+     149: getstatic     #38                 // Field org/firstinspires/ftc/robotcore/external/navigation/DistanceUnit.INCH:Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;
+     152: new           #44                 // class org/firstinspires/ftc/robotcore/external/navigation/Quaternion
+     155: dup
+     156: ldc           #46                 // float 0.3535534f
+     158: ldc           #47                 // float -0.6123724f
+     160: ldc           #48                 // float 0.6123724f
+     162: ldc           #49                 // float -0.3535534f
+     164: lconst_0
+     165: invokespecial #50                 // Method org/firstinspires/ftc/robotcore/external/navigation/Quaternion."<init>":(FFFFJ)V
+     168: invokevirtual #53                 // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.addTag:(ILjava/lang/String;DLorg/firstinspires/ftc/robotcore/external/matrices/VectorF;Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;Lorg/firstinspires/ftc/robotcore/external/navigation/Quaternion;)Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder;
+     171: iconst_5
+     172: ldc           #66                 // String RedAllianceCenter
+     174: ldc2_w        #28                 // double 2.0d
+     177: new           #30                 // class org/firstinspires/ftc/robotcore/external/matrices/VectorF
+     180: dup
+     181: ldc           #32                 // float 60.25f
+     183: ldc           #68                 // float -35.41f
+     185: ldc           #34                 // float 4.0f
+     187: invokespecial #35                 // Method org/firstinspires/ftc/robotcore/external/matrices/VectorF."<init>":(FFF)V
+     190: getstatic     #38                 // Field org/firstinspires/ftc/robotcore/external/navigation/DistanceUnit.INCH:Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;
+     193: new           #44                 // class org/firstinspires/ftc/robotcore/external/navigation/Quaternion
+     196: dup
+     197: ldc           #46                 // float 0.3535534f
+     199: ldc           #47                 // float -0.6123724f
+     201: ldc           #48                 // float 0.6123724f
+     203: ldc           #49                 // float -0.3535534f
+     205: lconst_0
+     206: invokespecial #50                 // Method org/firstinspires/ftc/robotcore/external/navigation/Quaternion."<init>":(FFFFJ)V
+     209: invokevirtual #53                 // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.addTag:(ILjava/lang/String;DLorg/firstinspires/ftc/robotcore/external/matrices/VectorF;Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;Lorg/firstinspires/ftc/robotcore/external/navigation/Quaternion;)Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder;
+     212: bipush        6
+     214: ldc           #69                 // String RedAllianceRight
+     216: ldc2_w        #28                 // double 2.0d
+     219: new           #30                 // class org/firstinspires/ftc/robotcore/external/matrices/VectorF
+     222: dup
+     223: ldc           #32                 // float 60.25f
+     225: ldc           #71                 // float -41.41f
+     227: ldc           #34                 // float 4.0f
+     229: invokespecial #35                 // Method org/firstinspires/ftc/robotcore/external/matrices/VectorF."<init>":(FFF)V
+     232: getstatic     #38                 // Field org/firstinspires/ftc/robotcore/external/navigation/DistanceUnit.INCH:Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;
+     235: new           #44                 // class org/firstinspires/ftc/robotcore/external/navigation/Quaternion
+     238: dup
+     239: ldc           #46                 // float 0.3535534f
+     241: ldc           #47                 // float -0.6123724f
+     243: ldc           #48                 // float 0.6123724f
+     245: ldc           #49                 // float -0.3535534f
+     247: lconst_0
+     248: invokespecial #50                 // Method org/firstinspires/ftc/robotcore/external/navigation/Quaternion."<init>":(FFFFJ)V
+     251: invokevirtual #53                 // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.addTag:(ILjava/lang/String;DLorg/firstinspires/ftc/robotcore/external/matrices/VectorF;Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;Lorg/firstinspires/ftc/robotcore/external/navigation/Quaternion;)Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder;
+     254: bipush        7
+     256: ldc           #72                 // String RedAudienceWallLarge
+     258: ldc2_w        #74                 // double 5.0d
+     261: new           #30                 // class org/firstinspires/ftc/robotcore/external/matrices/VectorF
+     264: dup
+     265: ldc           #76                 // float -70.25f
+     267: ldc           #77                 // float -40.625f
+     269: ldc           #78                 // float 5.5f
+     271: invokespecial #35                 // Method org/firstinspires/ftc/robotcore/external/matrices/VectorF."<init>":(FFF)V
+     274: getstatic     #38                 // Field org/firstinspires/ftc/robotcore/external/navigation/DistanceUnit.INCH:Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;
+     277: new           #44                 // class org/firstinspires/ftc/robotcore/external/navigation/Quaternion
+     280: dup
+     281: ldc           #79                 // float 0.5f
+     283: ldc           #80                 // float -0.5f
+     285: ldc           #80                 // float -0.5f
+     287: ldc           #79                 // float 0.5f
+     289: lconst_0
+     290: invokespecial #50                 // Method org/firstinspires/ftc/robotcore/external/navigation/Quaternion."<init>":(FFFFJ)V
+     293: invokevirtual #53                 // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.addTag:(ILjava/lang/String;DLorg/firstinspires/ftc/robotcore/external/matrices/VectorF;Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;Lorg/firstinspires/ftc/robotcore/external/navigation/Quaternion;)Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder;
+     296: bipush        8
+     298: ldc           #81                 // String RedAudienceWallSmall
+     300: ldc2_w        #28                 // double 2.0d
+     303: new           #30                 // class org/firstinspires/ftc/robotcore/external/matrices/VectorF
+     306: dup
+     307: ldc           #76                 // float -70.25f
+     309: ldc           #83                 // float -35.125f
+     311: ldc           #34                 // float 4.0f
+     313: invokespecial #35                 // Method org/firstinspires/ftc/robotcore/external/matrices/VectorF."<init>":(FFF)V
+     316: getstatic     #38                 // Field org/firstinspires/ftc/robotcore/external/navigation/DistanceUnit.INCH:Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;
+     319: new           #44                 // class org/firstinspires/ftc/robotcore/external/navigation/Quaternion
+     322: dup
+     323: ldc           #79                 // float 0.5f
+     325: ldc           #80                 // float -0.5f
+     327: ldc           #80                 // float -0.5f
+     329: ldc           #79                 // float 0.5f
+     331: lconst_0
+     332: invokespecial #50                 // Method org/firstinspires/ftc/robotcore/external/navigation/Quaternion."<init>":(FFFFJ)V
+     335: invokevirtual #53                 // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.addTag:(ILjava/lang/String;DLorg/firstinspires/ftc/robotcore/external/matrices/VectorF;Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;Lorg/firstinspires/ftc/robotcore/external/navigation/Quaternion;)Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder;
+     338: bipush        9
+     340: ldc           #84                 // String BlueAudienceWallSmall
+     342: ldc2_w        #28                 // double 2.0d
+     345: new           #30                 // class org/firstinspires/ftc/robotcore/external/matrices/VectorF
+     348: dup
+     349: ldc           #76                 // float -70.25f
+     351: ldc           #86                 // float 35.125f
+     353: ldc           #34                 // float 4.0f
+     355: invokespecial #35                 // Method org/firstinspires/ftc/robotcore/external/matrices/VectorF."<init>":(FFF)V
+     358: getstatic     #38                 // Field org/firstinspires/ftc/robotcore/external/navigation/DistanceUnit.INCH:Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;
+     361: new           #44                 // class org/firstinspires/ftc/robotcore/external/navigation/Quaternion
+     364: dup
+     365: ldc           #79                 // float 0.5f
+     367: ldc           #80                 // float -0.5f
+     369: ldc           #80                 // float -0.5f
+     371: ldc           #79                 // float 0.5f
+     373: lconst_0
+     374: invokespecial #50                 // Method org/firstinspires/ftc/robotcore/external/navigation/Quaternion."<init>":(FFFFJ)V
+     377: invokevirtual #53                 // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.addTag:(ILjava/lang/String;DLorg/firstinspires/ftc/robotcore/external/matrices/VectorF;Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;Lorg/firstinspires/ftc/robotcore/external/navigation/Quaternion;)Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder;
+     380: bipush        10
+     382: ldc           #87                 // String BlueAudienceWallLarge
+     384: ldc2_w        #74                 // double 5.0d
+     387: new           #30                 // class org/firstinspires/ftc/robotcore/external/matrices/VectorF
+     390: dup
+     391: ldc           #76                 // float -70.25f
+     393: ldc           #89                 // float 40.625f
+     395: ldc           #78                 // float 5.5f
+     397: invokespecial #35                 // Method org/firstinspires/ftc/robotcore/external/matrices/VectorF."<init>":(FFF)V
+     400: getstatic     #38                 // Field org/firstinspires/ftc/robotcore/external/navigation/DistanceUnit.INCH:Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;
+     403: new           #44                 // class org/firstinspires/ftc/robotcore/external/navigation/Quaternion
+     406: dup
+     407: ldc           #79                 // float 0.5f
+     409: ldc           #80                 // float -0.5f
+     411: ldc           #80                 // float -0.5f
+     413: ldc           #79                 // float 0.5f
+     415: lconst_0
+     416: invokespecial #50                 // Method org/firstinspires/ftc/robotcore/external/navigation/Quaternion."<init>":(FFFFJ)V
+     419: invokevirtual #53                 // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.addTag:(ILjava/lang/String;DLorg/firstinspires/ftc/robotcore/external/matrices/VectorF;Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;Lorg/firstinspires/ftc/robotcore/external/navigation/Quaternion;)Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder;
+     422: invokevirtual #23                 // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.build:()Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary;
+     425: areturn
+
+  public static org.firstinspires.ftc.vision.apriltag.AprilTagLibrary getIntoTheDeepTagLibrary();
+    Code:
+       0: new           #7                  // class org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder
+       3: dup
+       4: invokespecial #9                  // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder."<init>":()V
+       7: bipush        11
+       9: ldc           #90                 // String BlueAudienceWall
+      11: ldc2_w        #92                 // double 4.0d
+      14: new           #30                 // class org/firstinspires/ftc/robotcore/external/matrices/VectorF
+      17: dup
+      18: ldc           #76                 // float -70.25f
+      20: ldc           #94                 // float 46.83f
+      22: ldc           #95                 // float 5.75f
+      24: invokespecial #35                 // Method org/firstinspires/ftc/robotcore/external/matrices/VectorF."<init>":(FFF)V
+      27: getstatic     #38                 // Field org/firstinspires/ftc/robotcore/external/navigation/DistanceUnit.INCH:Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;
+      30: new           #44                 // class org/firstinspires/ftc/robotcore/external/navigation/Quaternion
+      33: dup
+      34: ldc           #79                 // float 0.5f
+      36: ldc           #80                 // float -0.5f
+      38: ldc           #80                 // float -0.5f
+      40: ldc           #79                 // float 0.5f
+      42: lconst_0
+      43: invokespecial #50                 // Method org/firstinspires/ftc/robotcore/external/navigation/Quaternion."<init>":(FFFFJ)V
+      46: invokevirtual #53                 // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.addTag:(ILjava/lang/String;DLorg/firstinspires/ftc/robotcore/external/matrices/VectorF;Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;Lorg/firstinspires/ftc/robotcore/external/navigation/Quaternion;)Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder;
+      49: bipush        12
+      51: ldc           #96                 // String BlueAllianceWall
+      53: ldc2_w        #92                 // double 4.0d
+      56: new           #30                 // class org/firstinspires/ftc/robotcore/external/matrices/VectorF
+      59: dup
+      60: fconst_0
+      61: ldc           #98                 // float 70.25f
+      63: ldc           #95                 // float 5.75f
+      65: invokespecial #35                 // Method org/firstinspires/ftc/robotcore/external/matrices/VectorF."<init>":(FFF)V
+      68: getstatic     #38                 // Field org/firstinspires/ftc/robotcore/external/navigation/DistanceUnit.INCH:Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;
+      71: new           #44                 // class org/firstinspires/ftc/robotcore/external/navigation/Quaternion
+      74: dup
+      75: ldc           #99                 // float 0.7071067f
+      77: ldc           #100                // float -0.7071067f
+      79: fconst_0
+      80: fconst_0
+      81: lconst_0
+      82: invokespecial #50                 // Method org/firstinspires/ftc/robotcore/external/navigation/Quaternion."<init>":(FFFFJ)V
+      85: invokevirtual #53                 // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.addTag:(ILjava/lang/String;DLorg/firstinspires/ftc/robotcore/external/matrices/VectorF;Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;Lorg/firstinspires/ftc/robotcore/external/navigation/Quaternion;)Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder;
+      88: bipush        13
+      90: ldc           #101                // String BlueRearWall
+      92: ldc2_w        #92                 // double 4.0d
+      95: new           #30                 // class org/firstinspires/ftc/robotcore/external/matrices/VectorF
+      98: dup
+      99: ldc           #98                 // float 70.25f
+     101: ldc           #94                 // float 46.83f
+     103: ldc           #95                 // float 5.75f
+     105: invokespecial #35                 // Method org/firstinspires/ftc/robotcore/external/matrices/VectorF."<init>":(FFF)V
+     108: getstatic     #38                 // Field org/firstinspires/ftc/robotcore/external/navigation/DistanceUnit.INCH:Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;
+     111: new           #44                 // class org/firstinspires/ftc/robotcore/external/navigation/Quaternion
+     114: dup
+     115: ldc           #79                 // float 0.5f
+     117: ldc           #80                 // float -0.5f
+     119: ldc           #79                 // float 0.5f
+     121: ldc           #80                 // float -0.5f
+     123: lconst_0
+     124: invokespecial #50                 // Method org/firstinspires/ftc/robotcore/external/navigation/Quaternion."<init>":(FFFFJ)V
+     127: invokevirtual #53                 // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.addTag:(ILjava/lang/String;DLorg/firstinspires/ftc/robotcore/external/matrices/VectorF;Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;Lorg/firstinspires/ftc/robotcore/external/navigation/Quaternion;)Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder;
+     130: bipush        14
+     132: ldc           #103                // String RedRearWall
+     134: ldc2_w        #92                 // double 4.0d
+     137: new           #30                 // class org/firstinspires/ftc/robotcore/external/matrices/VectorF
+     140: dup
+     141: ldc           #98                 // float 70.25f
+     143: ldc           #105                // float -46.83f
+     145: ldc           #95                 // float 5.75f
+     147: invokespecial #35                 // Method org/firstinspires/ftc/robotcore/external/matrices/VectorF."<init>":(FFF)V
+     150: getstatic     #38                 // Field org/firstinspires/ftc/robotcore/external/navigation/DistanceUnit.INCH:Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;
+     153: new           #44                 // class org/firstinspires/ftc/robotcore/external/navigation/Quaternion
+     156: dup
+     157: ldc           #79                 // float 0.5f
+     159: ldc           #80                 // float -0.5f
+     161: ldc           #79                 // float 0.5f
+     163: ldc           #80                 // float -0.5f
+     165: lconst_0
+     166: invokespecial #50                 // Method org/firstinspires/ftc/robotcore/external/navigation/Quaternion."<init>":(FFFFJ)V
+     169: invokevirtual #53                 // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.addTag:(ILjava/lang/String;DLorg/firstinspires/ftc/robotcore/external/matrices/VectorF;Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;Lorg/firstinspires/ftc/robotcore/external/navigation/Quaternion;)Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder;
+     172: bipush        15
+     174: ldc           #106                // String RedAllianceWall
+     176: ldc2_w        #92                 // double 4.0d
+     179: new           #30                 // class org/firstinspires/ftc/robotcore/external/matrices/VectorF
+     182: dup
+     183: fconst_0
+     184: ldc           #76                 // float -70.25f
+     186: ldc           #95                 // float 5.75f
+     188: invokespecial #35                 // Method org/firstinspires/ftc/robotcore/external/matrices/VectorF."<init>":(FFF)V
+     191: getstatic     #38                 // Field org/firstinspires/ftc/robotcore/external/navigation/DistanceUnit.INCH:Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;
+     194: new           #44                 // class org/firstinspires/ftc/robotcore/external/navigation/Quaternion
+     197: dup
+     198: fconst_0
+     199: fconst_0
+     200: ldc           #99                 // float 0.7071067f
+     202: ldc           #100                // float -0.7071067f
+     204: lconst_0
+     205: invokespecial #50                 // Method org/firstinspires/ftc/robotcore/external/navigation/Quaternion."<init>":(FFFFJ)V
+     208: invokevirtual #53                 // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.addTag:(ILjava/lang/String;DLorg/firstinspires/ftc/robotcore/external/matrices/VectorF;Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;Lorg/firstinspires/ftc/robotcore/external/navigation/Quaternion;)Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder;
+     211: bipush        16
+     213: ldc           #108                // String RedAudienceWall
+     215: ldc2_w        #92                 // double 4.0d
+     218: new           #30                 // class org/firstinspires/ftc/robotcore/external/matrices/VectorF
+     221: dup
+     222: ldc           #76                 // float -70.25f
+     224: ldc           #105                // float -46.83f
+     226: ldc           #95                 // float 5.75f
+     228: invokespecial #35                 // Method org/firstinspires/ftc/robotcore/external/matrices/VectorF."<init>":(FFF)V
+     231: getstatic     #38                 // Field org/firstinspires/ftc/robotcore/external/navigation/DistanceUnit.INCH:Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;
+     234: new           #44                 // class org/firstinspires/ftc/robotcore/external/navigation/Quaternion
+     237: dup
+     238: ldc           #79                 // float 0.5f
+     240: ldc           #80                 // float -0.5f
+     242: ldc           #80                 // float -0.5f
+     244: ldc           #79                 // float 0.5f
+     246: lconst_0
+     247: invokespecial #50                 // Method org/firstinspires/ftc/robotcore/external/navigation/Quaternion."<init>":(FFFFJ)V
+     250: invokevirtual #53                 // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.addTag:(ILjava/lang/String;DLorg/firstinspires/ftc/robotcore/external/matrices/VectorF;Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;Lorg/firstinspires/ftc/robotcore/external/navigation/Quaternion;)Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder;
+     253: invokevirtual #23                 // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.build:()Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary;
+     256: areturn
+
+  public static org.firstinspires.ftc.vision.apriltag.AprilTagLibrary getDecodeTagLibrary();
+    Code:
+       0: new           #7                  // class org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder
+       3: dup
+       4: invokespecial #9                  // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder."<init>":()V
+       7: bipush        20
+       9: ldc           #110                // String BlueTarget
+      11: ldc2_w        #112                // double 6.5d
+      14: new           #30                 // class org/firstinspires/ftc/robotcore/external/matrices/VectorF
+      17: dup
+      18: ldc           #114                // float -58.3727f
+      20: ldc           #115                // float -55.6425f
+      22: ldc           #116                // float 29.5f
+      24: invokespecial #35                 // Method org/firstinspires/ftc/robotcore/external/matrices/VectorF."<init>":(FFF)V
+      27: getstatic     #38                 // Field org/firstinspires/ftc/robotcore/external/navigation/DistanceUnit.INCH:Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;
+      30: new           #44                 // class org/firstinspires/ftc/robotcore/external/navigation/Quaternion
+      33: dup
+      34: ldc           #117                // float 0.2182149f
+      36: ldc           #118                // float -0.2182149f
+      38: ldc           #119                // float -0.6725937f
+      40: ldc           #120                // float 0.6725937f
+      42: lconst_0
+      43: invokespecial #50                 // Method org/firstinspires/ftc/robotcore/external/navigation/Quaternion."<init>":(FFFFJ)V
+      46: invokevirtual #53                 // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.addTag:(ILjava/lang/String;DLorg/firstinspires/ftc/robotcore/external/matrices/VectorF;Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;Lorg/firstinspires/ftc/robotcore/external/navigation/Quaternion;)Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder;
+      49: bipush        21
+      51: ldc           #121                // String Obelisk_GPP
+      53: ldc2_w        #112                // double 6.5d
+      56: getstatic     #38                 // Field org/firstinspires/ftc/robotcore/external/navigation/DistanceUnit.INCH:Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;
+      59: invokevirtual #123                // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.addTag:(ILjava/lang/String;DLorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;)Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder;
+      62: bipush        22
+      64: ldc           #126                // String Obelisk_PGP
+      66: ldc2_w        #112                // double 6.5d
+      69: getstatic     #38                 // Field org/firstinspires/ftc/robotcore/external/navigation/DistanceUnit.INCH:Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;
+      72: invokevirtual #123                // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.addTag:(ILjava/lang/String;DLorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;)Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder;
+      75: bipush        23
+      77: ldc           #128                // String Obelisk_PPG
+      79: ldc2_w        #112                // double 6.5d
+      82: getstatic     #38                 // Field org/firstinspires/ftc/robotcore/external/navigation/DistanceUnit.INCH:Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;
+      85: invokevirtual #123                // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.addTag:(ILjava/lang/String;DLorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;)Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder;
+      88: bipush        24
+      90: ldc           #130                // String RedTarget
+      92: ldc2_w        #112                // double 6.5d
+      95: new           #30                 // class org/firstinspires/ftc/robotcore/external/matrices/VectorF
+      98: dup
+      99: ldc           #114                // float -58.3727f
+     101: ldc           #132                // float 55.6425f
+     103: ldc           #116                // float 29.5f
+     105: invokespecial #35                 // Method org/firstinspires/ftc/robotcore/external/matrices/VectorF."<init>":(FFF)V
+     108: getstatic     #38                 // Field org/firstinspires/ftc/robotcore/external/navigation/DistanceUnit.INCH:Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;
+     111: new           #44                 // class org/firstinspires/ftc/robotcore/external/navigation/Quaternion
+     114: dup
+     115: ldc           #120                // float 0.6725937f
+     117: ldc           #119                // float -0.6725937f
+     119: ldc           #118                // float -0.2182149f
+     121: ldc           #117                // float 0.2182149f
+     123: lconst_0
+     124: invokespecial #50                 // Method org/firstinspires/ftc/robotcore/external/navigation/Quaternion."<init>":(FFFFJ)V
+     127: invokevirtual #53                 // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.addTag:(ILjava/lang/String;DLorg/firstinspires/ftc/robotcore/external/matrices/VectorF;Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;Lorg/firstinspires/ftc/robotcore/external/navigation/Quaternion;)Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder;
+     130: invokevirtual #23                 // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.build:()Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary;
+     133: areturn
+
+  public static org.firstinspires.ftc.vision.apriltag.AprilTagLibrary getBioBuzzTagLibrary();
+    Code:
+       0: new           #133                // class org/firstinspires/ftc/vision/apriltag/AprilTagClusterMetadata
+       3: dup
+       4: bipush        30
+       6: invokestatic  #135                // Method getBioBuzzCluster:(I)Ljava/util/ArrayList;
+       9: ldc           #139                // String RED SCORING
+      11: ldc           #139                // String RED SCORING
+      13: new           #30                 // class org/firstinspires/ftc/robotcore/external/matrices/VectorF
+      16: dup
+      17: fconst_0
+      18: fconst_0
+      19: fconst_0
+      20: invokespecial #35                 // Method org/firstinspires/ftc/robotcore/external/matrices/VectorF."<init>":(FFF)V
+      23: getstatic     #38                 // Field org/firstinspires/ftc/robotcore/external/navigation/DistanceUnit.INCH:Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;
+      26: invokestatic  #141                // Method org/firstinspires/ftc/robotcore/external/navigation/Quaternion.identityQuaternion:()Lorg/firstinspires/ftc/robotcore/external/navigation/Quaternion;
+      29: invokespecial #145                // Method org/firstinspires/ftc/vision/apriltag/AprilTagClusterMetadata."<init>":(Ljava/util/ArrayList;Ljava/lang/String;Ljava/lang/String;Lorg/firstinspires/ftc/robotcore/external/matrices/VectorF;Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;Lorg/firstinspires/ftc/robotcore/external/navigation/Quaternion;)V
+      32: astore_0
+      33: new           #133                // class org/firstinspires/ftc/vision/apriltag/AprilTagClusterMetadata
+      36: dup
+      37: bipush        34
+      39: invokestatic  #135                // Method getBioBuzzCluster:(I)Ljava/util/ArrayList;
+      42: ldc           #148                // String RED AUDIENCE
+      44: ldc           #148                // String RED AUDIENCE
+      46: new           #30                 // class org/firstinspires/ftc/robotcore/external/matrices/VectorF
+      49: dup
+      50: fconst_0
+      51: fconst_0
+      52: fconst_0
+      53: invokespecial #35                 // Method org/firstinspires/ftc/robotcore/external/matrices/VectorF."<init>":(FFF)V
+      56: getstatic     #38                 // Field org/firstinspires/ftc/robotcore/external/navigation/DistanceUnit.INCH:Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;
+      59: invokestatic  #141                // Method org/firstinspires/ftc/robotcore/external/navigation/Quaternion.identityQuaternion:()Lorg/firstinspires/ftc/robotcore/external/navigation/Quaternion;
+      62: invokespecial #145                // Method org/firstinspires/ftc/vision/apriltag/AprilTagClusterMetadata."<init>":(Ljava/util/ArrayList;Ljava/lang/String;Ljava/lang/String;Lorg/firstinspires/ftc/robotcore/external/matrices/VectorF;Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;Lorg/firstinspires/ftc/robotcore/external/navigation/Quaternion;)V
+      65: astore_1
+      66: new           #133                // class org/firstinspires/ftc/vision/apriltag/AprilTagClusterMetadata
+      69: dup
+      70: bipush        38
+      72: invokestatic  #135                // Method getBioBuzzCluster:(I)Ljava/util/ArrayList;
+      75: ldc           #150                // String BLUE AUDIENCE
+      77: ldc           #150                // String BLUE AUDIENCE
+      79: new           #30                 // class org/firstinspires/ftc/robotcore/external/matrices/VectorF
+      82: dup
+      83: fconst_0
+      84: fconst_0
+      85: fconst_0
+      86: invokespecial #35                 // Method org/firstinspires/ftc/robotcore/external/matrices/VectorF."<init>":(FFF)V
+      89: getstatic     #38                 // Field org/firstinspires/ftc/robotcore/external/navigation/DistanceUnit.INCH:Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;
+      92: invokestatic  #141                // Method org/firstinspires/ftc/robotcore/external/navigation/Quaternion.identityQuaternion:()Lorg/firstinspires/ftc/robotcore/external/navigation/Quaternion;
+      95: invokespecial #145                // Method org/firstinspires/ftc/vision/apriltag/AprilTagClusterMetadata."<init>":(Ljava/util/ArrayList;Ljava/lang/String;Ljava/lang/String;Lorg/firstinspires/ftc/robotcore/external/matrices/VectorF;Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;Lorg/firstinspires/ftc/robotcore/external/navigation/Quaternion;)V
+      98: astore_2
+      99: new           #133                // class org/firstinspires/ftc/vision/apriltag/AprilTagClusterMetadata
+     102: dup
+     103: bipush        42
+     105: invokestatic  #135                // Method getBioBuzzCluster:(I)Ljava/util/ArrayList;
+     108: ldc           #152                // String BLUE SCORING
+     110: ldc           #152                // String BLUE SCORING
+     112: new           #30                 // class org/firstinspires/ftc/robotcore/external/matrices/VectorF
+     115: dup
+     116: fconst_0
+     117: fconst_0
+     118: fconst_0
+     119: invokespecial #35                 // Method org/firstinspires/ftc/robotcore/external/matrices/VectorF."<init>":(FFF)V
+     122: getstatic     #38                 // Field org/firstinspires/ftc/robotcore/external/navigation/DistanceUnit.INCH:Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;
+     125: invokestatic  #141                // Method org/firstinspires/ftc/robotcore/external/navigation/Quaternion.identityQuaternion:()Lorg/firstinspires/ftc/robotcore/external/navigation/Quaternion;
+     128: invokespecial #145                // Method org/firstinspires/ftc/vision/apriltag/AprilTagClusterMetadata."<init>":(Ljava/util/ArrayList;Ljava/lang/String;Ljava/lang/String;Lorg/firstinspires/ftc/robotcore/external/matrices/VectorF;Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;Lorg/firstinspires/ftc/robotcore/external/navigation/Quaternion;)V
+     131: astore_3
+     132: new           #7                  // class org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder
+     135: dup
+     136: invokespecial #9                  // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder."<init>":()V
+     139: aload_0
+     140: invokevirtual #154                // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.addCluster:(Lorg/firstinspires/ftc/vision/apriltag/AprilTagClusterMetadata;)Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder;
+     143: aload_1
+     144: invokevirtual #154                // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.addCluster:(Lorg/firstinspires/ftc/vision/apriltag/AprilTagClusterMetadata;)Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder;
+     147: aload_2
+     148: invokevirtual #154                // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.addCluster:(Lorg/firstinspires/ftc/vision/apriltag/AprilTagClusterMetadata;)Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder;
+     151: aload_3
+     152: invokevirtual #154                // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.addCluster:(Lorg/firstinspires/ftc/vision/apriltag/AprilTagClusterMetadata;)Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder;
+     155: invokevirtual #23                 // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.build:()Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary;
+     158: areturn
+
+  private static java.util.ArrayList<org.firstinspires.ftc.vision.apriltag.AprilTagClusterMemberMetadata> getBioBuzzCluster(int);
+    Code:
+       0: ldc2_w        #158                // double 3.25d
+       3: dstore_1
+       4: ldc           #160                // float 7.1874f
+       6: fstore_3
+       7: ldc           #161                // float -5.622f
+       9: fstore        4
+      11: new           #30                 // class org/firstinspires/ftc/robotcore/external/matrices/VectorF
+      14: dup
+      15: ldc           #162                // float -6.5f
+      17: ldc           #160                // float 7.1874f
+      19: ldc           #161                // float -5.622f
+      21: invokespecial #35                 // Method org/firstinspires/ftc/robotcore/external/matrices/VectorF."<init>":(FFF)V
+      24: astore        5
+      26: new           #30                 // class org/firstinspires/ftc/robotcore/external/matrices/VectorF
+      29: dup
+      30: ldc           #163                // float -2.75f
+      32: ldc           #160                // float 7.1874f
+      34: ldc           #161                // float -5.622f
+      36: invokespecial #35                 // Method org/firstinspires/ftc/robotcore/external/matrices/VectorF."<init>":(FFF)V
+      39: astore        6
+      41: new           #30                 // class org/firstinspires/ftc/robotcore/external/matrices/VectorF
+      44: dup
+      45: ldc           #164                // float 2.75f
+      47: ldc           #160                // float 7.1874f
+      49: ldc           #161                // float -5.622f
+      51: invokespecial #35                 // Method org/firstinspires/ftc/robotcore/external/matrices/VectorF."<init>":(FFF)V
+      54: astore        7
+      56: new           #30                 // class org/firstinspires/ftc/robotcore/external/matrices/VectorF
+      59: dup
+      60: ldc           #165                // float 6.5f
+      62: ldc           #160                // float 7.1874f
+      64: ldc           #161                // float -5.622f
+      66: invokespecial #35                 // Method org/firstinspires/ftc/robotcore/external/matrices/VectorF."<init>":(FFF)V
+      69: astore        8
+      71: new           #166                // class java/util/ArrayList
+      74: dup
+      75: invokespecial #168                // Method java/util/ArrayList."<init>":()V
+      78: astore        9
+      80: aload         9
+      82: new           #169                // class org/firstinspires/ftc/vision/apriltag/AprilTagClusterMemberMetadata
+      85: dup
+      86: iload_0
+      87: aload         5
+      89: ldc2_w        #158                // double 3.25d
+      92: invokespecial #171                // Method org/firstinspires/ftc/vision/apriltag/AprilTagClusterMemberMetadata."<init>":(ILorg/firstinspires/ftc/robotcore/external/matrices/VectorF;D)V
+      95: invokevirtual #174                // Method java/util/ArrayList.add:(Ljava/lang/Object;)Z
+      98: pop
+      99: aload         9
+     101: new           #169                // class org/firstinspires/ftc/vision/apriltag/AprilTagClusterMemberMetadata
+     104: dup
+     105: iload_0
+     106: iconst_1
+     107: iadd
+     108: aload         6
+     110: ldc2_w        #158                // double 3.25d
+     113: invokespecial #171                // Method org/firstinspires/ftc/vision/apriltag/AprilTagClusterMemberMetadata."<init>":(ILorg/firstinspires/ftc/robotcore/external/matrices/VectorF;D)V
+     116: invokevirtual #174                // Method java/util/ArrayList.add:(Ljava/lang/Object;)Z
+     119: pop
+     120: aload         9
+     122: new           #169                // class org/firstinspires/ftc/vision/apriltag/AprilTagClusterMemberMetadata
+     125: dup
+     126: iload_0
+     127: iconst_2
+     128: iadd
+     129: aload         7
+     131: ldc2_w        #158                // double 3.25d
+     134: invokespecial #171                // Method org/firstinspires/ftc/vision/apriltag/AprilTagClusterMemberMetadata."<init>":(ILorg/firstinspires/ftc/robotcore/external/matrices/VectorF;D)V
+     137: invokevirtual #174                // Method java/util/ArrayList.add:(Ljava/lang/Object;)Z
+     140: pop
+     141: aload         9
+     143: new           #169                // class org/firstinspires/ftc/vision/apriltag/AprilTagClusterMemberMetadata
+     146: dup
+     147: iload_0
+     148: iconst_3
+     149: iadd
+     150: aload         8
+     152: ldc2_w        #158                // double 3.25d
+     155: invokespecial #171                // Method org/firstinspires/ftc/vision/apriltag/AprilTagClusterMemberMetadata."<init>":(ILorg/firstinspires/ftc/robotcore/external/matrices/VectorF;D)V
+     158: invokevirtual #174                // Method java/util/ArrayList.add:(Ljava/lang/Object;)Z
+     161: pop
+     162: aload         9
+     164: areturn
+
+  public static org.firstinspires.ftc.vision.apriltag.AprilTagLibrary getSampleTagLibrary();
+    Code:
+       0: new           #166                // class java/util/ArrayList
+       3: dup
+       4: invokespecial #168                // Method java/util/ArrayList."<init>":()V
+       7: astore_0
+       8: aload_0
+       9: new           #169                // class org/firstinspires/ftc/vision/apriltag/AprilTagClusterMemberMetadata
+      12: dup
+      13: sipush        581
+      16: new           #30                 // class org/firstinspires/ftc/robotcore/external/matrices/VectorF
+      19: dup
+      20: ldc           #178                // float -2.0f
+      22: fconst_0
+      23: fconst_0
+      24: invokespecial #35                 // Method org/firstinspires/ftc/robotcore/external/matrices/VectorF."<init>":(FFF)V
+      27: ldc2_w        #179                // double 3.0d
+      30: invokespecial #171                // Method org/firstinspires/ftc/vision/apriltag/AprilTagClusterMemberMetadata."<init>":(ILorg/firstinspires/ftc/robotcore/external/matrices/VectorF;D)V
+      33: invokevirtual #174                // Method java/util/ArrayList.add:(Ljava/lang/Object;)Z
+      36: pop
+      37: aload_0
+      38: new           #169                // class org/firstinspires/ftc/vision/apriltag/AprilTagClusterMemberMetadata
+      41: dup
+      42: sipush        582
+      45: new           #30                 // class org/firstinspires/ftc/robotcore/external/matrices/VectorF
+      48: dup
+      49: fconst_2
+      50: fconst_0
+      51: fconst_0
+      52: invokespecial #35                 // Method org/firstinspires/ftc/robotcore/external/matrices/VectorF."<init>":(FFF)V
+      55: ldc2_w        #179                // double 3.0d
+      58: invokespecial #171                // Method org/firstinspires/ftc/vision/apriltag/AprilTagClusterMemberMetadata."<init>":(ILorg/firstinspires/ftc/robotcore/external/matrices/VectorF;D)V
+      61: invokevirtual #174                // Method java/util/ArrayList.add:(Ljava/lang/Object;)Z
+      64: pop
+      65: new           #133                // class org/firstinspires/ftc/vision/apriltag/AprilTagClusterMetadata
+      68: dup
+      69: aload_0
+      70: ldc           #181                // String Center Goal
+      72: ldc           #183                // String GOAL
+      74: new           #30                 // class org/firstinspires/ftc/robotcore/external/matrices/VectorF
+      77: dup
+      78: fconst_0
+      79: fconst_0
+      80: fconst_0
+      81: invokespecial #35                 // Method org/firstinspires/ftc/robotcore/external/matrices/VectorF."<init>":(FFF)V
+      84: getstatic     #38                 // Field org/firstinspires/ftc/robotcore/external/navigation/DistanceUnit.INCH:Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;
+      87: invokestatic  #141                // Method org/firstinspires/ftc/robotcore/external/navigation/Quaternion.identityQuaternion:()Lorg/firstinspires/ftc/robotcore/external/navigation/Quaternion;
+      90: invokespecial #145                // Method org/firstinspires/ftc/vision/apriltag/AprilTagClusterMetadata."<init>":(Ljava/util/ArrayList;Ljava/lang/String;Ljava/lang/String;Lorg/firstinspires/ftc/robotcore/external/matrices/VectorF;Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;Lorg/firstinspires/ftc/robotcore/external/navigation/Quaternion;)V
+      93: astore_1
+      94: new           #7                  // class org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder
+      97: dup
+      98: invokespecial #9                  // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder."<init>":()V
+     101: sipush        583
+     104: ldc           #185                // String Robbie
+     106: ldc2_w        #28                 // double 2.0d
+     109: getstatic     #38                 // Field org/firstinspires/ftc/robotcore/external/navigation/DistanceUnit.INCH:Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;
+     112: invokevirtual #123                // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.addTag:(ILjava/lang/String;DLorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;)Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder;
+     115: sipush        584
+     118: ldc           #187                // String Number 5
+     120: ldc2_w        #92                 // double 4.0d
+     123: getstatic     #38                 // Field org/firstinspires/ftc/robotcore/external/navigation/DistanceUnit.INCH:Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;
+     126: invokevirtual #123                // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.addTag:(ILjava/lang/String;DLorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;)Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder;
+     129: sipush        585
+     132: ldc           #189                // String C3PO
+     134: ldc2_w        #191                // double 6.0d
+     137: getstatic     #38                 // Field org/firstinspires/ftc/robotcore/external/navigation/DistanceUnit.INCH:Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;
+     140: invokevirtual #123                // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.addTag:(ILjava/lang/String;DLorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;)Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder;
+     143: sipush        586
+     146: ldc           #193                // String K9
+     148: ldc2_w        #191                // double 6.0d
+     151: getstatic     #38                 // Field org/firstinspires/ftc/robotcore/external/navigation/DistanceUnit.INCH:Lorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;
+     154: invokevirtual #123                // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.addTag:(ILjava/lang/String;DLorg/firstinspires/ftc/robotcore/external/navigation/DistanceUnit;)Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder;
+     157: aload_1
+     158: invokevirtual #154                // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.addCluster:(Lorg/firstinspires/ftc/vision/apriltag/AprilTagClusterMetadata;)Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder;
+     161: invokevirtual #23                 // Method org/firstinspires/ftc/vision/apriltag/AprilTagLibrary$Builder.build:()Lorg/firstinspires/ftc/vision/apriltag/AprilTagLibrary;
+     164: areturn
+}
+

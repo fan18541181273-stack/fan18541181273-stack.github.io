@@ -1,0 +1,2206 @@
+[
+ {
+  "number": 19597,
+  "name": "DEFY",
+  "school": "The Second High School Attached to BNU",
+  "city": "Beijing",
+  "state": "BJ",
+  "country": "China",
+  "rookieYear": 2021,
+  "website": "https://m.shsbnu.net/ftc",
+  "e2026": [
+   {
+    "event": "CNSHQ3",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   }
+  ],
+  "e2025": [
+   {
+    "event": "CNBEQ2",
+    "rank": 28,
+    "w": 2,
+    "l": 4,
+    "t": 0,
+    "npAvg": 118.33333333333333,
+    "opr": 47.865488381355675,
+    "maxNp": 166
+   },
+   {
+    "event": "CNSHOS1",
+    "rank": 14,
+    "w": 2,
+    "l": 3,
+    "t": 0,
+    "npAvg": 164.8,
+    "opr": 91.58339039800472,
+    "maxNp": 220
+   }
+  ],
+  "awards": [
+   {
+    "s": 2021,
+    "e": "CNSHOS",
+    "t": "Innovate",
+    "p": 3
+   },
+   {
+    "s": 2021,
+    "e": "CNSHOS",
+    "t": "Motivate",
+    "p": 3
+   },
+   {
+    "s": 2022,
+    "e": "CNCMP",
+    "t": "TopRanked",
+    "p": 4
+   },
+   {
+    "s": 2022,
+    "e": "CNSHOS",
+    "t": "Winner",
+    "p": 3
+   },
+   {
+    "s": 2022,
+    "e": "CNSHOS",
+    "t": "Connect",
+    "p": 3
+   },
+   {
+    "s": 2022,
+    "e": "CNSHQ3",
+    "t": "TopRanked",
+    "p": 3
+   },
+   {
+    "s": 2022,
+    "e": "CNSHQ3",
+    "t": "Motivate",
+    "p": 3
+   },
+   {
+    "s": 2023,
+    "e": "CNCMP",
+    "t": "Innovate",
+    "p": 1
+   },
+   {
+    "s": 2023,
+    "e": "CNHOQ",
+    "t": "Think",
+    "p": 2
+   },
+   {
+    "s": 2025,
+    "e": "CNBEQ2",
+    "t": "Innovate",
+    "p": 2
+   },
+   {
+    "s": 2025,
+    "e": "CNSHOS1",
+    "t": "Design",
+    "p": 1
+   }
+  ],
+  "missing": [
+   "2026 CNSHQ3 stats null",
+   "awards 2024 season absent from API response"
+  ]
+ },
+ {
+  "number": 19600,
+  "name": "Treeman 树人",
+  "school": "上海民办包玉刚实验学校",
+  "city": "Songjiang",
+  "state": "SH",
+  "country": "China",
+  "rookieYear": 2021,
+  "website": "http://treeman19600.com/",
+  "e2026": [
+   {
+    "event": "CNHAQ1",
+    "rank": 10,
+    "w": 4,
+    "l": 2,
+    "t": 0,
+    "npAvg": 146.5,
+    "opr": 83.46547041411233,
+    "maxNp": 199
+   },
+   {
+    "event": "CNSHQ1",
+    "rank": 19,
+    "w": 1,
+    "l": 5,
+    "t": 0,
+    "npAvg": 112.16666666666667,
+    "opr": 67.45940776679029,
+    "maxNp": 162
+   },
+   {
+    "event": "CNSHQ3",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   }
+  ],
+  "e2025": [
+   {
+    "event": "CNCMP",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   },
+   {
+    "event": "CNCMPLB",
+    "rank": 1,
+    "w": 6,
+    "l": 0,
+    "t": 0,
+    "npAvg": 219.5,
+    "opr": 133.9685116994289,
+    "maxNp": 264
+   },
+   {
+    "event": "CNHAQ",
+    "rank": 10,
+    "w": 4,
+    "l": 2,
+    "t": 0,
+    "npAvg": 122.66666666666667,
+    "opr": 75.82101166444507,
+    "maxNp": 229
+   },
+   {
+    "event": "CNSHQ1",
+    "rank": 18,
+    "w": 3,
+    "l": 3,
+    "t": 0,
+    "npAvg": 140,
+    "opr": 55.130358185022935,
+    "maxNp": 184
+   },
+   {
+    "event": "FPEEUR",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   },
+   {
+    "event": "FPEEURESCH",
+    "rank": 10,
+    "w": 6,
+    "l": 2,
+    "t": 0,
+    "npAvg": 150.875,
+    "opr": 91.15940484563373,
+    "maxNp": 271
+   }
+  ],
+  "awards": [
+   {
+    "s": 2026,
+    "e": "CNHAQ1",
+    "t": "Winner",
+    "p": 2
+   },
+   {
+    "s": 2026,
+    "e": "CNHAQ1",
+    "t": "Sustain",
+    "p": 1
+   },
+   {
+    "s": 2026,
+    "e": "CNSHQ1",
+    "t": "Connect",
+    "p": 2
+   },
+   {
+    "s": 2025,
+    "e": "CNCMP",
+    "t": "DivisionFinalist",
+    "p": 1
+   },
+   {
+    "s": 2025,
+    "e": "CNCMP",
+    "t": "Sustain",
+    "p": 3
+   },
+   {
+    "s": 2025,
+    "e": "CNSHQ1",
+    "t": "Inspire",
+    "p": 3
+   },
+   {
+    "s": 2025,
+    "e": "CNHAQ",
+    "t": "Inspire",
+    "p": 2
+   },
+   {
+    "s": 2025,
+    "e": "CNHAQ",
+    "t": "Winner",
+    "p": 2
+   },
+   {
+    "s": 2024,
+    "e": "FPERR",
+    "t": "DivisionWinner",
+    "p": 2
+   },
+   {
+    "s": 2024,
+    "e": "FPERR",
+    "t": "Winner",
+    "p": 2
+   },
+   {
+    "s": 2024,
+    "e": "FPERRSEC",
+    "t": "Control",
+    "p": 1
+   },
+   {
+    "s": 2024,
+    "e": "FPERRSEC",
+    "t": "Winner",
+    "p": 2
+   }
+  ],
+  "missing": [
+   "2026 CNSHQ3 stats null",
+   "2025 CNCMP stats null",
+   "2025 FPEEUR stats null"
+  ]
+ },
+ {
+  "number": 19759,
+  "name": "SEEKERS",
+  "school": "Technology Center Of Beijing Xicheng",
+  "city": "beijing",
+  "state": "BJ",
+  "country": "China",
+  "rookieYear": 2021,
+  "website": null,
+  "e2026": [
+   {
+    "event": "CNSHQ2",
+    "rank": 12,
+    "w": 3,
+    "l": 3,
+    "t": 0,
+    "npAvg": 131.66666666666666,
+    "opr": 33.70741467181976,
+    "maxNp": 163
+   },
+   {
+    "event": "CNSHQ3",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   }
+  ],
+  "e2025": [
+   {
+    "event": "CNBEQ2",
+    "rank": 25,
+    "w": 2,
+    "l": 4,
+    "t": 0,
+    "npAvg": 97.66666666666667,
+    "opr": 26.838755293753042,
+    "maxNp": 159
+   }
+  ],
+  "awards": [
+   {
+    "s": 2021,
+    "e": "CNSHOS2",
+    "t": "Think",
+    "p": 2
+   },
+   {
+    "s": 2022,
+    "e": "CNCMP",
+    "t": "Think",
+    "p": 1
+   },
+   {
+    "s": 2022,
+    "e": "CNDIS",
+    "t": "Think",
+    "p": 1
+   },
+   {
+    "s": 2022,
+    "e": "CNSHQ3",
+    "t": "Inspire",
+    "p": 2
+   },
+   {
+    "s": 2022,
+    "e": "CNSHQ3",
+    "t": "TopRanked",
+    "p": 4
+   },
+   {
+    "s": 2023,
+    "e": "CNSHQ",
+    "t": "Think",
+    "p": 1
+   },
+   {
+    "s": 2024,
+    "e": "CNSHQ2",
+    "t": "Inspire",
+    "p": 2
+   },
+   {
+    "s": 2024,
+    "e": "CNCMP",
+    "t": "Design",
+    "p": 3
+   },
+   {
+    "s": 2026,
+    "e": "CNSHQ2",
+    "t": "Sustain",
+    "p": 1
+   }
+  ],
+  "missing": [
+   "2026 CNSHQ3 stats null",
+   "team website null in API"
+  ]
+ },
+ {
+  "number": 20106,
+  "name": "HDKWA",
+  "school": "Beijing Kaiwen Academy",
+  "city": "Beijing",
+  "state": "BJ",
+  "country": "China",
+  "rookieYear": 2021,
+  "website": null,
+  "e2026": [
+   {
+    "event": "CNGUQ1",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   },
+   {
+    "event": "CNSHQ3",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   }
+  ],
+  "e2025": [
+   {
+    "event": "CAABEDOS",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   },
+   {
+    "event": "CNBEQ2",
+    "rank": 4,
+    "w": 4,
+    "l": 2,
+    "t": 0,
+    "npAvg": 198,
+    "opr": 98.6982877362416,
+    "maxNp": 242
+   },
+   {
+    "event": "CNCMP",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   },
+   {
+    "event": "CNCMPLB",
+    "rank": 25,
+    "w": 2,
+    "l": 4,
+    "t": 0,
+    "npAvg": 170.16666666666666,
+    "opr": 78.26900650657741,
+    "maxNp": 264
+   },
+   {
+    "event": "FPECOW",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   },
+   {
+    "event": "FPEROC",
+    "rank": 9,
+    "w": 6,
+    "l": 2,
+    "t": 0,
+    "npAvg": 213,
+    "opr": 136.45682144012957,
+    "maxNp": 237
+   }
+  ],
+  "awards": [
+   {
+    "s": 2022,
+    "e": "CNCMP",
+    "t": "Think",
+    "p": 3
+   },
+   {
+    "s": 2022,
+    "e": "CNDIS",
+    "t": "Innovate",
+    "p": 1
+   },
+   {
+    "s": 2022,
+    "e": "CNSHOS",
+    "t": "Think",
+    "p": 1
+   },
+   {
+    "s": 2022,
+    "e": "CNSHQ3",
+    "t": "Think",
+    "p": 3
+   },
+   {
+    "s": 2023,
+    "e": "CNCMP",
+    "t": "Innovate",
+    "p": 3
+   },
+   {
+    "s": 2023,
+    "e": "CNHOQ",
+    "t": "Think",
+    "p": 1
+   },
+   {
+    "s": 2025,
+    "e": "CNBEQ2",
+    "t": "Sustain",
+    "p": 2
+   },
+   {
+    "s": 2025,
+    "e": "CNCMP",
+    "t": "Think",
+    "p": 1
+   },
+   {
+    "s": 2025,
+    "e": "FPEROC",
+    "t": "Design",
+    "p": 2
+   }
+  ],
+  "missing": [
+   "2026 CNGUQ1 stats null",
+   "2026 CNSHQ3 stats null",
+   "2025 CAABEDOS stats null",
+   "2025 CNCMP stats null",
+   "2025 FPECOW stats null",
+   "team website null in API"
+  ]
+ },
+ {
+  "number": 22385,
+  "name": "Adrenaline",
+  "school": "Olive Tree International Academy",
+  "city": "Hangzhou",
+  "state": "ZJ",
+  "country": "China",
+  "rookieYear": 2022,
+  "website": null,
+  "e2026": [
+   {
+    "event": "CNHAQ1",
+    "rank": 23,
+    "w": 1,
+    "l": 5,
+    "t": 0,
+    "npAvg": 72.5,
+    "opr": 8.15,
+    "maxNp": 133.0
+   },
+   {
+    "event": "CNSHQ3",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   }
+  ],
+  "e2025": [
+   {
+    "event": "CNHAQ",
+    "rank": 19,
+    "w": 3,
+    "l": 2,
+    "t": 1,
+    "npAvg": 97.667,
+    "opr": 39.552,
+    "maxNp": 134.0
+   }
+  ],
+  "awards": [
+   {
+    "s": 2026,
+    "e": "CNHAQ1",
+    "t": "Reach",
+    "p": 1
+   },
+   {
+    "s": 2025,
+    "e": "CNHAQ",
+    "t": "Sustain",
+    "p": 2
+   },
+   {
+    "s": 2024,
+    "e": "CNHOQ",
+    "t": "Think",
+    "p": 1
+   }
+  ],
+  "missing": []
+ },
+ {
+  "number": 24068,
+  "name": "B.R.M",
+  "school": "Shanghai Hongwen School Pudong",
+  "city": "上海",
+  "state": "SH",
+  "country": "China",
+  "rookieYear": 2023,
+  "website": null,
+  "e2026": [
+   {
+    "event": "CNHAQ2",
+    "rank": 4,
+    "w": 5,
+    "l": 1,
+    "t": 0,
+    "npAvg": 165.667,
+    "opr": 113.126,
+    "maxNp": 212.0
+   },
+   {
+    "event": "CNSHQ3",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   }
+  ],
+  "e2025": [
+   {
+    "event": "CAABEDOS",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   },
+   {
+    "event": "CNCHQ",
+    "rank": 5,
+    "w": 4,
+    "l": 2,
+    "t": 0,
+    "npAvg": 149.167,
+    "opr": 79.961,
+    "maxNp": 214.0
+   },
+   {
+    "event": "CNCMP",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   },
+   {
+    "event": "CNCMPLB",
+    "rank": 5,
+    "w": 4,
+    "l": 2,
+    "t": 0,
+    "npAvg": 215.5,
+    "opr": 133.992,
+    "maxNp": 296.0
+   },
+   {
+    "event": "CNSHOS",
+    "rank": 2,
+    "w": 4,
+    "l": 1,
+    "t": 0,
+    "npAvg": 264.4,
+    "opr": 179.922,
+    "maxNp": 362.0
+   },
+   {
+    "event": "CNSHQ2",
+    "rank": 6,
+    "w": 4,
+    "l": 2,
+    "t": 0,
+    "npAvg": 193.333,
+    "opr": 113.349,
+    "maxNp": 264.0
+   },
+   {
+    "event": "FPEROC",
+    "rank": 10,
+    "w": 6,
+    "l": 1,
+    "t": 1,
+    "npAvg": 201.125,
+    "opr": 109.925,
+    "maxNp": 291.0
+   }
+  ],
+  "awards": [
+   {
+    "s": 2026,
+    "e": "CNHAQ2",
+    "t": "Inspire",
+    "p": 3
+   },
+   {
+    "s": 2025,
+    "e": "CNSHOS",
+    "t": "Inspire",
+    "p": 2
+   },
+   {
+    "s": 2025,
+    "e": "CNSHOS",
+    "t": "Winner",
+    "p": 1
+   },
+   {
+    "s": 2025,
+    "e": "CNCMP",
+    "t": "Finalist",
+    "p": 1
+   },
+   {
+    "s": 2025,
+    "e": "CNCMP",
+    "t": "DivisionWinner",
+    "p": 1
+   },
+   {
+    "s": 2025,
+    "e": "CNCMP",
+    "t": "Control",
+    "p": 2
+   },
+   {
+    "s": 2025,
+    "e": "CNSHQ2",
+    "t": "Think",
+    "p": 2
+   },
+   {
+    "s": 2025,
+    "e": "CNCHQ",
+    "t": "Control",
+    "p": 2
+   },
+   {
+    "s": 2024,
+    "e": "CNSAOS",
+    "t": "Design",
+    "p": 1
+   },
+   {
+    "s": 2024,
+    "e": "CNSAOS",
+    "t": "Finalist",
+    "p": 2
+   },
+   {
+    "s": 2024,
+    "e": "CNCMP",
+    "t": "Control",
+    "p": 2
+   },
+   {
+    "s": 2024,
+    "e": "CNSHQ3",
+    "t": "Finalist",
+    "p": 2
+   }
+  ],
+  "missing": []
+ },
+ {
+  "number": 24255,
+  "name": "Wings up",
+  "school": "Shanghai High School International Division",
+  "city": "Xuhui District",
+  "state": "SH",
+  "country": "China",
+  "rookieYear": 2023,
+  "website": null,
+  "e2026": [
+   {
+    "event": "CNHAQ1",
+    "rank": 18,
+    "w": 1,
+    "l": 5,
+    "t": 0,
+    "npAvg": 131.833,
+    "opr": 61.553,
+    "maxNp": 167.0
+   },
+   {
+    "event": "CNSHQ3",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   }
+  ],
+  "e2025": [],
+  "awards": [
+   {
+    "s": 2026,
+    "e": "CNHAQ1",
+    "t": "Design",
+    "p": 1
+   },
+   {
+    "s": 2024,
+    "e": "CNCMP",
+    "t": "Connect",
+    "p": 3
+   },
+   {
+    "s": 2024,
+    "e": "CNSHQ2",
+    "t": "Connect",
+    "p": 2
+   },
+   {
+    "s": 2023,
+    "e": "CNSHOS",
+    "t": "Design",
+    "p": 1
+   },
+   {
+    "s": 2023,
+    "e": "CNSHOS",
+    "t": "Winner",
+    "p": 3
+   },
+   {
+    "s": 2023,
+    "e": "CNHOQ",
+    "t": "Connect",
+    "p": 1
+   },
+   {
+    "s": 2023,
+    "e": "CNHOQ",
+    "t": "Winner",
+    "p": 3
+   }
+  ],
+  "missing": []
+ },
+ {
+  "number": 24306,
+  "name": "Pioneer",
+  "school": "Shanghai Hongwen School Pudong",
+  "city": "Shanghai",
+  "state": "SH",
+  "country": "China",
+  "rookieYear": 2023,
+  "website": null,
+  "e2026": [
+   {
+    "event": "CNHAQ2",
+    "rank": 1,
+    "w": 6,
+    "l": 0,
+    "t": 0,
+    "npAvg": 169.667,
+    "opr": 86.936,
+    "maxNp": 231.0
+   },
+   {
+    "event": "CNSHQ2",
+    "rank": 8,
+    "w": 3,
+    "l": 3,
+    "t": 0,
+    "npAvg": 162.667,
+    "opr": 91.162,
+    "maxNp": 236.0
+   },
+   {
+    "event": "CNSHQ3",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   }
+  ],
+  "e2025": [
+   {
+    "event": "CNCMP",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   },
+   {
+    "event": "CNCMPBSH",
+    "rank": 7,
+    "w": 4,
+    "l": 2,
+    "t": 0,
+    "npAvg": 202.667,
+    "opr": 107.514,
+    "maxNp": 235.0
+   },
+   {
+    "event": "CNSHQ1",
+    "rank": 20,
+    "w": 3,
+    "l": 3,
+    "t": 0,
+    "npAvg": 143.167,
+    "opr": 79.495,
+    "maxNp": 201.0
+   },
+   {
+    "event": "CNSHQ2",
+    "rank": 25,
+    "w": 2,
+    "l": 4,
+    "t": 0,
+    "npAvg": 168.667,
+    "opr": 75.113,
+    "maxNp": 228.0
+   }
+  ],
+  "awards": [
+   {
+    "s": 2026,
+    "e": "CNHAQ2",
+    "t": "Winner",
+    "p": 1
+   },
+   {
+    "s": 2026,
+    "e": "CNHAQ2",
+    "t": "Design",
+    "p": 1
+   },
+   {
+    "s": 2026,
+    "e": "CNSHQ2",
+    "t": "Design",
+    "p": 2
+   },
+   {
+    "s": 2024,
+    "e": "CNSHQ1",
+    "t": "JudgesChoice",
+    "p": 1
+   }
+  ],
+  "missing": []
+ },
+ {
+  "number": 25720,
+  "name": "Fatal Nemesis",
+  "school": "Harrow International School Shanghai",
+  "city": "shanghai",
+  "state": "SH",
+  "country": "China",
+  "rookieYear": 2024,
+  "website": null,
+  "e2026": [
+   {
+    "event": "CNCHQ2",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "qmp": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   },
+   {
+    "event": "CNSHQ3",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "qmp": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   }
+  ],
+  "e2025": [
+   {
+    "event": "CNBEQ2",
+    "rank": 6,
+    "w": 5,
+    "l": 1,
+    "t": 0,
+    "qmp": 6,
+    "npAvg": 169.0,
+    "opr": 113.09,
+    "maxNp": 235.0
+   },
+   {
+    "event": "CNCMP",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "qmp": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   },
+   {
+    "event": "CNCMPLB",
+    "rank": 11,
+    "w": 3,
+    "l": 3,
+    "t": 0,
+    "qmp": 6,
+    "npAvg": 191.5,
+    "opr": 95.47,
+    "maxNp": 240.0
+   },
+   {
+    "event": "CNSHQ1",
+    "rank": 23,
+    "w": 2,
+    "l": 4,
+    "t": 0,
+    "qmp": 6,
+    "npAvg": 185.83,
+    "opr": 98.84,
+    "maxNp": 263.0
+   },
+   {
+    "event": "FPEIST",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "qmp": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   },
+   {
+    "event": "FPEISTVDIV",
+    "rank": 2,
+    "w": 6,
+    "l": 2,
+    "t": 0,
+    "qmp": 8,
+    "npAvg": 195.88,
+    "opr": 145.24,
+    "maxNp": 242.0
+   }
+  ],
+  "awards": [
+   {
+    "s": 2024,
+    "e": "CNCHQ",
+    "t": "Finalist",
+    "p": 2
+   },
+   {
+    "s": 2024,
+    "e": "CNCHQ",
+    "t": "Think",
+    "p": 1
+   },
+   {
+    "s": 2024,
+    "e": "CNCMP",
+    "t": "Control",
+    "p": 3
+   },
+   {
+    "s": 2025,
+    "e": "CNBEQ2",
+    "t": "Finalist",
+    "p": 2
+   },
+   {
+    "s": 2025,
+    "e": "CNBEQ2",
+    "t": "Sustain",
+    "p": 1
+   },
+   {
+    "s": 2025,
+    "e": "CNSHQ1",
+    "t": "Inspire",
+    "p": 1
+   },
+   {
+    "s": 2025,
+    "e": "CNSHQ1",
+    "t": "Winner",
+    "p": 2
+   },
+   {
+    "s": 2025,
+    "e": "CNCMP",
+    "t": "DivisionFinalist",
+    "p": 2
+   },
+   {
+    "s": 2025,
+    "e": "FPEIST",
+    "t": "Winner",
+    "p": 2
+   },
+   {
+    "s": 2025,
+    "e": "FPEIST",
+    "t": "DivisionWinner",
+    "p": 2
+   },
+   {
+    "s": 2025,
+    "e": "FPEISTVDIV",
+    "t": "Winner",
+    "p": 2
+   },
+   {
+    "s": 2025,
+    "e": "FPEISTVDIV",
+    "t": "Design",
+    "p": 1
+   }
+  ],
+  "missing": [
+   "2026 CNCHQ2 stats null (event not yet played)",
+   "2026 CNSHQ3 stats null (event not yet played)",
+   "2025 CNCMP stats null",
+   "2025 FPEIST stats null"
+  ]
+ },
+ {
+  "number": 27501,
+  "name": "EFZ Robotics",
+  "school": "NO.2 High School of East China Normal University",
+  "city": "SHANGHAI",
+  "state": "SH",
+  "country": "China",
+  "rookieYear": 2024,
+  "website": "http://www.hsefz.cn",
+  "e2026": [
+   {
+    "event": "CNGUQ2",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "qmp": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   },
+   {
+    "event": "CNSHQ2",
+    "rank": 18,
+    "w": 2,
+    "l": 4,
+    "t": 0,
+    "qmp": 6,
+    "npAvg": 129.33,
+    "opr": 30.35,
+    "maxNp": 202.0
+   },
+   {
+    "event": "CNSHQ3",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "qmp": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   }
+  ],
+  "e2025": [
+   {
+    "event": "CNCMP",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "qmp": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   },
+   {
+    "event": "CNCMPBSH",
+    "rank": 9,
+    "w": 4,
+    "l": 2,
+    "t": 0,
+    "qmp": 6,
+    "npAvg": 250.0,
+    "opr": 135.95,
+    "maxNp": 288.0
+   },
+   {
+    "event": "CNSAOS",
+    "rank": 1,
+    "w": 5,
+    "l": 1,
+    "t": 0,
+    "qmp": 6,
+    "npAvg": 280.83,
+    "opr": 200.21,
+    "maxNp": 323.0
+   },
+   {
+    "event": "CNSHOS1",
+    "rank": 1,
+    "w": 4,
+    "l": 1,
+    "t": 0,
+    "qmp": 5,
+    "npAvg": 218.6,
+    "opr": 168.31,
+    "maxNp": 276.0
+   },
+   {
+    "event": "CNSHQ1",
+    "rank": 19,
+    "w": 2,
+    "l": 4,
+    "t": 0,
+    "qmp": 6,
+    "npAvg": 160.33,
+    "opr": 93.71,
+    "maxNp": 188.0
+   },
+   {
+    "event": "CNSHQ2",
+    "rank": 8,
+    "w": 4,
+    "l": 2,
+    "t": 0,
+    "qmp": 6,
+    "npAvg": 195.33,
+    "opr": 98.61,
+    "maxNp": 232.0
+   },
+   {
+    "event": "FTCCMP1",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "qmp": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   },
+   {
+    "event": "FTCCMP1FRAN",
+    "rank": 9,
+    "w": 6,
+    "l": 4,
+    "t": 0,
+    "qmp": 10,
+    "npAvg": 273.2,
+    "opr": 174.94,
+    "maxNp": 392.0
+   }
+  ],
+  "awards": [
+   {
+    "s": 2025,
+    "e": "CNSHQ2",
+    "t": "Connect",
+    "p": 1
+   },
+   {
+    "s": 2025,
+    "e": "CNCMP",
+    "t": "Inspire",
+    "p": 1
+   },
+   {
+    "s": 2025,
+    "e": "FTCCMP1FRAN",
+    "t": "Finalist",
+    "p": 2
+   },
+   {
+    "s": 2025,
+    "e": "CNSHOS1",
+    "t": "Winner",
+    "p": 1
+   },
+   {
+    "s": 2025,
+    "e": "CNSHOS1",
+    "t": "Sustain",
+    "p": 1
+   },
+   {
+    "s": 2025,
+    "e": "CNSAOS",
+    "t": "Winner",
+    "p": 1
+   },
+   {
+    "s": 2025,
+    "e": "CNSAOS",
+    "t": "Control",
+    "p": 1
+   },
+   {
+    "s": 2026,
+    "e": "CNSHQ2",
+    "t": "Inspire",
+    "p": 1
+   }
+  ],
+  "missing": [
+   "2026 CNGUQ2 stats null (event not yet played)",
+   "2026 CNSHQ3 stats null (event not yet played)",
+   "2025 CNCMP stats null",
+   "2025 FTCCMP1 stats null"
+  ]
+ },
+ {
+  "number": 28270,
+  "name": "E2Truth",
+  "school": "Family/Community",
+  "city": "Linfen City",
+  "state": "SX",
+  "country": "China",
+  "rookieYear": 2024,
+  "website": null,
+  "e2026": [
+   {
+    "event": "CNSHQ3",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "qmp": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   },
+   {
+    "event": "CNSHQ4",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "qmp": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   }
+  ],
+  "e2025": [
+   {
+    "event": "CNBEQ1",
+    "rank": 18,
+    "w": 2,
+    "l": 4,
+    "t": 0,
+    "qmp": 6,
+    "npAvg": 94.17,
+    "opr": 32.84,
+    "maxNp": 162.0
+   }
+  ],
+  "awards": [],
+  "missing": [
+   "2026 CNSHQ3 stats null (event not yet played)",
+   "2026 CNSHQ4 stats null (event not yet played)"
+  ]
+ },
+ {
+  "number": 30844,
+  "name": "CKWA Robotic",
+  "school": "Beijing Chaoyang Kaiwen Academy",
+  "city": "Beijing",
+  "state": "BJ",
+  "country": "China",
+  "rookieYear": 2025,
+  "website": null,
+  "e2026": [
+   {
+    "event": "CNCHQ2",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "qmp": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   },
+   {
+    "event": "CNSHQ3",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "qmp": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   }
+  ],
+  "e2025": [
+   {
+    "event": "CNBEQ1",
+    "rank": 22,
+    "w": 3,
+    "l": 3,
+    "t": 0,
+    "qmp": 6,
+    "npAvg": 91.67,
+    "opr": 25.44,
+    "maxNp": 156.0
+   },
+   {
+    "event": "CNSHOS1",
+    "rank": 13,
+    "w": 3,
+    "l": 2,
+    "t": 0,
+    "qmp": 5,
+    "npAvg": 112.2,
+    "opr": 55.87,
+    "maxNp": 245.0
+   },
+   {
+    "event": "CNSHQ1",
+    "rank": 16,
+    "w": 4,
+    "l": 2,
+    "t": 0,
+    "qmp": 6,
+    "npAvg": 131.83,
+    "opr": 43.99,
+    "maxNp": 169.0
+   }
+  ],
+  "awards": [],
+  "missing": [
+   "2026 CNCHQ2 stats null (event not yet played)",
+   "2026 CNSHQ3 stats null (event not yet played)"
+  ]
+ },
+ {
+  "number": 31558,
+  "name": "Nebula",
+  "school": "High School Affiliated to Fudan University, Qingpu Campus",
+  "city": "Shanghai",
+  "state": "SH",
+  "country": "China",
+  "rookieYear": 2025,
+  "website": null,
+  "e2026": [
+   {
+    "event": "CNSHQ1",
+    "rank": 15,
+    "w": 2,
+    "l": 4,
+    "t": 0,
+    "npAvg": 112.5,
+    "opr": 49.01603012381562,
+    "maxNp": 188
+   },
+   {
+    "event": "CNSHQ3",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   }
+  ],
+  "e2025": [
+   {
+    "event": "CNSAOS",
+    "rank": 33,
+    "w": 2,
+    "l": 4,
+    "t": 0,
+    "npAvg": 107.66666666666667,
+    "opr": 17.39207613806031,
+    "maxNp": 222
+   },
+   {
+    "event": "CNSHOS1",
+    "rank": 17,
+    "w": 2,
+    "l": 3,
+    "t": 0,
+    "npAvg": 91.8,
+    "opr": 18.891304297568794,
+    "maxNp": 156
+   },
+   {
+    "event": "CNSHQ1",
+    "rank": 37,
+    "w": 2,
+    "l": 4,
+    "t": 0,
+    "npAvg": 99.16666666666667,
+    "opr": 16.28196619702097,
+    "maxNp": 144
+   },
+   {
+    "event": "CNSHQ2",
+    "rank": 29,
+    "w": 0,
+    "l": 6,
+    "t": 0,
+    "npAvg": 146.5,
+    "opr": 50.65125494052033,
+    "maxNp": 185
+   }
+  ],
+  "awards": [
+   {
+    "s": 2026,
+    "e": "CNSHQ1",
+    "t": "Design",
+    "p": 2
+   },
+   {
+    "s": 2025,
+    "e": "CNSHOS1",
+    "t": "Reach",
+    "p": 1
+   }
+  ],
+  "missing": [
+   "2026 CNSHQ3 stats null",
+   "team website null"
+  ]
+ },
+ {
+  "number": 31596,
+  "name": "Falcons",
+  "school": "Shanghai Pinghe School",
+  "city": "PUDONG",
+  "state": "SH",
+  "country": "China",
+  "rookieYear": 2025,
+  "website": "https://ftc31596.netlify.app/",
+  "e2026": [
+   {
+    "event": "CNCHQ1",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   },
+   {
+    "event": "CNSHQ3",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   }
+  ],
+  "e2025": [
+   {
+    "event": "AUSYOS",
+    "rank": 4,
+    "w": 6,
+    "l": 2,
+    "t": 0,
+    "npAvg": 251.5,
+    "opr": 175.71879693107698,
+    "maxNp": 307
+   },
+   {
+    "event": "CNBEQ1",
+    "rank": 11,
+    "w": 4,
+    "l": 2,
+    "t": 0,
+    "npAvg": 152.5,
+    "opr": 96.28795364923636,
+    "maxNp": 189
+   },
+   {
+    "event": "CNCMP",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   },
+   {
+    "event": "CNCMPBSH",
+    "rank": 21,
+    "w": 3,
+    "l": 3,
+    "t": 0,
+    "npAvg": 173.33333333333334,
+    "opr": 89.37237125123481,
+    "maxNp": 216
+   },
+   {
+    "event": "CNSAOS",
+    "rank": 40,
+    "w": 1,
+    "l": 5,
+    "t": 0,
+    "npAvg": 123.66666666666667,
+    "opr": 57.23689849279557,
+    "maxNp": 194
+   },
+   {
+    "event": "CNSHOS1",
+    "rank": 11,
+    "w": 2,
+    "l": 3,
+    "t": 0,
+    "npAvg": 154.6,
+    "opr": 89.35922391070301,
+    "maxNp": 276
+   },
+   {
+    "event": "CNSHQ1",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   },
+   {
+    "event": "USCANOSMS1",
+    "rank": 6,
+    "w": 3,
+    "l": 3,
+    "t": 0,
+    "npAvg": 201.5,
+    "opr": 129.75053345150545,
+    "maxNp": 300
+   }
+  ],
+  "awards": [
+   {
+    "s": 2025,
+    "e": "USCANOSMS1",
+    "t": "Innovate",
+    "p": 2
+   },
+   {
+    "s": 2025,
+    "e": "CNSHOS1",
+    "t": "Finalist",
+    "p": 2
+   },
+   {
+    "s": 2025,
+    "e": "CNSHOS1",
+    "t": "Connect",
+    "p": 2
+   },
+   {
+    "s": 2025,
+    "e": "CNBEQ1",
+    "t": "Innovate",
+    "p": 2
+   }
+  ],
+  "missing": [
+   "2026 CNCHQ1 stats null",
+   "2026 CNSHQ3 stats null",
+   "2025 CNCMP stats null",
+   "2025 CNSHQ1 stats null"
+  ]
+ },
+ {
+  "number": 32235,
+  "name": "Ares",
+  "school": "YK Pao School",
+  "city": "Songjiang District",
+  "state": "SH",
+  "country": "China",
+  "rookieYear": 2025,
+  "website": null,
+  "e2026": [
+   {
+    "event": "CNHAQ2",
+    "rank": 22,
+    "w": 1,
+    "l": 5,
+    "t": 0,
+    "npAvg": 117.83333333333333,
+    "opr": 50.08255490136316,
+    "maxNp": 147
+   },
+   {
+    "event": "CNSHQ3",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   }
+  ],
+  "e2025": [
+   {
+    "event": "CNBEQ1",
+    "rank": 10,
+    "w": 4,
+    "l": 2,
+    "t": 0,
+    "npAvg": 130,
+    "opr": 59.435470495047824,
+    "maxNp": 166
+   },
+   {
+    "event": "CNCMP",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   },
+   {
+    "event": "CNCMPLB",
+    "rank": 22,
+    "w": 2,
+    "l": 4,
+    "t": 0,
+    "npAvg": 164.66666666666666,
+    "opr": 69.80763090130674,
+    "maxNp": 217
+   },
+   {
+    "event": "CNSHOS",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   },
+   {
+    "event": "CNSHQ1",
+    "rank": 33,
+    "w": 2,
+    "l": 4,
+    "t": 0,
+    "npAvg": 111,
+    "opr": 66.76088013762846,
+    "maxNp": 163
+   }
+  ],
+  "awards": [
+   {
+    "s": 2025,
+    "e": "CNSHQ1",
+    "t": "Design",
+    "p": 2
+   },
+   {
+    "s": 2025,
+    "e": "CNBEQ1",
+    "t": "Reach",
+    "p": 1
+   }
+  ],
+  "missing": [
+   "2026 CNSHQ3 stats null",
+   "2025 CNCMP stats null",
+   "2025 CNSHOS stats null",
+   "team website null"
+  ]
+ },
+ {
+  "number": 32330,
+  "name": "Turing Echo",
+  "school": "Shanghai Chuansha High School Youren Branch",
+  "city": "Chuansha",
+  "state": "SH",
+  "country": "China",
+  "rookieYear": 2025,
+  "website": null,
+  "e2026": [
+   {
+    "event": "CNGUQ1",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   },
+   {
+    "event": "CNSHQ3",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   }
+  ],
+  "e2025": [
+   {
+    "event": "CNSAOS",
+    "rank": 36,
+    "w": 1,
+    "l": 4,
+    "t": 1,
+    "npAvg": 107,
+    "opr": 38.358419888621164,
+    "maxNp": 173
+   },
+   {
+    "event": "CNSHOS1",
+    "rank": 16,
+    "w": 2,
+    "l": 3,
+    "t": 0,
+    "npAvg": 113.6,
+    "opr": 17.666384180112814,
+    "maxNp": 209
+   }
+  ],
+  "awards": [
+   {
+    "s": 2025,
+    "e": "CNSAOS",
+    "t": "Reach",
+    "p": 2
+   },
+   {
+    "s": 2025,
+    "e": "CNSHOS1",
+    "t": "JudgesChoice",
+    "p": 1
+   }
+  ],
+  "missing": [
+   "2026 CNGUQ1 stats null",
+   "2026 CNSHQ3 stats null",
+   "team website null"
+  ]
+ },
+ {
+  "number": 33982,
+  "name": "FORMSHOP",
+  "school": "Family/Community",
+  "city": "上海",
+  "state": "SH",
+  "country": "China",
+  "rookieYear": 2025,
+  "website": null,
+  "e2026": [
+   {
+    "event": "CNSHQ3",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   }
+  ],
+  "e2025": [
+   {
+    "event": "CNSAOS",
+    "rank": 32,
+    "w": 3,
+    "l": 3,
+    "t": 0,
+    "npAvg": 135.33333333333334,
+    "opr": 44.14310003747663,
+    "maxNp": 203
+   }
+  ],
+  "awards": [],
+  "missing": [
+   "2026 CNSHQ3 stats null",
+   "website null",
+   "no awards"
+  ]
+ },
+ {
+  "number": 36694,
+  "name": "RoboCloud",
+  "school": "Hangzhou Yungu School",
+  "city": "Hangzhou",
+  "state": "ZJ",
+  "country": "China",
+  "rookieYear": 2026,
+  "website": null,
+  "e2026": [
+   {
+    "event": "CNHAQ2",
+    "rank": 19,
+    "w": 2,
+    "l": 4,
+    "t": 0,
+    "npAvg": 106.33333333333333,
+    "opr": 39.172351714081664,
+    "maxNp": 176
+   },
+   {
+    "event": "CNSHQ3",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   }
+  ],
+  "e2025": [],
+  "awards": [
+   {
+    "s": 2026,
+    "e": "CNHAQ2",
+    "t": "Reach",
+    "p": 1
+   }
+  ],
+  "missing": [
+   "2026 CNSHQ3 stats null",
+   "website null",
+   "no 2025 events"
+  ]
+ },
+ {
+  "number": 37050,
+  "name": "Sol Invictus",
+  "school": "Shanghai Foreign Language School Affiliated to SISU",
+  "city": "shanghai",
+  "state": "SH",
+  "country": "China",
+  "rookieYear": 2026,
+  "website": null,
+  "e2026": [
+   {
+    "event": "CNSHQ1",
+    "rank": 16,
+    "w": 2,
+    "l": 4,
+    "t": 0,
+    "npAvg": 114.16666666666667,
+    "opr": 52.196478455882364,
+    "maxNp": 157
+   },
+   {
+    "event": "CNSHQ3",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   }
+  ],
+  "e2025": [],
+  "awards": [
+   {
+    "s": 2026,
+    "e": "CNSHQ1",
+    "t": "Think",
+    "p": 2
+   }
+  ],
+  "missing": [
+   "2026 CNSHQ3 stats null",
+   "website null",
+   "no 2025 events"
+  ]
+ },
+ {
+  "number": 37064,
+  "name": "MITO-1",
+  "school": "Unknown",
+  "city": "suzhou",
+  "state": "JS",
+  "country": "China",
+  "rookieYear": 2026,
+  "website": null,
+  "e2026": [
+   {
+    "event": "CNSHQ3",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   }
+  ],
+  "e2025": [],
+  "awards": [],
+  "missing": [
+   "2026 CNSHQ3 stats null",
+   "website null",
+   "no 2025 events",
+   "no awards"
+  ]
+ },
+ {
+  "number": 37502,
+  "name": "Typhoon Dolphin",
+  "school": "Keystone Academy of Beijing",
+  "city": "Beijing",
+  "state": "BJ",
+  "country": "China",
+  "rookieYear": 2026,
+  "website": null,
+  "e2026": [
+   {
+    "event": "CNSHQ1",
+    "rank": 24,
+    "w": 1,
+    "l": 5,
+    "t": 0,
+    "npAvg": 61.333333333333336,
+    "opr": 18.428067325439937,
+    "maxNp": 146
+   },
+   {
+    "event": "CNSHQ3",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   }
+  ],
+  "e2025": [],
+  "awards": [
+   {
+    "s": 2026,
+    "e": "CNSHQ1",
+    "t": "Connect",
+    "p": 1
+   }
+  ],
+  "missing": []
+ },
+ {
+  "number": 37781,
+  "name": "FORMCORE",
+  "school": "Family/Community",
+  "city": "上海",
+  "state": "SH",
+  "country": "China",
+  "rookieYear": 2026,
+  "website": null,
+  "e2026": [
+   {
+    "event": "CNSHQ3",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   }
+  ],
+  "e2025": [],
+  "awards": [],
+  "missing": []
+ },
+ {
+  "number": 37841,
+  "name": "Lightning Marlin",
+  "school": "Keystone Academy of Beijing",
+  "city": "Beijing",
+  "state": "BJ",
+  "country": "China",
+  "rookieYear": 2026,
+  "website": null,
+  "e2026": [
+   {
+    "event": "CNSHQ1",
+    "rank": 20,
+    "w": 2,
+    "l": 4,
+    "t": 0,
+    "npAvg": 91.5,
+    "opr": 33.039759562160505,
+    "maxNp": 157
+   },
+   {
+    "event": "CNSHQ3",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   }
+  ],
+  "e2025": [],
+  "awards": [
+   {
+    "s": 2026,
+    "e": "CNSHQ1",
+    "t": "Reach",
+    "p": 2
+   }
+  ],
+  "missing": []
+ },
+ {
+  "number": 38301,
+  "name": "RCF FTC",
+  "school": "RCF Experimental School",
+  "city": "Beijing",
+  "state": "BJ",
+  "country": "China",
+  "rookieYear": 2026,
+  "website": null,
+  "e2026": [
+   {
+    "event": "CNSHQ3",
+    "rank": null,
+    "w": null,
+    "l": null,
+    "t": null,
+    "npAvg": null,
+    "opr": null,
+    "maxNp": null
+   }
+  ],
+  "e2025": [],
+  "awards": [],
+  "missing": []
+ }
+]

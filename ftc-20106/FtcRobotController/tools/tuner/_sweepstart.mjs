@@ -1,0 +1,11 @@
+import { DashClient, sleep } from './dash.mjs';
+const c = new DashClient();
+await c.connect();
+await sleep(800);
+const send = (o) => c.ws.send(JSON.stringify(o));
+send({ type: 'STOP_OP_MODE' }); await sleep(1000);
+send({ type: 'INIT_OP_MODE', opModeName: '模拟输入测试' }); await sleep(2000);
+send({ type: 'START_OP_MODE' });
+console.log('started, waiting 42s...');
+await sleep(42000);
+process.exit(0);

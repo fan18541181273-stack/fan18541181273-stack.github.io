@@ -1,0 +1,131 @@
+[
+  {
+    "number": 25720,
+    "name": "Fatal Nemesis",
+    "school": "Harrow International School Shanghai",
+    "city": "shanghai",
+    "state": "SH",
+    "country": "China",
+    "rookieYear": 2024,
+    "website": null,
+    "e2026": [
+      {"event": "CNCHQ2", "rank": null, "w": null, "l": null, "t": null, "qmp": null, "npAvg": null, "opr": null, "maxNp": null},
+      {"event": "CNSHQ3", "rank": null, "w": null, "l": null, "t": null, "qmp": null, "npAvg": null, "opr": null, "maxNp": null}
+    ],
+    "e2025": [
+      {"event": "CNBEQ2", "rank": 6, "w": 5, "l": 1, "t": 0, "qmp": 6, "npAvg": 169.0, "opr": 113.09, "maxNp": 235.0},
+      {"event": "CNCMP", "rank": null, "w": null, "l": null, "t": null, "qmp": null, "npAvg": null, "opr": null, "maxNp": null},
+      {"event": "CNCMPLB", "rank": 11, "w": 3, "l": 3, "t": 0, "qmp": 6, "npAvg": 191.5, "opr": 95.47, "maxNp": 240.0},
+      {"event": "CNSHQ1", "rank": 23, "w": 2, "l": 4, "t": 0, "qmp": 6, "npAvg": 185.83, "opr": 98.84, "maxNp": 263.0},
+      {"event": "FPEIST", "rank": null, "w": null, "l": null, "t": null, "qmp": null, "npAvg": null, "opr": null, "maxNp": null},
+      {"event": "FPEISTVDIV", "rank": 2, "w": 6, "l": 2, "t": 0, "qmp": 8, "npAvg": 195.88, "opr": 145.24, "maxNp": 242.0}
+    ],
+    "awards": [
+      {"s": 2024, "e": "CNCHQ", "t": "Finalist", "p": 2},
+      {"s": 2024, "e": "CNCHQ", "t": "Think", "p": 1},
+      {"s": 2024, "e": "CNCMP", "t": "Control", "p": 3},
+      {"s": 2025, "e": "CNBEQ2", "t": "Finalist", "p": 2},
+      {"s": 2025, "e": "CNBEQ2", "t": "Sustain", "p": 1},
+      {"s": 2025, "e": "CNSHQ1", "t": "Inspire", "p": 1},
+      {"s": 2025, "e": "CNSHQ1", "t": "Winner", "p": 2},
+      {"s": 2025, "e": "CNCMP", "t": "DivisionFinalist", "p": 2},
+      {"s": 2025, "e": "FPEIST", "t": "Winner", "p": 2},
+      {"s": 2025, "e": "FPEIST", "t": "DivisionWinner", "p": 2},
+      {"s": 2025, "e": "FPEISTVDIV", "t": "Winner", "p": 2},
+      {"s": 2025, "e": "FPEISTVDIV", "t": "Design", "p": 1}
+    ],
+    "missing": [
+      "2026 CNCHQ2 stats null (event not yet played)",
+      "2026 CNSHQ3 stats null (event not yet played)",
+      "2025 CNCMP stats null",
+      "2025 FPEIST stats null"
+    ]
+  },
+  {
+    "number": 27501,
+    "name": "EFZ Robotics",
+    "school": "NO.2 High School of East China Normal University",
+    "city": "SHANGHAI",
+    "state": "SH",
+    "country": "China",
+    "rookieYear": 2024,
+    "website": "http://www.hsefz.cn",
+    "e2026": [
+      {"event": "CNGUQ2", "rank": null, "w": null, "l": null, "t": null, "qmp": null, "npAvg": null, "opr": null, "maxNp": null},
+      {"event": "CNSHQ2", "rank": 18, "w": 2, "l": 4, "t": 0, "qmp": 6, "npAvg": 129.33, "opr": 30.35, "maxNp": 202.0},
+      {"event": "CNSHQ3", "rank": null, "w": null, "l": null, "t": null, "qmp": null, "npAvg": null, "opr": null, "maxNp": null}
+    ],
+    "e2025": [
+      {"event": "CNCMP", "rank": null, "w": null, "l": null, "t": null, "qmp": null, "npAvg": null, "opr": null, "maxNp": null},
+      {"event": "CNCMPBSH", "rank": 9, "w": 4, "l": 2, "t": 0, "qmp": 6, "npAvg": 250.0, "opr": 135.95, "maxNp": 288.0},
+      {"event": "CNSAOS", "rank": 1, "w": 5, "l": 1, "t": 0, "qmp": 6, "npAvg": 280.83, "opr": 200.21, "maxNp": 323.0},
+      {"event": "CNSHOS1", "rank": 1, "w": 4, "l": 1, "t": 0, "qmp": 5, "npAvg": 218.6, "opr": 168.31, "maxNp": 276.0},
+      {"event": "CNSHQ1", "rank": 19, "w": 2, "l": 4, "t": 0, "qmp": 6, "npAvg": 160.33, "opr": 93.71, "maxNp": 188.0},
+      {"event": "CNSHQ2", "rank": 8, "w": 4, "l": 2, "t": 0, "qmp": 6, "npAvg": 195.33, "opr": 98.61, "maxNp": 232.0},
+      {"event": "FTCCMP1", "rank": null, "w": null, "l": null, "t": null, "qmp": null, "npAvg": null, "opr": null, "maxNp": null},
+      {"event": "FTCCMP1FRAN", "rank": 9, "w": 6, "l": 4, "t": 0, "qmp": 10, "npAvg": 273.2, "opr": 174.94, "maxNp": 392.0}
+    ],
+    "awards": [
+      {"s": 2025, "e": "CNSHQ2", "t": "Connect", "p": 1},
+      {"s": 2025, "e": "CNCMP", "t": "Inspire", "p": 1},
+      {"s": 2025, "e": "FTCCMP1FRAN", "t": "Finalist", "p": 2},
+      {"s": 2025, "e": "CNSHOS1", "t": "Winner", "p": 1},
+      {"s": 2025, "e": "CNSHOS1", "t": "Sustain", "p": 1},
+      {"s": 2025, "e": "CNSAOS", "t": "Winner", "p": 1},
+      {"s": 2025, "e": "CNSAOS", "t": "Control", "p": 1},
+      {"s": 2026, "e": "CNSHQ2", "t": "Inspire", "p": 1}
+    ],
+    "missing": [
+      "2026 CNGUQ2 stats null (event not yet played)",
+      "2026 CNSHQ3 stats null (event not yet played)",
+      "2025 CNCMP stats null",
+      "2025 FTCCMP1 stats null"
+    ]
+  },
+  {
+    "number": 28270,
+    "name": "E2Truth",
+    "school": "Family/Community",
+    "city": "Linfen City",
+    "state": "SX",
+    "country": "China",
+    "rookieYear": 2024,
+    "website": null,
+    "e2026": [
+      {"event": "CNSHQ3", "rank": null, "w": null, "l": null, "t": null, "qmp": null, "npAvg": null, "opr": null, "maxNp": null},
+      {"event": "CNSHQ4", "rank": null, "w": null, "l": null, "t": null, "qmp": null, "npAvg": null, "opr": null, "maxNp": null}
+    ],
+    "e2025": [
+      {"event": "CNBEQ1", "rank": 18, "w": 2, "l": 4, "t": 0, "qmp": 6, "npAvg": 94.17, "opr": 32.84, "maxNp": 162.0}
+    ],
+    "awards": [],
+    "missing": [
+      "2026 CNSHQ3 stats null (event not yet played)",
+      "2026 CNSHQ4 stats null (event not yet played)"
+    ]
+  },
+  {
+    "number": 30844,
+    "name": "CKWA Robotic",
+    "school": "Beijing Chaoyang Kaiwen Academy",
+    "city": "Beijing",
+    "state": "BJ",
+    "country": "China",
+    "rookieYear": 2025,
+    "website": null,
+    "e2026": [
+      {"event": "CNCHQ2", "rank": null, "w": null, "l": null, "t": null, "qmp": null, "npAvg": null, "opr": null, "maxNp": null},
+      {"event": "CNSHQ3", "rank": null, "w": null, "l": null, "t": null, "qmp": null, "npAvg": null, "opr": null, "maxNp": null}
+    ],
+    "e2025": [
+      {"event": "CNBEQ1", "rank": 22, "w": 3, "l": 3, "t": 0, "qmp": 6, "npAvg": 91.67, "opr": 25.44, "maxNp": 156.0},
+      {"event": "CNSHOS1", "rank": 13, "w": 3, "l": 2, "t": 0, "qmp": 5, "npAvg": 112.2, "opr": 55.87, "maxNp": 245.0},
+      {"event": "CNSHQ1", "rank": 16, "w": 4, "l": 2, "t": 0, "qmp": 6, "npAvg": 131.83, "opr": 43.99, "maxNp": 169.0}
+    ],
+    "awards": [],
+    "missing": [
+      "2026 CNCHQ2 stats null (event not yet played)",
+      "2026 CNSHQ3 stats null (event not yet played)"
+    ]
+  }
+]

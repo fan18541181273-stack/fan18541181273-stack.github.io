@@ -1,0 +1,109 @@
+﻿# FTC SDK 12.0.0 Vision AAR -> javap 输出（权威 API 形状）
+# AAR: <gradle-cache>/org.firstinspires.ftc/Vision/12.0.0/Vision-12.0.0.aar
+# 生成: 2026-12-03 03:50:47
+
+================ org.firstinspires.ftc.vision.apriltag.AprilTagDetection ================
+Compiled from "AprilTagDetection.java"
+public abstract class org.firstinspires.ftc.vision.apriltag.AprilTagDetection {
+  public final org.firstinspires.ftc.vision.apriltag.AprilTagPoseFtc ftcPose;
+  public final org.firstinspires.ftc.vision.apriltag.AprilTagPoseRaw rawPose;
+  public final org.firstinspires.ftc.robotcore.external.navigation.Pose3D robotPose;
+  public final long frameAcquisitionNanoTime;
+  public final org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit distanceUnit;
+  public org.firstinspires.ftc.vision.apriltag.AprilTagDetection(org.firstinspires.ftc.vision.apriltag.AprilTagPoseFtc, org.firstinspires.ftc.vision.apriltag.AprilTagPoseRaw, org.firstinspires.ftc.robotcore.external.navigation.Pose3D, long, org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit);
+}
+
+================ org.firstinspires.ftc.vision.apriltag.AprilTagSingleDetection ================
+Compiled from "AprilTagSingleDetection.java"
+public class org.firstinspires.ftc.vision.apriltag.AprilTagSingleDetection extends org.firstinspires.ftc.vision.apriltag.AprilTagDetection {
+  public final int id;
+  public final int hamming;
+  public final float decisionMargin;
+  public final org.opencv.core.Point[] corners;
+  public final org.opencv.core.Point center;
+  public final org.firstinspires.ftc.vision.apriltag.AprilTagMetadata metadata;
+  public org.firstinspires.ftc.vision.apriltag.AprilTagSingleDetection(int, int, float, org.opencv.core.Point, org.opencv.core.Point[], org.firstinspires.ftc.vision.apriltag.AprilTagMetadata, org.firstinspires.ftc.vision.apriltag.AprilTagPoseFtc, org.firstinspires.ftc.vision.apriltag.AprilTagPoseRaw, org.firstinspires.ftc.robotcore.external.navigation.Pose3D, long, org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit);
+}
+
+================ org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection ================
+Compiled from "AprilTagClusterDetection.java"
+public class org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection extends org.firstinspires.ftc.vision.apriltag.AprilTagDetection {
+  public final int percentClusterFound;
+  public final org.firstinspires.ftc.vision.apriltag.AprilTagClusterMetadata metadata;
+  public org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection(int, org.firstinspires.ftc.vision.apriltag.AprilTagClusterMetadata, org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit, org.firstinspires.ftc.vision.apriltag.AprilTagPoseFtc, org.firstinspires.ftc.vision.apriltag.AprilTagPoseRaw, org.firstinspires.ftc.robotcore.external.navigation.Pose3D, long);
+}
+
+================ org.firstinspires.ftc.vision.apriltag.AprilTagClusterMetadata ================
+Compiled from "AprilTagClusterMetadata.java"
+public class org.firstinspires.ftc.vision.apriltag.AprilTagClusterMetadata {
+  public final java.lang.String name;
+  public final java.lang.String shortName;
+  public final org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit distanceUnit;
+  public final org.firstinspires.ftc.robotcore.external.matrices.VectorF fieldPosition;
+  public final org.firstinspires.ftc.robotcore.external.navigation.Quaternion fieldOrientation;
+  double xExtentMin;
+  double xExtentMax;
+  double yExtentMin;
+  double yExtentMax;
+  double zExtentMin;
+  double zExtentMax;
+  double largestTagSize;
+  java.util.ArrayList<org.firstinspires.ftc.vision.apriltag.AprilTagClusterMemberMetadata> clusterMembers;
+  public org.firstinspires.ftc.vision.apriltag.AprilTagClusterMetadata(java.util.ArrayList<org.firstinspires.ftc.vision.apriltag.AprilTagClusterMemberMetadata>, java.lang.String, java.lang.String, org.firstinspires.ftc.robotcore.external.matrices.VectorF, org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit, org.firstinspires.ftc.robotcore.external.navigation.Quaternion);
+  protected boolean containsTagId(int);
+  protected java.util.ArrayList<java.lang.Integer> getMemberIds();
+  protected org.firstinspires.ftc.vision.apriltag.AprilTagClusterMemberMetadata getMemberMetadata(int);
+}
+
+================ org.firstinspires.ftc.vision.apriltag.AprilTagPoseFtc ================
+Compiled from "AprilTagPoseFtc.java"
+public class org.firstinspires.ftc.vision.apriltag.AprilTagPoseFtc {
+  public final double x;
+  public final double y;
+  public final double z;
+  public final double yaw;
+  public final double pitch;
+  public final double roll;
+  public final double range;
+  public final double bearing;
+  public final double elevation;
+  public org.firstinspires.ftc.vision.apriltag.AprilTagPoseFtc(double, double, double, double, double, double, double, double, double);
+}
+
+================ org.firstinspires.ftc.vision.apriltag.AprilTagProcessor ================
+Compiled from "AprilTagProcessor.java"
+public abstract class org.firstinspires.ftc.vision.apriltag.AprilTagProcessor implements org.firstinspires.ftc.vision.VisionProcessor {
+  public static final int THREADS_DEFAULT;
+  public org.firstinspires.ftc.vision.apriltag.AprilTagProcessor();
+  public static org.firstinspires.ftc.vision.apriltag.AprilTagProcessor easyCreateWithDefaults();
+  public abstract void setDecimation(float);
+  public abstract void setPoseSolver(org.firstinspires.ftc.vision.apriltag.AprilTagProcessor$PoseSolver);
+  public abstract int getPerTagAvgPoseSolveTime();
+  public abstract java.util.ArrayList<org.firstinspires.ftc.vision.apriltag.AprilTagDetection> getDetections();
+  public abstract java.util.ArrayList<org.firstinspires.ftc.vision.apriltag.AprilTagDetection> getFreshDetections();
+}
+
+================ org.firstinspires.ftc.vision.VisionPortal ================
+Compiled from "VisionPortal.java"
+public abstract class org.firstinspires.ftc.vision.VisionPortal implements org.firstinspires.ftc.robotcore.external.stream.CameraStreamSource {
+  public static final int DEFAULT_VIEW_CONTAINER_ID;
+  public org.firstinspires.ftc.vision.VisionPortal();
+  public static int[] makeMultiPortalView(int, org.firstinspires.ftc.vision.VisionPortal$MultiPortalLayout);
+  public static org.firstinspires.ftc.vision.VisionPortal easyCreateWithDefaults(org.firstinspires.ftc.robotcore.external.hardware.camera.BuiltinCameraDirection, org.firstinspires.ftc.vision.VisionProcessor...);
+  public static org.firstinspires.ftc.vision.VisionPortal easyCreateWithDefaults(org.firstinspires.ftc.robotcore.external.hardware.camera.CameraName, org.firstinspires.ftc.vision.VisionProcessor...);
+  public abstract void setProcessorEnabled(org.firstinspires.ftc.vision.VisionProcessor, boolean);
+  public abstract boolean getProcessorEnabled(org.firstinspires.ftc.vision.VisionProcessor);
+  public abstract org.firstinspires.ftc.vision.VisionPortal$CameraState getCameraState();
+  public abstract void saveNextFrameRaw(java.lang.String);
+  public abstract void stopStreaming();
+  public abstract void resumeStreaming();
+  public abstract void stopLiveView();
+  public abstract void resumeLiveView();
+  public abstract float getFps();
+  public abstract <T extends org.firstinspires.ftc.robotcore.external.hardware.camera.controls.CameraControl> T getCameraControl(java.lang.Class<T>);
+  public abstract void setActiveCamera(org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName);
+  public abstract org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName getActiveCamera();
+  public abstract void close();
+  static {};
+}
+

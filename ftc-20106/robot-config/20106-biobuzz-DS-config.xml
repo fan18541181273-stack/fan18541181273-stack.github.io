@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<Robot type="FirstInspires-FTC">
+    <LynxUsbDevice name="Control Hub Portal" serialNumber="(embedded)" parentModuleAddress="173">
+        <LynxModule name="Expansion Hub 2" port="2">
+            <goBILDA5202SeriesMotor name="shooter1" port="0" />
+            <goBILDA5202SeriesMotor name="shooter2" port="1" />
+            <goBILDA5202SeriesMotor name="transit" port="2" />
+            <goBILDA5202SeriesMotor name="intake" port="3" />
+            <Servo name="blocker" port="0" />
+        </LynxModule>
+        <ServoHub name="Servo Hub 3" port="3">
+            <Servo name="c1" port="0" />
+            <Servo name="c2" port="1" />
+            <Servo name="t1" port="2" />
+            <Servo name="t2" port="3" />
+        </ServoHub>
+        <LynxModule name="Control Hub" port="173">
+            <goBILDA5202SeriesMotor name="lf" port="0" />
+            <goBILDA5202SeriesMotor name="lb" port="1" />
+            <RevRobotics20HDHexMotor name="rf" port="2" />
+            <goBILDA5202SeriesMotor name="rb" port="3" />
+            <Servo name="s0" port="0" />
+            <Servo name="s1" port="1" />
+            <Servo name="s2" port="2" />
+            <Servo name="s3" port="3" />
+            <Servo name="s4" port="4" />
+            <Servo name="led" port="5" />
+            <DigitalDevice name="0" port="0" />
+            <DigitalDevice name="1" port="1" />
+            <DigitalDevice name="2" port="2" />
+            <DigitalDevice name="3" port="3" />
+            <LynxEmbeddedIMU name="imu" port="0" bus="0" />
+            <goBILDAPinpoint name="od" port="0" bus="2" />
+            <AnalogInput name="gimbalPot" port="0" />
+        </LynxModule>
+    </LynxUsbDevice>
+</Robot>

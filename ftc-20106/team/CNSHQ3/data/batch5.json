@@ -1,0 +1,74 @@
+[
+  {
+    "number": 33982,
+    "name": "FORMSHOP",
+    "school": "Family/Community",
+    "city": "上海",
+    "state": "SH",
+    "country": "China",
+    "rookieYear": 2025,
+    "website": null,
+    "e2026": [
+      {"event": "CNSHQ3", "rank": null, "w": null, "l": null, "t": null, "npAvg": null, "opr": null, "maxNp": null}
+    ],
+    "e2025": [
+      {"event": "CNSAOS", "rank": 32, "w": 3, "l": 3, "t": 0, "npAvg": 135.33333333333334, "opr": 44.14310003747663, "maxNp": 203}
+    ],
+    "awards": [],
+    "missing": ["2026 CNSHQ3 stats null", "website null", "no awards"]
+  },
+  {
+    "number": 36694,
+    "name": "RoboCloud",
+    "school": "Hangzhou Yungu School",
+    "city": "Hangzhou",
+    "state": "ZJ",
+    "country": "China",
+    "rookieYear": 2026,
+    "website": null,
+    "e2026": [
+      {"event": "CNHAQ2", "rank": 19, "w": 2, "l": 4, "t": 0, "npAvg": 106.33333333333333, "opr": 39.172351714081664, "maxNp": 176},
+      {"event": "CNSHQ3", "rank": null, "w": null, "l": null, "t": null, "npAvg": null, "opr": null, "maxNp": null}
+    ],
+    "e2025": [],
+    "awards": [
+      {"s": 2026, "e": "CNHAQ2", "t": "Reach", "p": 1}
+    ],
+    "missing": ["2026 CNSHQ3 stats null", "website null", "no 2025 events"]
+  },
+  {
+    "number": 37050,
+    "name": "Sol Invictus",
+    "school": "Shanghai Foreign Language School Affiliated to SISU",
+    "city": "shanghai",
+    "state": "SH",
+    "country": "China",
+    "rookieYear": 2026,
+    "website": null,
+    "e2026": [
+      {"event": "CNSHQ1", "rank": 16, "w": 2, "l": 4, "t": 0, "npAvg": 114.16666666666667, "opr": 52.196478455882364, "maxNp": 157},
+      {"event": "CNSHQ3", "rank": null, "w": null, "l": null, "t": null, "npAvg": null, "opr": null, "maxNp": null}
+    ],
+    "e2025": [],
+    "awards": [
+      {"s": 2026, "e": "CNSHQ1", "t": "Think", "p": 2}
+    ],
+    "missing": ["2026 CNSHQ3 stats null", "website null", "no 2025 events"]
+  },
+  {
+    "number": 37064,
+    "name": "MITO-1",
+    "school": "Unknown",
+    "city": "suzhou",
+    "state": "JS",
+    "country": "China",
+    "rookieYear": 2026,
+    "website": null,
+    "e2026": [
+      {"event": "CNSHQ3", "rank": null, "w": null, "l": null, "t": null, "npAvg": null, "opr": null, "maxNp": null}
+    ],
+    "e2025": [],
+    "awards": [],
+    "missing": ["2026 CNSHQ3 stats null", "website null", "no 2025 events", "no awards"]
+  }
+]

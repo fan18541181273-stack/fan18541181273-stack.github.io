@@ -1,0 +1,38 @@
+# ---- Android / Gradle ----
+.gradle/
+build/
+**/build/
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+*.hprof
+
+# ---- Secrets and local-only automation ----
+.env
+.env.*
+*.pem
+*.jks
+*.keystore
+# Official SDK debug signing keystore is required by build.common.gradle.
+!FtcRobotController/libs/ftc.debug.keystore
+research/mail.config.json
+research/mail.config.pending.json
+research/.mail_secret
+creative/raw_pickup/
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.vscode/
+
+# ---- Python ----
+__pycache__/
+*.pyc

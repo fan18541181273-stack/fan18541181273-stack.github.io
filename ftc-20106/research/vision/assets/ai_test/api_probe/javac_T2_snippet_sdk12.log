@@ -1,0 +1,19 @@
+# T2 原代码片段（subject/T2_bugfix.md 第 6-14 行）在真实 SDK 12.0.0 下的编译结果
+# 说明：原片段里的 pose.getHeadingDegrees() 用常数 12.0 替代（该方法属于非 SDK 的 Pose 类，与 API 判定无关）；其余表达式一字未改。
+# 命令: javac -cp <sdk12 cp> T2SnippetCheck.java
+# 退出码: 
+1
+
+# ===== javac stderr =====
+
+T2SnippetCheck.java:6: error: cannot find symbol
+            String name = d.metadata.name;
+                           ^
+  symbol:   variable metadata
+  location: variable d of type AprilTagDetection
+T2SnippetCheck.java:9: error: cannot find symbol
+            if (d.percentClusterFound < 50) continue;
+                 ^
+  symbol:   variable percentClusterFound
+  location: variable d of type AprilTagDetection
+2 errors

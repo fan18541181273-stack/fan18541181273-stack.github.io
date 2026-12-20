@@ -1,0 +1,126 @@
+[
+  {
+    "number": 37502,
+    "name": "Typhoon Dolphin",
+    "school": "Keystone Academy of Beijing",
+    "city": "Beijing",
+    "state": "BJ",
+    "country": "China",
+    "rookieYear": 2026,
+    "website": null,
+    "e2026": [
+      {
+        "event": "CNSHQ1",
+        "rank": 24,
+        "w": 1,
+        "l": 5,
+        "t": 0,
+        "npAvg": 61.333333333333336,
+        "opr": 18.428067325439937,
+        "maxNp": 146
+      },
+      {
+        "event": "CNSHQ3",
+        "rank": null,
+        "w": null,
+        "l": null,
+        "t": null,
+        "npAvg": null,
+        "opr": null,
+        "maxNp": null
+      }
+    ],
+    "e2025": [],
+    "awards": [
+      { "s": 2026, "e": "CNSHQ1", "t": "Connect", "p": 1 }
+    ],
+    "missing": []
+  },
+  {
+    "number": 37781,
+    "name": "FORMCORE",
+    "school": "Family/Community",
+    "city": "\u4e0a\u6d77",
+    "state": "SH",
+    "country": "China",
+    "rookieYear": 2026,
+    "website": null,
+    "e2026": [
+      {
+        "event": "CNSHQ3",
+        "rank": null,
+        "w": null,
+        "l": null,
+        "t": null,
+        "npAvg": null,
+        "opr": null,
+        "maxNp": null
+      }
+    ],
+    "e2025": [],
+    "awards": [],
+    "missing": []
+  },
+  {
+    "number": 37841,
+    "name": "Lightning Marlin",
+    "school": "Keystone Academy of Beijing",
+    "city": "Beijing",
+    "state": "BJ",
+    "country": "China",
+    "rookieYear": 2026,
+    "website": null,
+    "e2026": [
+      {
+        "event": "CNSHQ1",
+        "rank": 20,
+        "w": 2,
+        "l": 4,
+        "t": 0,
+        "npAvg": 91.5,
+        "opr": 33.039759562160505,
+        "maxNp": 157
+      },
+      {
+        "event": "CNSHQ3",
+        "rank": null,
+        "w": null,
+        "l": null,
+        "t": null,
+        "npAvg": null,
+        "opr": null,
+        "maxNp": null
+      }
+    ],
+    "e2025": [],
+    "awards": [
+      { "s": 2026, "e": "CNSHQ1", "t": "Reach", "p": 2 }
+    ],
+    "missing": []
+  },
+  {
+    "number": 38301,
+    "name": "RCF FTC",
+    "school": "RCF Experimental School",
+    "city": "Beijing",
+    "state": "BJ",
+    "country": "China",
+    "rookieYear": 2026,
+    "website": null,
+    "e2026": [
+      {
+        "event": "CNSHQ3",
+        "rank": null,
+        "w": null,
+        "l": null,
+        "t": null,
+        "npAvg": null,
+        "opr": null,
+        "maxNp": null
+      }
+    ],
+    "e2025": [],
+    "awards": [],
+    "missing": []
+  }
+]

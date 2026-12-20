@@ -1,0 +1,24 @@
+# 用法：替换 <lead>/<drive>/<shooter>/<turret>/<intake>/<auto>/<docs> 为 GitHub 用户名。
+# 私有库要求被指定者有写权限；没有 org team 时写个人用户名。
+
+*                                   @<lead>
+
+# 集成入口：只有主会话改
+/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/Robot.java          @<lead>
+/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/HardwareNames.java  @<lead>
+/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/opmodes/            @<lead>
+/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BuildInfo.java      @<lead>
+
+# 子系统 owner
+/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/drivetrain/ @<drive>
+/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/shooter/    @<shooter>
+/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/turret/    @<turret>
+/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/vision/    @<turret>
+/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/intake/    @<intake>
+/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/opmodes/auto/         @<auto>
+
+# 流程资产
+/docs/                              @<docs>
+/reports/                           @<docs>
+/tools/                             @<lead>
+/.github/                           @<lead>

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="FTC 20106 / HDKWA · BIOBUZZ 2026–27：机器人代码、工程记录、调参报告、技术研究与宣传创意。">
+<title>FTC 20106 · HDKWA · BIOBUZZ 2026–27</title>
+<style>
+  :root {
+    --bg: #0b0f14;
+    --panel: #121a23;
+    --panel2: #161f2a;
+    --line: #243140;
+    --ink: #edf3f8;
+    --muted: #9eafc0;
+    --yellow: #f2c744;
+    --blue: #5b84ff;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background:
+      radial-gradient(900px 520px at 82% 4%, rgba(91,132,255,.14), transparent 65%),
+      radial-gradient(700px 480px at 8% 26%, rgba(242,199,68,.08), transparent 60%),
+      var(--bg);
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center; gap: 18px;
+    padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,.08);
+    font-size: 13px; letter-spacing: .08em;
+  }
+  .brand { color: var(--yellow); font-weight: 700; letter-spacing: .14em; text-decoration: none; }
+  .topbar nav { display: flex; gap: 18px; flex-wrap: wrap; }
+  .topbar nav a { color: var(--muted); text-decoration: none; }
+  .topbar nav a:hover { color: var(--ink); }
+  .hero {
+    display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(280px, .84fr);
+    gap: 46px; align-items: center; padding: 64px 0 48px;
+  }
+  .kicker { margin: 0 0 14px; color: var(--yellow); font-size: 13px; letter-spacing: .14em; font-weight: 700; }
+  h1 {
+    margin: 0; font-size: clamp(48px, 8vw, 92px); line-height: .98;
+    letter-spacing: -.045em; font-weight: 800;
+  }
+  h1 span { display: block; color: var(--yellow); font-size: .43em; letter-spacing: .02em; margin-top: 16px; line-height: 1.25; }
+  .lead { max-width: 620px; margin: 24px 0 0; color: var(--muted); font-size: 17px; }
+  .lead strong { color: var(--ink); font-weight: 600; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px;
+    border: 1px solid var(--line); border-radius: 999px; text-decoration: none;
+    font-size: 14px; font-weight: 600;
+  }
+  .btn:hover { border-color: rgba(255,255,255,.35); }
+  .btn.primary { background: var(--yellow); color: #10151b; border-color: var(--yellow); }
+  .btn.primary:hover { filter: brightness(1.06); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 0; }
+  .tag { padding: 5px 10px; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); font-size: 12px; }
+  .photo-card {
+    border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--panel);
+    box-shadow: 0 24px 70px rgba(0,0,0,.34); transform: rotate(1.1deg);
+  }
+  .photo-card img { display: block; width: 100%; height: auto; }
+  .photo-card figcaption { padding: 12px 16px; color: var(--muted); font-size: 12px; }
+  .strip {
+    border-top: 1px solid rgba(255,255,255,.08); border-bottom: 1px solid rgba(255,255,255,.08);
+    display: grid; grid-template-columns: repeat(4, 1fr);
+  }
+  .strip div { padding: 20px 18px; border-right: 1px solid rgba(255,255,255,.08); }
+  .strip div:last-child { border-right: 0; }
+  .strip b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 3px; }
+  .strip span { color: var(--muted); font-size: 12px; }
+  section { padding: 58px 0 12px; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+  .section-head h2 { margin: 0; font-size: 28px; letter-spacing: -.02em; }
+  .section-head p { margin: 0; color: var(--muted); font-size: 13px; }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .card {
+    display: flex; flex-direction: column; min-height: 180px; padding: 20px;
+    background: linear-gradient(160deg, var(--panel2), var(--panel));
+    border: 1px solid var(--line); border-radius: 14px; text-decoration: none;
+    transition: transform .16s ease, border-color .16s ease;
+  }
+  .card:hover { transform: translateY(-3px); border-color: rgba(242,199,68,.55); }
+  .card .label { color: var(--yellow); font-size: 11px; letter-spacing: .12em; font-weight: 700; }
+  .card h3 { margin: 12px 0 8px; font-size: 19px; line-height: 1.3; }
+  .card p { margin: 0; color: var(--muted); font-size: 13px; }
+  .card .more { margin-top: auto; padding-top: 16px; color: var(--ink); font-size: 12px; font-weight: 600; }
+  .note {
+    margin-top: 22px; padding: 18px 20px; border-left: 3px solid var(--blue);
+    background: rgba(91,132,255,.07); color: var(--muted); font-size: 13px; border-radius: 0 10px 10px 0;
+  }
+  .note strong { color: var(--ink); }
+  .license { margin: 40px 0 0; padding: 20px 0 0; border-top: 1px solid rgba(255,255,255,.08); color: var(--muted); font-size: 12.5px; }
+  .license a { color: var(--ink); }
+  footer { padding: 44px 0 52px; color: #728394; font-size: 12px; }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 30px; padding-top: 42px; }
+    .photo-card { transform: none; max-width: 560px; }
+    .strip { grid-template-columns: repeat(2, 1fr); }
+    .strip div:nth-child(2) { border-right: 0; }
+    .strip div:nth-child(-n+2) { border-bottom: 1px solid rgba(255,255,255,.08); }
+    .cards { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .wrap { width: min(100% - 32px, var(--max)); }
+    .topbar { align-items: flex-start; flex-direction: column; }
+    .cards { grid-template-columns: 1fr; }
+    .strip { grid-template-columns: 1fr 1fr; }
+    h1 { font-size: clamp(44px, 15vw, 68px); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="./">20106 / HDKWA</a>
+    <nav aria-label="页面导航">
+      <a href="#read">阅读入口</a>
+      <a href="#status">当前状态</a>
+      <a href="#license">许可</a>
+      <a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/tree/main/ftc-20106" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" style="padding-top:58px">
+      <div>
+        <p class="kicker">FIRST TECH CHALLENGE · BIOBUZZ 2026–27</p>
+        <h1>FTC 20106<span>HDKWA · 机器人代码与工程记录</span></h1>
+        <p class="lead">
+          这是 20106 在 BIOBUZZ 赛季的<strong>代码、实验、调参报告、技术研究与宣传创意</strong>。
+          从官方 FTC SDK 12.0.0 出发，我们记录了什么已经跑通、什么还只是写在代码里。
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/tree/main/ftc-20106" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
+          <a class="btn" href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/README.md" target="_blank" rel="noopener">阅读总览 ↗</a>
+          <a class="btn" href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/READING-GUIDE.md" target="_blank" rel="noopener">阅读指引 ↗</a>
+        </div>
+        <div class="tags" aria-label="技术关键词">
+          <span class="tag">FTC SDK 12.0.0</span>
+          <span class="tag">Pedro Pathing 3</span>
+          <span class="tag">Java</span>
+          <span class="tag">kS/kV + 电压补偿</span>
+          <span class="tag">MIT + CC BY 4.0</span>
+        </div>
+      </div>
+      <figure class="photo-card">
+        <img src="creative/media/robot-front-three-quarter.jpg" alt="FTC 20106 机器人前侧 3/4 视角：麦轮底盘、吸球轮、转塔与 20106 蓝牌">
+        <figcaption>20106 / HDKWA · BIOBUZZ 2026–27 · 机械与代码仍在迭代中</figcaption>
+      </figure>
+    </section>
+
+    <div class="strip" id="status" aria-label="项目速览">
+      <div><b>飞轮静态整定完成</b><span>生产 ShooterSubsystem 的 kS/kV 静态验证</span></div>
+      <div><b>自动路线尚未上机</b><span>稳2 / 蠕动 / 路径测试已编译并装车</span></div>
+      <div><b>没有视觉相机</b><span>视觉与移动自瞄只完成了研究</span></div>
+      <div><b>完整保留过程</b><span>状态看板、调参记录、失败与教训</span></div>
+    </div>
+
+    <section id="read">
+      <div class="section-head">
+        <h2>从这里读</h2>
+        <p>文档在 GitHub 上渲染；创意手册可直接在本站打开。</p>
+      </div>
+      <div class="cards">
+        <a class="card" href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/README.md" target="_blank" rel="noopener">
+          <span class="label">START HERE</span>
+          <h3>项目总览</h3>
+          <p>当前状态、核心成果、仓库结构与构建方式。</p>
+          <span class="more">打开 README ↗</span>
+        </a>
+        <a class="card" href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/READING-GUIDE.md" target="_blank" rel="noopener">
+          <span class="label">READING GUIDE</span>
+          <h3>阅读指引</h3>
+          <p>只有 5 分钟、15 分钟或 1 小时时，各看什么。</p>
+          <span class="more">打开指引 ↗</span>
+        </a>
+        <a class="card" href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/FtcRobotController/reports/STATUS.md" target="_blank" rel="noopener">
+          <span class="label">STATUS</span>
+          <h3>当前状态看板</h3>
+          <p>硬件、程序、部署版本，以及明确标记的“未验证”。</p>
+          <span class="more">打开 STATUS ↗</span>
+        </a>
+        <a class="card" href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/docs/PID%E8%87%AA%E5%8A%A8%E6%95%B4%E5%AE%9A%E6%8A%A5%E5%91%8A.md" target="_blank" rel="noopener">
+          <span class="label">CONTROL</span>
+          <h3>PID 自动整定报告</h3>
+          <p>从静态模型辨识、kF 修正到 8 次喂球实验的完整过程与局限。</p>
+          <span class="more">打开报告 ↗</span>
+        </a>
+        <a class="card" href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/research/FTC-%E7%BC%96%E7%A8%8B%E7%A0%94%E7%A9%B6%E6%80%BB%E6%8A%A5%E5%91%8A.md" target="_blank" rel="noopener">
+          <span class="label">RESEARCH</span>
+          <h3>技术研究总报告</h3>
+          <p>规则、框架、自动、视觉、控制与工程流程，以及视觉/自瞄/机械专项。</p>
+          <span class="more">打开研究 ↗</span>
+        </a>
+        <a class="card" href="creative/创意手册.html" target="_blank" rel="noopener">
+          <span class="label">CREATIVE</span>
+          <h3>APEX POLLINATOR 创意手册</h3>
+          <p>四条宣传片剪法、分镜与资源库；含可交互的创意页面。</p>
+          <span class="more">打开创意手册 ↗</span>
+        </a>
+      </div>
+      <div class="note">
+        <strong>状态说明：</strong>飞轮的 kS/kV 只完成了无球静态整定；自动、动态喂球、高电压与视觉仍待验证或尚未开始。
+        文档中每个“未验证”都尽量保留了原始实验条件；不要把代码写完当作已经跑通。
+      </div>
+    </section>
+
+    <div class="license" id="license">
+      <p><strong>许可：</strong>队伍代码与脚本为 <a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/LICENSE" target="_blank" rel="noopener">MIT</a>；
+      文档、研究与创意文本为 <a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/LICENSE-CONTENT" target="_blank" rel="noopener">CC BY 4.0</a>；
+      队伍照片、视频与衍生海报保留所有权利。官方 SDK 保留 BSD-3-Clause-Clear。
+      详见 <a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/docs/%E5%BC%80%E6%BA%90%E8%AF%B4%E6%98%8E.md" target="_blank" rel="noopener">开源说明</a> 与
+      <a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/NOTICE.md" target="_blank" rel="noopener">NOTICE</a>。</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 FTC 20106 (HDKWA). 本项目不是 FIRST 官方项目；FIRST、FIRST Tech Challenge 与 BIOBUZZ 等名称归其各自所有者。</p>
+  </footer>
+</div>
+</body>
+</html>

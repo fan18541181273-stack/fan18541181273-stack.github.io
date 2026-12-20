@@ -1,0 +1,562 @@
+[
+  {
+    "number": 19597,
+    "name": "DEFY",
+    "school": "The Second High School Attached to BNU",
+    "city": "Beijing",
+    "state": "BJ",
+    "country": "China",
+    "rookieYear": 2021,
+    "website": "https://m.shsbnu.net/ftc",
+    "e2026": [
+      {
+        "event": "CNSHQ3",
+        "rank": null,
+        "w": null,
+        "l": null,
+        "t": null,
+        "npAvg": null,
+        "opr": null,
+        "maxNp": null
+      }
+    ],
+    "e2025": [
+      {
+        "event": "CNBEQ2",
+        "rank": 28,
+        "w": 2,
+        "l": 4,
+        "t": 0,
+        "npAvg": 118.33333333333333,
+        "opr": 47.865488381355675,
+        "maxNp": 166
+      },
+      {
+        "event": "CNSHOS1",
+        "rank": 14,
+        "w": 2,
+        "l": 3,
+        "t": 0,
+        "npAvg": 164.8,
+        "opr": 91.58339039800472,
+        "maxNp": 220
+      }
+    ],
+    "awards": [
+      {
+        "s": 2021,
+        "e": "CNSHOS",
+        "t": "Innovate",
+        "p": 3
+      },
+      {
+        "s": 2021,
+        "e": "CNSHOS",
+        "t": "Motivate",
+        "p": 3
+      },
+      {
+        "s": 2022,
+        "e": "CNCMP",
+        "t": "TopRanked",
+        "p": 4
+      },
+      {
+        "s": 2022,
+        "e": "CNSHOS",
+        "t": "Winner",
+        "p": 3
+      },
+      {
+        "s": 2022,
+        "e": "CNSHOS",
+        "t": "Connect",
+        "p": 3
+      },
+      {
+        "s": 2022,
+        "e": "CNSHQ3",
+        "t": "TopRanked",
+        "p": 3
+      },
+      {
+        "s": 2022,
+        "e": "CNSHQ3",
+        "t": "Motivate",
+        "p": 3
+      },
+      {
+        "s": 2023,
+        "e": "CNCMP",
+        "t": "Innovate",
+        "p": 1
+      },
+      {
+        "s": 2023,
+        "e": "CNHOQ",
+        "t": "Think",
+        "p": 2
+      },
+      {
+        "s": 2025,
+        "e": "CNBEQ2",
+        "t": "Innovate",
+        "p": 2
+      },
+      {
+        "s": 2025,
+        "e": "CNSHOS1",
+        "t": "Design",
+        "p": 1
+      }
+    ],
+    "missing": [
+      "2026 CNSHQ3 stats null"
+    ]
+  },
+  {
+    "number": 19600,
+    "name": "Treeman 树人",
+    "school": "上海民办包玉刚实验学校",
+    "city": "Songjiang",
+    "state": "SH",
+    "country": "China",
+    "rookieYear": 2021,
+    "website": "http://treeman19600.com/",
+    "e2026": [
+      {
+        "event": "CNHAQ1",
+        "rank": 10,
+        "w": 4,
+        "l": 2,
+        "t": 0,
+        "npAvg": 146.5,
+        "opr": 83.46547041411233,
+        "maxNp": 199
+      },
+      {
+        "event": "CNSHQ1",
+        "rank": 19,
+        "w": 1,
+        "l": 5,
+        "t": 0,
+        "npAvg": 112.16666666666667,
+        "opr": 67.45940776679029,
+        "maxNp": 162
+      },
+      {
+        "event": "CNSHQ3",
+        "rank": null,
+        "w": null,
+        "l": null,
+        "t": null,
+        "npAvg": null,
+        "opr": null,
+        "maxNp": null
+      }
+    ],
+    "e2025": [
+      {
+        "event": "CNCMP",
+        "rank": null,
+        "w": null,
+        "l": null,
+        "t": null,
+        "npAvg": null,
+        "opr": null,
+        "maxNp": null
+      },
+      {
+        "event": "CNCMPLB",
+        "rank": 1,
+        "w": 6,
+        "l": 0,
+        "t": 0,
+        "npAvg": 219.5,
+        "opr": 133.9685116994289,
+        "maxNp": 264
+      },
+      {
+        "event": "CNHAQ",
+        "rank": 10,
+        "w": 4,
+        "l": 2,
+        "t": 0,
+        "npAvg": 122.66666666666667,
+        "opr": 75.82101166444507,
+        "maxNp": 229
+      },
+      {
+        "event": "CNSHQ1",
+        "rank": 18,
+        "w": 3,
+        "l": 3,
+        "t": 0,
+        "npAvg": 140,
+        "opr": 55.130358185022935,
+        "maxNp": 184
+      },
+      {
+        "event": "FPEEUR",
+        "rank": null,
+        "w": null,
+        "l": null,
+        "t": null,
+        "npAvg": null,
+        "opr": null,
+        "maxNp": null
+      },
+      {
+        "event": "FPEEURESCH",
+        "rank": 10,
+        "w": 6,
+        "l": 2,
+        "t": 0,
+        "npAvg": 150.875,
+        "opr": 91.15940484563373,
+        "maxNp": 271
+      }
+    ],
+    "awards": [
+      {
+        "s": 2026,
+        "e": "CNHAQ1",
+        "t": "Winner",
+        "p": 2
+      },
+      {
+        "s": 2026,
+        "e": "CNHAQ1",
+        "t": "Sustain",
+        "p": 1
+      },
+      {
+        "s": 2026,
+        "e": "CNSHQ1",
+        "t": "Connect",
+        "p": 2
+      },
+      {
+        "s": 2025,
+        "e": "CNCMP",
+        "t": "DivisionFinalist",
+        "p": 1
+      },
+      {
+        "s": 2025,
+        "e": "CNCMP",
+        "t": "Sustain",
+        "p": 3
+      },
+      {
+        "s": 2025,
+        "e": "CNSHQ1",
+        "t": "Inspire",
+        "p": 3
+      },
+      {
+        "s": 2025,
+        "e": "CNHAQ",
+        "t": "Inspire",
+        "p": 2
+      },
+      {
+        "s": 2025,
+        "e": "CNHAQ",
+        "t": "Winner",
+        "p": 2
+      },
+      {
+        "s": 2024,
+        "e": "FPERR",
+        "t": "DivisionWinner",
+        "p": 2
+      },
+      {
+        "s": 2024,
+        "e": "FPERR",
+        "t": "Winner",
+        "p": 2
+      },
+      {
+        "s": 2024,
+        "e": "FPERRSEC",
+        "t": "Control",
+        "p": 1
+      },
+      {
+        "s": 2024,
+        "e": "FPERRSEC",
+        "t": "Winner",
+        "p": 2
+      }
+    ],
+    "missing": [
+      "2026 CNSHQ3 stats null",
+      "2025 CNCMP stats null",
+      "2025 FPEEUR stats null"
+    ]
+  },
+  {
+    "number": 19759,
+    "name": "SEEKERS",
+    "school": "Technology Center Of Beijing Xicheng",
+    "city": "beijing",
+    "state": "BJ",
+    "country": "China",
+    "rookieYear": 2021,
+    "website": null,
+    "e2026": [
+      {
+        "event": "CNSHQ2",
+        "rank": 12,
+        "w": 3,
+        "l": 3,
+        "t": 0,
+        "npAvg": 131.66666666666666,
+        "opr": 33.70741467181976,
+        "maxNp": 163
+      },
+      {
+        "event": "CNSHQ3",
+        "rank": null,
+        "w": null,
+        "l": null,
+        "t": null,
+        "npAvg": null,
+        "opr": null,
+        "maxNp": null
+      }
+    ],
+    "e2025": [
+      {
+        "event": "CNBEQ2",
+        "rank": 25,
+        "w": 2,
+        "l": 4,
+        "t": 0,
+        "npAvg": 97.66666666666667,
+        "opr": 26.838755293753042,
+        "maxNp": 159
+      }
+    ],
+    "awards": [
+      {
+        "s": 2021,
+        "e": "CNSHOS2",
+        "t": "Think",
+        "p": 2
+      },
+      {
+        "s": 2022,
+        "e": "CNCMP",
+        "t": "Think",
+        "p": 1
+      },
+      {
+        "s": 2022,
+        "e": "CNDIS",
+        "t": "Think",
+        "p": 1
+      },
+      {
+        "s": 2022,
+        "e": "CNSHQ3",
+        "t": "Inspire",
+        "p": 2
+      },
+      {
+        "s": 2022,
+        "e": "CNSHQ3",
+        "t": "TopRanked",
+        "p": 4
+      },
+      {
+        "s": 2023,
+        "e": "CNSHQ",
+        "t": "Think",
+        "p": 1
+      },
+      {
+        "s": 2024,
+        "e": "CNSHQ2",
+        "t": "Inspire",
+        "p": 2
+      },
+      {
+        "s": 2024,
+        "e": "CNCMP",
+        "t": "Design",
+        "p": 3
+      },
+      {
+        "s": 2026,
+        "e": "CNSHQ2",
+        "t": "Sustain",
+        "p": 1
+      }
+    ],
+    "missing": [
+      "2026 CNSHQ3 stats null",
+      "team website null in API"
+    ]
+  },
+  {
+    "number": 20106,
+    "name": "HDKWA",
+    "school": "Beijing Kaiwen Academy",
+    "city": "Beijing",
+    "state": "BJ",
+    "country": "China",
+    "rookieYear": 2021,
+    "website": null,
+    "e2026": [
+      {
+        "event": "CNGUQ1",
+        "rank": null,
+        "w": null,
+        "l": null,
+        "t": null,
+        "npAvg": null,
+        "opr": null,
+        "maxNp": null
+      },
+      {
+        "event": "CNSHQ3",
+        "rank": null,
+        "w": null,
+        "l": null,
+        "t": null,
+        "npAvg": null,
+        "opr": null,
+        "maxNp": null
+      }
+    ],
+    "e2025": [
+      {
+        "event": "CAABEDOS",
+        "rank": null,
+        "w": null,
+        "l": null,
+        "t": null,
+        "npAvg": null,
+        "opr": null,
+        "maxNp": null
+      },
+      {
+        "event": "CNBEQ2",
+        "rank": 4,
+        "w": 4,
+        "l": 2,
+        "t": 0,
+        "npAvg": 198,
+        "opr": 98.6982877362416,
+        "maxNp": 242
+      },
+      {
+        "event": "CNCMP",
+        "rank": null,
+        "w": null,
+        "l": null,
+        "t": null,
+        "npAvg": null,
+        "opr": null,
+        "maxNp": null
+      },
+      {
+        "event": "CNCMPLB",
+        "rank": 25,
+        "w": 2,
+        "l": 4,
+        "t": 0,
+        "npAvg": 170.16666666666666,
+        "opr": 78.26900650657741,
+        "maxNp": 264
+      },
+      {
+        "event": "FPECOW",
+        "rank": null,
+        "w": null,
+        "l": null,
+        "t": null,
+        "npAvg": null,
+        "opr": null,
+        "maxNp": null
+      },
+      {
+        "event": "FPEROC",
+        "rank": 9,
+        "w": 6,
+        "l": 2,
+        "t": 0,
+        "npAvg": 213,
+        "opr": 136.45682144012957,
+        "maxNp": 237
+      }
+    ],
+    "awards": [
+      {
+        "s": 2022,
+        "e": "CNCMP",
+        "t": "Think",
+        "p": 3
+      },
+      {
+        "s": 2022,
+        "e": "CNDIS",
+        "t": "Innovate",
+        "p": 1
+      },
+      {
+        "s": 2022,
+        "e": "CNSHOS",
+        "t": "Think",
+        "p": 1
+      },
+      {
+        "s": 2022,
+        "e": "CNSHQ3",
+        "t": "Think",
+        "p": 3
+      },
+      {
+        "s": 2023,
+        "e": "CNCMP",
+        "t": "Innovate",
+        "p": 3
+      },
+      {
+        "s": 2023,
+        "e": "CNHOQ",
+        "t": "Think",
+        "p": 1
+      },
+      {
+        "s": 2025,
+        "e": "CNBEQ2",
+        "t": "Sustain",
+        "p": 2
+      },
+      {
+        "s": 2025,
+        "e": "CNCMP",
+        "t": "Think",
+        "p": 1
+      },
+      {
+        "s": 2025,
+        "e": "FPEROC",
+        "t": "Design",
+        "p": 2
+      }
+    ],
+    "missing": [
+      "2026 CNGUQ1 stats null",
+      "2026 CNSHQ3 stats null",
+      "2025 CAABEDOS stats null",
+      "2025 CNCMP stats null",
+      "2025 FPECOW stats null",
+      "team website null in API"
+    ]
+  }
+]

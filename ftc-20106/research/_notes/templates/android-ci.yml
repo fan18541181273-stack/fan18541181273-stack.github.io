@@ -1,0 +1,79 @@
+name: android-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build + unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install platform 30 (project compileSdk)
+        run: sdkmanager "platforms;android-30"
+
+      - name: Set up Gradle (cache)
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Compile + JVM unit tests
+        run: ./gradlew :TeamCode:assembleDebug :TeamCode:testDebugUnitTest --stacktrace
+
+      - name: Upload APK
+        if: success()
+        uses: actions/upload-artifact@v7
+        with:
+          name: TeamCode-debug-apk-${{ github.sha }}
+          path: TeamCode/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-report-${{ github.sha }}
+          path: TeamCode/build/reports/tests/testDebugUnitTest
+          if-no-files-found: ignore
+          retention-days: 7
+
+  guard:
+    name: PR guard (official SDK untouched)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Fail if FtcRobotController/ module changed
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin "${{ github.base_ref }}"
+          changed=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" -- FtcRobotController/)
+          if [ -n "$changed" ]; then
+            echo "::error::Do not modify the official SDK module:"
+            echo "$changed"
+            exit 1
+          fi

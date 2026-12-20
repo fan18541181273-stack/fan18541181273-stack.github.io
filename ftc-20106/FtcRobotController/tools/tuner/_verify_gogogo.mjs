@@ -1,0 +1,18 @@
+import { DashClient, sleep } from './dash.mjs';
+const c = new DashClient('ws://192.168.43.1:8000');
+await c.connect();
+await sleep(800);
+const send = (o) => c.ws.send(JSON.stringify(o));
+send({ type: 'STOP_OP_MODE' }); await sleep(1000);
+send({ type: 'INIT_OP_MODE', opModeName: 'gogogo' }); await sleep(2500);
+send({ type: 'START_OP_MODE' }); await sleep(1200);
+const d = c.telemetry || {};
+const keys = Object.keys(d);
+console.log('telemetry keys: ' + keys.join(' | '));
+console.log('回旋保护: ' + d['回旋保护']);
+console.log('电位器: ' + d['电位器']);
+console.log('云台实际/指令: ' + d['云台实际/指令']);
+send({ type: 'STOP_OP_MODE' });
+await sleep(500);
+console.log('stopped');
+process.exit(0);

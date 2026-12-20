@@ -1,0 +1,116 @@
+[
+  {
+    "number": 22385,
+    "name": "Adrenaline",
+    "school": "Olive Tree International Academy",
+    "city": "Hangzhou",
+    "state": "ZJ",
+    "country": "China",
+    "rookieYear": 2022,
+    "website": null,
+    "e2026": [
+      {"event": "CNHAQ1", "rank": 23, "w": 1, "l": 5, "t": 0, "npAvg": 72.5, "opr": 8.15, "maxNp": 133.0},
+      {"event": "CNSHQ3", "rank": null, "w": null, "l": null, "t": null, "npAvg": null, "opr": null, "maxNp": null}
+    ],
+    "e2025": [
+      {"event": "CNHAQ", "rank": 19, "w": 3, "l": 2, "t": 1, "npAvg": 97.667, "opr": 39.552, "maxNp": 134.0}
+    ],
+    "awards": [
+      {"s": 2026, "e": "CNHAQ1", "t": "Reach", "p": 1},
+      {"s": 2025, "e": "CNHAQ", "t": "Sustain", "p": 2},
+      {"s": 2024, "e": "CNHOQ", "t": "Think", "p": 1}
+    ],
+    "missing": []
+  },
+  {
+    "number": 24068,
+    "name": "B.R.M",
+    "school": "Shanghai Hongwen School Pudong",
+    "city": "\u4e0a\u6d77",
+    "state": "SH",
+    "country": "China",
+    "rookieYear": 2023,
+    "website": null,
+    "e2026": [
+      {"event": "CNHAQ2", "rank": 4, "w": 5, "l": 1, "t": 0, "npAvg": 165.667, "opr": 113.126, "maxNp": 212.0},
+      {"event": "CNSHQ3", "rank": null, "w": null, "l": null, "t": null, "npAvg": null, "opr": null, "maxNp": null}
+    ],
+    "e2025": [
+      {"event": "CAABEDOS", "rank": null, "w": null, "l": null, "t": null, "npAvg": null, "opr": null, "maxNp": null},
+      {"event": "CNCHQ", "rank": 5, "w": 4, "l": 2, "t": 0, "npAvg": 149.167, "opr": 79.961, "maxNp": 214.0},
+      {"event": "CNCMP", "rank": null, "w": null, "l": null, "t": null, "npAvg": null, "opr": null, "maxNp": null},
+      {"event": "CNCMPLB", "rank": 5, "w": 4, "l": 2, "t": 0, "npAvg": 215.5, "opr": 133.992, "maxNp": 296.0},
+      {"event": "CNSHOS", "rank": 2, "w": 4, "l": 1, "t": 0, "npAvg": 264.4, "opr": 179.922, "maxNp": 362.0},
+      {"event": "CNSHQ2", "rank": 6, "w": 4, "l": 2, "t": 0, "npAvg": 193.333, "opr": 113.349, "maxNp": 264.0},
+      {"event": "FPEROC", "rank": 10, "w": 6, "l": 1, "t": 1, "npAvg": 201.125, "opr": 109.925, "maxNp": 291.0}
+    ],
+    "awards": [
+      {"s": 2026, "e": "CNHAQ2", "t": "Inspire", "p": 3},
+      {"s": 2025, "e": "CNSHOS", "t": "Inspire", "p": 2},
+      {"s": 2025, "e": "CNSHOS", "t": "Winner", "p": 1},
+      {"s": 2025, "e": "CNCMP", "t": "Finalist", "p": 1},
+      {"s": 2025, "e": "CNCMP", "t": "DivisionWinner", "p": 1},
+      {"s": 2025, "e": "CNCMP", "t": "Control", "p": 2},
+      {"s": 2025, "e": "CNSHQ2", "t": "Think", "p": 2},
+      {"s": 2025, "e": "CNCHQ", "t": "Control", "p": 2},
+      {"s": 2024, "e": "CNSAOS", "t": "Design", "p": 1},
+      {"s": 2024, "e": "CNSAOS", "t": "Finalist", "p": 2},
+      {"s": 2024, "e": "CNCMP", "t": "Control", "p": 2},
+      {"s": 2024, "e": "CNSHQ3", "t": "Finalist", "p": 2}
+    ],
+    "missing": []
+  },
+  {
+    "number": 24255,
+    "name": "Wings up",
+    "school": "Shanghai High School International Division",
+    "city": "Xuhui District",
+    "state": "SH",
+    "country": "China",
+    "rookieYear": 2023,
+    "website": null,
+    "e2026": [
+      {"event": "CNHAQ1", "rank": 18, "w": 1, "l": 5, "t": 0, "npAvg": 131.833, "opr": 61.553, "maxNp": 167.0},
+      {"event": "CNSHQ3", "rank": null, "w": null, "l": null, "t": null, "npAvg": null, "opr": null, "maxNp": null}
+    ],
+    "e2025": [],
+    "awards": [
+      {"s": 2026, "e": "CNHAQ1", "t": "Design", "p": 1},
+      {"s": 2024, "e": "CNCMP", "t": "Connect", "p": 3},
+      {"s": 2024, "e": "CNSHQ2", "t": "Connect", "p": 2},
+      {"s": 2023, "e": "CNSHOS", "t": "Design", "p": 1},
+      {"s": 2023, "e": "CNSHOS", "t": "Winner", "p": 3},
+      {"s": 2023, "e": "CNHOQ", "t": "Connect", "p": 1},
+      {"s": 2023, "e": "CNHOQ", "t": "Winner", "p": 3}
+    ],
+    "missing": []
+  },
+  {
+    "number": 24306,
+    "name": "Pioneer",
+    "school": "Shanghai Hongwen School Pudong",
+    "city": "Shanghai",
+    "state": "SH",
+    "country": "China",
+    "rookieYear": 2023,
+    "website": null,
+    "e2026": [
+      {"event": "CNHAQ2", "rank": 1, "w": 6, "l": 0, "t": 0, "npAvg": 169.667, "opr": 86.936, "maxNp": 231.0},
+      {"event": "CNSHQ2", "rank": 8, "w": 3, "l": 3, "t": 0, "npAvg": 162.667, "opr": 91.162, "maxNp": 236.0},
+      {"event": "CNSHQ3", "rank": null, "w": null, "l": null, "t": null, "npAvg": null, "opr": null, "maxNp": null}
+    ],
+    "e2025": [
+      {"event": "CNCMP", "rank": null, "w": null, "l": null, "t": null, "npAvg": null, "opr": null, "maxNp": null},
+      {"event": "CNCMPBSH", "rank": 7, "w": 4, "l": 2, "t": 0, "npAvg": 202.667, "opr": 107.514, "maxNp": 235.0},
+      {"event": "CNSHQ1", "rank": 20, "w": 3, "l": 3, "t": 0, "npAvg": 143.167, "opr": 79.495, "maxNp": 201.0},
+      {"event": "CNSHQ2", "rank": 25, "w": 2, "l": 4, "t": 0, "npAvg": 168.667, "opr": 75.113, "maxNp": 228.0}
+    ],
+    "awards": [
+      {"s": 2026, "e": "CNHAQ2", "t": "Winner", "p": 1},
+      {"s": 2026, "e": "CNHAQ2", "t": "Design", "p": 1},
+      {"s": 2026, "e": "CNSHQ2", "t": "Design", "p": 2},
+      {"s": 2024, "e": "CNSHQ1", "t": "JudgesChoice", "p": 1}
+    ],
+    "missing": []
+  }
+]

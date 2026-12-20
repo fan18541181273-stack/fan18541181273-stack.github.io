@@ -1,0 +1,38 @@
+id,topic,source,team_or_org,type,season,url,evidence,key_lesson,limitations
+O1,game_rules,FTC Game and Season Materials,FIRST,official,2026-27,https://ftc-resources.firstinspires.org/ftc/game,official,规则/得分/团队更新是最终约束,以当前 Team Update 为准
+O2,sdk_source,FtcRobotController SDK repo,FIRST,official,2026-27,https://github.com/FIRST-Tech-Challenge/FtcRobotController,official,SDK release notes/源码决定 API 语义,需看对应版本
+O3,apriltag_clusters,AprilTag Clusters docs,FIRST,official,2026-27,https://ftc-docs.firstinspires.org/en/latest/tech_tips/tech-tips/tech-tip-apriltag-clusters/tech-tip-apriltag-clusters.html,official,cluster roll/阵营/开口中心语义,不是定位基准
+O4,biobuzz_tags_move,Version 12.0 release notes,FIRST,official,2026-27,https://github.com/FIRST-Tech-Challenge/FtcRobotController/blob/master/README.md,official,BIOBUZZ AprilTags 会移动 不适合作绝对场地定位,需读完整 release notes
+O5,programming_resources,FTC Programming Resources,FIRST,official,current,https://ftc-docs.firstinspires.org/en/latest/programming_resources/index.html,official,官方教程/视觉/高级主题入口,非 SOTM 专项
+O6,resource_index,FIRSTHub community resource library,FRC 5449 / community,community,current,https://firsthub.site/,community,聚合 CD/Reddit/GitHub/YouTube 并保留原始链接,目录非原始来源
+O7,pinpoint_example,goBILDA Pinpoint example,goBILDA,official-ish,current,https://github.com/goBILDA-Official/FtcRobotController-Add-Pinpoint,official-vendor,位置/速度 API 示例,速度坐标系仍需实测
+O8,wpilib_turret,WPILib Tuning a Turret Position Controller,WPILib,official-ish,current,https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/tuning-turret.html,docs,FF+反馈; 纯 FF 不够,FRC 平台但控制原则通用
+T1,expected_pose,12527 SOTM write-up,12527 Prototype,team,2025-26 DECODE,https://www.chiefdelphi.com/t/ftc-12527-prototype-2026-build-thread/506197/27,community,expectedPose + median filter + speedLimit + tuning order,目标静止; 未展示释放延迟
+T2,build_thread_2027,12527/16095 2027 build thread,12527/16095,team,2026-27,https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608,community,资源索引/工具/当前赛季更新,2027 SOTM 细节未完全读取
+T3,no_camera_sotm,27570 HangZhou1 repo,27570,team,2026-27,https://github.com/000ZJM000/FTC27570-26-27HangZhou1,community,无相机; 射表/离线拟合/旋转提前量/禁射区/电压补偿,数据不可移植; 部分仅 README 摘要
+T4,iterative_tof,14343 build thread,14343 Escape Velocity,team,2026-27,https://www.chiefdelphi.com/t/ftc-14343-escape-velocity-biobuzz-build-thread/524080,community,实际机器人迭代/失败记录,需读源码
+T5,iterative_tof_repo,14343 public repo,14343 Escape Velocity,team,2026-27,https://github.com/escape-velocity-14343/WhatKindOfFruitIsThis-,community,DataInterpolator/迭代 TOF/飞轮 FF+PID/LUT,云台开环; hood 未真正使用
+T6,sensor_roles,ApexFTC architecture doc,36674 ApexFTC,team,2026-27,https://github.com/aaaravM/ApexFTC2026---36674/blob/main/docs/03-ARCHITECTURE.md,community,定位用里程计/目标用视觉/快门时间戳/发射门控,本轮仅索引摘要; 需源码验证
+T7,sotm_conditions,FTC跑打算法分享,19600 Treeman,team,2025-26 DECODE,http://mp.weixin.qq.com/s?__biz=Mzk0MzU4NTA5MA==&mid=2247483864&idx=1&sn=d89ecc9a17ec7e1c51f3123b87ec76a6,community,适用条件/舵机炮台/底盘自瞄限制/TOF 测量,目标是静止的
+T8,servo_power_failure,DECODE工程 很神奇吧,19600 Treeman,team,2025-26 DECODE,http://mp.weixin.qq.com/s?__biz=Mzk0MzU4NTA5MA==&mid=2247483855&idx=1&sn=c4adb597d4c6c5d870e2a9e4f2176929,community,ServoHub 供电导致自瞄卡顿的排查,单队经验
+T9,hive_angle,Biobuzz localization discussion,19725 Blue Power,team,2026-27,https://www.chiefdelphi.com/t/idea-about-ftc-biobuzz-localization/524104,community,MegaTag1+平地 z 约束反解 HIVE 角/真实 pose,未证明可打移动 HIVE
+T10,bisection_tof,19725 三亚季后赛纪实,19725 Blue Power,team,2025-26,http://mp.weixin.qq.com/s?__biz=Mzg4NjkyNjkzOQ==&mid=2247484100&idx=1&sn=2bbf2644ec356aff31c0dadfb048a4f9,community,发现不动点局限改用二分搜索时间,细节需读代码
+T11,release_delay,CrocoDocs Shooting on the move,16075 Crimson Crocs,team docs,2026-27,https://crocodocs.crimsoncrocs.org/docs/season-topics/shooting-on-the-move,community,释放延迟/可行域/固定 hood 检查,教程性质 非本队参数
+T12,turret_geometry,CrocoDocs Turret aiming,16075 Crimson Crocs,team docs,2026-27,https://crocodocs.crimsoncrocs.org/docs/season-topics/turret-aiming,community,转轴基准/可达转角/禁射,同上
+T13,current_team_activity,technototes BioBuzz2026 contribution overview,16750 Technototes,repo activity,2026-27,https://github.com/1198159,community,当前赛季做 turret smoothing/deadband/interpolation/lead feedforward 的线索,未读源码
+T14,16095_code,16095 FatDragon Overturn repo,16095 FatDragon,team,2026-27,https://github.com/pengjinDaniel/FTC-16095-FatDragon-Overturn,community,自动 shooter PIDF/视觉定位线索,未读代码
+F1,newton_tof,4322 Clockwork build thread,4322 Clockwork,FRC team,2026,https://www.chiefdelphi.com/t/4322-clockwork-2026-build-thread-open-alliance/511196/49,community,用 TOF 表构造 Vel(d) 后对距离 d 做 Newton/分支与 edge cases,FRC 平台
+F2,virtual_target_convergence,4744 Ninjas build thread,4744 Ninjas,FRC team,2026,https://www.chiefdelphi.com/t/ninjas-4744-2026-build-thread-open-alliance/505741/74,community,虚拟目标需自洽迭代; 延迟/加速度回归失败,FRC 平台
+F3,latency_extrapolation,4089 SOTM documentation,4089 Stealth Robotics,FRC team,2026,https://www.desmos.com/notebook/5qjf7lsnnp/view,community,延迟源/外推/加速度限制,FRC 平台
+F4,vector_subtraction,3061 Huskie Physics thread,3061 Huskie Robotics,FRC team,2026,https://www.chiefdelphi.com/t/huskie-physics-shoot-on-the-move-with-equations/522805,community,世界速度-机器人速度映射/可行域,FRC 平台
+G1,virtual_target_code,Shoot on the move from code perspective,Chief Delphi,community,2026,https://www.chiefdelphi.com/t/shoot-on-the-move-from-the-code-perspective/511815,community,虚拟目标/迭代/constant TOF/诱导风,跨赛季讨论
+G2,tof_measurement,Time of Flight Determination,Chief Delphi,community,2026,https://www.chiefdelphi.com/t/time-of-flight-determination/512542,community,TOF 测量方法/经验表 vs 模型/收敛经验,跨赛季讨论
+G3,optimal_driving,A note on optimal driving for shoot-on-the-move,Chief Delphi,community,2026,https://www.chiefdelphi.com/t/a-note-on-optimal-driving-for-shoot-on-the-move/512979,community,收敛域/切向轨道/稳定性指标,FRC 物理假设
+G4,newton_branch,Recursive TOF fire control simulator,Chief Delphi,community,2026,https://www.chiefdelphi.com/t/recursive-time-of-flight-fire-control-simulator-for-frc-docs-preview/513819,community,Newton 分支/平台速度接近弹速问题,模拟器/FRC
+G5,dropin_solver,Open-source SOTM solver + ball physics sim,Chief Delphi,community,2026,https://www.chiefdelphi.com/t/open-source-shoot-on-the-move-sotm-solver-ball-physics-sim-3-java-files-drop-in/516109,community,ShotLUT(RPM/hood/TOF)/slip factor/后置炮台,FRC 2026
+G6,turret_lag,Turret Undershooting while Shooting on the Fly,Chief Delphi,community,2026,https://www.chiefdelphi.com/t/turret-undershooting-while-shooting-on-the-fly/515752,community,不要差分设定值求角速度; 几何前馈/hood 同样滞后,FRC 平台
+G7,yams_sotm,YAMS SOTM documentation,YAMS library,community/library,2026,https://github.com/yet-another-software-suite/yams/blob/4f3cc9e030d18a310e80f12facee0ebdc2d24293/docs/documentation/advanced/shoot-on-the-move/README.md,docs,方法综述/延迟/发射门控/回源链接,FRC 库
+A1,drag_quantification,SHOOTING ON THE MOVE: HOW MUCH AIM A ROBOT LOSES BY IGNORING ITS OWN VELOCITY,independent preprint,preprint,2025-26 DECODE,https://zenodo.org/records/23758356,research,阻力导致 0.27/0.85m 误差; 虚拟目标校正效果; 几何限制,非同行评审; 特定模型/机构
+A2,drag_aware_planner,Robust Drag-Aware Launch Planning and Shoot-on-the-Move Compensation for a Mobile Robot,independent preprint,preprint,2025-26 DECODE,https://www.preprints.org/manuscript/202610.2907/v1/download,research,FTC DECODE 2025-26 上验证; SOTM 54/60 vs 30/60,非同行评审; 需细读
+L1,prior_notes,BIOBUZZ 自瞄/飞轮/云台笔记,20106,local notes,2026-11-19,research/_notes/vision-control.md,local,14343 源码直抓得到的表/延迟/踩坑,部分数值来自特定机构
+L2,20106_tuning,20106 tuning record,20106,local,2026-12-07,FtcRobotController/reports/tuning.md,local,当前飞轮实测/恢复数据,本 report 未上机复核

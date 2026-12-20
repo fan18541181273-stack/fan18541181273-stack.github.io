@@ -1,0 +1,47 @@
+﻿# 编译复现记录：T1_selection.java 对真实 FTC SDK 12.0.0 编译
+# 环境: javac 21.0.12 / Windows / 2026-12-03
+# classpath: Vision-12.0.0/classes.jar + RobotCore-12.0.0 + FtcCommon-12.0.0 + Hardware-12.0.0 + android-35/android.jar
+# 说明: 仅把文件名改为 VisionTargetSelector.java 以满足 public 类名规则；代码内容与 subject/T1_selection.java 完全一致。
+# 命令: javac -cp <cp> -d javac_out VisionTargetSelector.java
+# 退出码: 
+1
+#
+# ===== javac stderr =====
+
+VisionTargetSelector.java:264: error: cannot find symbol
+        final AprilTagMetadata meta = d.metadata;
+                                       ^
+  symbol:   variable metadata
+  location: variable d of type AprilTagDetection
+VisionTargetSelector.java:276: error: cannot find symbol
+        final boolean isCluster = d instanceof AprilTagDetection.Cluster;
+                                                                ^
+  symbol:   class Cluster
+  location: class AprilTagDetection
+VisionTargetSelector.java:288: error: cannot find symbol
+        if (d.hamming != 0) {
+             ^
+  symbol:   variable hamming
+  location: variable d of type AprilTagDetection
+VisionTargetSelector.java:291: error: cannot find symbol
+        if ((double) d.decisionMargin < MIN_DECISION_MARGIN) {
+                      ^
+  symbol:   variable decisionMargin
+  location: variable d of type AprilTagDetection
+VisionTargetSelector.java:324: error: cannot find symbol
+        return new Target(d.id, name, pose.bearing, pose.range, pct, candidateScore, nowNanos);
+                           ^
+  symbol:   variable id
+  location: variable d of type AprilTagDetection
+VisionTargetSelector.java:336: error: cannot find symbol
+        final AprilTagDetection.Cluster cluster = (AprilTagDetection.Cluster) d;
+                               ^
+  symbol:   class Cluster
+  location: class AprilTagDetection
+VisionTargetSelector.java:336: error: cannot find symbol
+        final AprilTagDetection.Cluster cluster = (AprilTagDetection.Cluster) d;
+                                                                    ^
+  symbol:   class Cluster
+  location: class AprilTagDetection
+7 errors
+

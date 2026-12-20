@@ -1,0 +1,43 @@
+apply plugin: 'com.android.application'
+
+//
+// build.gradle in TeamCode
+//
+// Most of the definitions for building your module reside in a common, shared
+// file 'build.common.gradle'. Being factored in this way makes it easier to
+// integrate updates to the FTC into your code. If you really need to customize
+// the build definitions, you can place those customizations in this file, but
+// please think carefully as to whether such customizations are really necessary
+// before doing so.
+
+// Custom definitions may go here
+
+// Include common definitions from above.
+apply from: '../build.common.gradle'
+apply from: '../build.dependencies.gradle'
+
+android {
+    namespace = 'org.firstinspires.ftc.teamcode'
+
+    packagingOptions {
+        jniLibs.useLegacyPackaging = true
+    }
+}
+
+repositories {
+    maven { url = 'https://repo.dairy.foundation/releases/' }   // Pedro Pathing + Slothboard
+}
+
+dependencies {
+    implementation project(':FtcRobotController')
+    // FTC Dashboard：装了 Pedro 3 的 AutoTune（内含 Sloth）之后，标准 Dashboard 会失效，
+    // 官方要求换成 Slothboard（= Dashboard 0.6.0 的 Sloth 兼容分支），imports 和 @Config 都不用改。
+    // https://pedropathing.com/docs/pathing/guide/slothboard
+    implementation 'com.acmerobotics.slothboard:dashboard:0.3.2+0.6.0'
+    // Pedro Pathing 3（自动阶段的路径跟随库），官方 Quickstart 当前版本
+    implementation 'com.pedropathing:revhub:3.0.2'
+    implementation 'com.pedropathing:tuning:1.0.3'
+    // Ivy：Visualizer 的 Export -> Export Java code -> Full code 会用到 Scheduler/sequential/follow。
+    // 安装文档：https://pedropathing.com/docs/ivy
+    implementation 'com.pedropathing.ivy:pedro:1.1.1'
+}
