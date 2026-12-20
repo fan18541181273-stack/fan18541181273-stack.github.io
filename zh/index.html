@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<title>科举模拟 · KEJU SIMULATOR — 一千人入场，一张榜定终身</title>
+<meta name="description" content="《科举模拟》是一款关于科举的 2D 历史模拟游戏：抽时代、考区与家世，在号舍里撑过九天六夜，放榜找名字，与所有考生同上“金榜 / 同年榜”。一局 5–15 分钟，4 个历史剧本，8 种以上结局；想深究再进入《金榜》六章深读。">
+<meta name="author" content="Evan">
+<meta name="theme-color" content="#14110E">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="mask-icon" href="../favicon-mask.svg" color="#A63B2A">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+
+<link rel="stylesheet" href="../assets/styles/main.css">
+<link rel="canonical" href="https://fan18541181273-stack.github.io/zh/">
+<link rel="alternate" hreflang="zh-CN" href="https://fan18541181273-stack.github.io/zh/">
+<link rel="alternate" hreflang="en" href="https://fan18541181273-stack.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://fan18541181273-stack.github.io/.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="科举模拟 · KEJU SIMULATOR">
+<meta property="og:title" content="科举模拟 · KEJU SIMULATOR — 一千人入场，一张榜定终身">
+<meta property="og:description" content="《科举模拟》是一款关于科举的 2D 历史模拟游戏：抽时代、考区与家世，在号舍里撑过九天六夜，放榜找名字，与所有考生同上“金榜 / 同年榜”。一局 5–15 分钟，4 个历史剧本，8 种以上结局；想深究再进入《金榜》六章深读。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://fan18541181273-stack.github.io/assets/og/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="科举模拟 / KEJU SIMULATOR — 一千人入场，一张榜定终身">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="科举模拟 · KEJU SIMULATOR — 一千人入场，一张榜定终身">
+<meta name="twitter:description" content="《科举模拟》是一款关于科举的 2D 历史模拟游戏：抽时代、考区与家世，在号舍里撑过九天六夜，放榜找名字，与所有考生同上“金榜 / 同年榜”。一局 5–15 分钟，4 个历史剧本，8 种以上结局；想深究再进入《金榜》六章深读。">
+<meta name="twitter:image" content="https://fan18541181273-stack.github.io/assets/og/og-home.png">
+
+</head>
+<body class="page-home page-home-body">
+<a class="skip-link" href="#main">跳到主要内容</a>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header" data-site-header>
+  <div class="header-inner">
+    <a class="brand" href="./" aria-label="科举模拟 · KEJU SIMULATOR — 首页">
+  <img class="brand-seal" src="../assets/visual/game/seal-keju.svg" alt="" width="40" height="40" aria-hidden="true">
+  <span class="brand-name"><span class="brand-zh" lang="zh-CN">科举模拟</span><span class="brand-en" lang="en">KEJU SIMULATOR</span></span>
+</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开菜单" data-menu-toggle>
+      <span class="menu-bars" aria-hidden="true"><span></span><span></span></span>
+      <span class="menu-text">菜单</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="主导航" data-site-nav>
+      <ul class="nav-list">
+        <li><a href="../play/?lang=zh" data-nav="play">开始游戏</a></li>
+        <li><a href="./exhibition/" data-nav="exhibition">深读</a></li>
+        <li><a href="../promo/" data-nav="film">宣传片</a></li>
+        <li><a href="./sources/" data-nav="sources">来源</a></li>
+        <li><a href="./about/" data-nav="about">关于</a></li>
+      </ul>
+      <div class="lang-switch" role="group" aria-label="语言切换">
+      <span class="lang-now" aria-current="true" lang="zh-CN">中</span><span class="lang-sep" aria-hidden="true">/</span><a href="../en/" data-lang-switch data-lang-target="en" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
+    </div>
+      <a class="btn btn--header-cta" href="../play/?lang=zh" data-header-cta>开始游戏<span class="arrow" aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section class="gh" id="top" aria-labelledby="hero-title">
+    <div class="gh-bg" aria-hidden="true"></div>
+    <div class="wrap gh-inner">
+      <div class="gh-copy">
+        <p class="gh-eyebrow"><span class="gh-eyebrow-dot" aria-hidden="true"></span>2D 历史模拟游戏 · 一局 5–15 分钟 · 中 / EN</p>
+        <p class="gh-byline">Curated &amp; directed by Evan · 2026 · 独立学生项目</p>
+        <h1 class="gh-title" id="hero-title"><span class="gh-title-main gh-title-main--zh" lang="zh-CN">科举模拟</span><span class="gh-title-sub" lang="en">KEJU SIMULATOR</span></h1>
+        <p class="gh-sub">一千人入场，一张榜定终身<span class="gh-sub-alt" lang="en">One thousand candidates. One list.</span></p>
+        <p class="gh-thesis">它许诺<strong class="hl">人人可考</strong>，却注定<strong class="hl">绝大多数人落榜</strong>。<span class="gh-thesis-lead">这一次，你是那一千个人里的一个。</span></p>
+        <div class="gh-actions">
+          <a class="btn btn--game" href="../play/?lang=zh">开始科举模拟<span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--film" href="../promo/" data-film-open aria-haspopup="dialog" aria-controls="film-layer"><span class="gh-play" aria-hidden="true"></span><span>看开场片</span><span class="gh-film-note">开场预告 · 可跳过</span></a>
+        </div>
+        <p class="gh-primary-note">约 5–15 分钟 · 无需登录 · 可静音 · 键盘可玩</p>
+        <ul class="gh-tertiary">
+          <li><a href="exhibition/">深读六章<span class="arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="sources/">来源与方法<span class="arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="about/">关于本作<span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="gh-art">
+        <figure class="gh-poster">
+          <div class="gh-poster-frame">
+            <img src="../assets/visual/game/landing-keyart.svg" alt="一千个考生的点阵中亮起一个红点；下方是雨夜号舍、烛火与答卷，右侧悬着写满名字的金榜长卷。" width="900" height="1000" fetchpriority="high" decoding="async">
+            <span class="gh-poster-tag gh-poster-tag--you" aria-hidden="true">红点 = 你</span>
+            <span class="gh-poster-tag gh-poster-tag--days" aria-hidden="true">九天六夜</span>
+            <span class="gh-poster-tag gh-poster-tag--list" aria-hidden="true">金榜长卷</span>
+          </div>
+          <figcaption class="gh-poster-cap"><span class="gh-poster-fig">主视觉 · Key art</span><span>一千个考生里，只有一个红点是你。点阵、雨夜号舍与金榜长卷均为原创绘制。</span></figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="wrap gh-facts">
+      <ul class="gh-facts-grid" aria-label="游戏关键数字">
+        <li class="gh-fact">
+        <p class="gh-fact-value"><strong>1,000</strong><span class="gh-fact-unit">个考生</span></p>
+        <p class="gh-fact-label">你只是其中一个红点</p>
+        <p class="gh-fact-note">抽时代、考区与家世，起点并不相同</p>
+      </li>
+        <li class="gh-fact">
+        <p class="gh-fact-value"><strong>9</strong><span class="gh-fact-unit">天 6 夜</span></p>
+        <p class="gh-fact-label">号舍里的三场考试</p>
+        <p class="gh-fact-note">体力、心神、卷面与银两，昼夜都要取舍</p>
+      </li>
+        <li class="gh-fact">
+        <p class="gh-fact-value"><strong>4</strong><span class="gh-fact-unit">个历史剧本</span></p>
+        <p class="gh-fact-label">明万历 / 乾隆山东 / 乾隆江南 / 道光浙江</p>
+        <p class="gh-fact-note">数据口径来自已刊研究，主打磨道光浙江</p>
+      </li>
+        <li class="gh-fact gh-fact--ref">
+        <p class="gh-fact-value"><strong>0.94</strong><span class="gh-fact-unit">%</span></p>
+        <p class="gh-fact-label">道光浙江乡试 · 历史参照</p>
+        <p class="gh-fact-note">据伍跃 2016 按约一万人估算；不是全国平均，也不是你的中举概率</p>
+      </li>
+      </ul>
+      <p class="gh-facts-note">0.94% 只作历史参照与口径，不是玩家通过率：结局由你的表现分决定，好表现可以高于历史平均。数据口径见“来源”。</p>
+    </div>
+  </section>
+
+  <section class="gh-hooks" id="how" aria-labelledby="hooks-title">
+    <div class="wrap">
+      <header class="gh-sec-head">
+        <p class="kicker"><span class="kicker-rule" aria-hidden="true"></span><span>How a run works · 一局怎么玩</span></p>
+        <h2 class="gh-sec-title" id="hooks-title">三件事，决定你能否上榜。</h2>
+        <p class="gh-sec-lede">这不是知识问答闯关。你要抽身份、在号舍里撑过九天六夜、在长榜上找到自己的名字——每个选择都会改变卷面、心神与结局。</p>
+      </header>
+      <ol class="gh-hooks-grid">
+      <li class="gh-hook reveal">
+        <div class="gh-hook-top">
+          <span class="gh-hook-num" aria-hidden="true">01</span>
+          <span class="gh-hook-icon" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="13" y="19" width="22" height="22" rx="2"/><path d="M18 19V8M24 19V5M30 19V10"/><circle cx="24" cy="30" r="3.4"/><path d="M13 25h22" opacity=".5"/></g></svg></span>
+        </div>
+        <h3 class="gh-hook-title">抽身份<span class="gh-hook-en" lang="en">Draw your start</span></h3>
+        <p class="gh-hook-text">抽时代、考区与家世：四个历史剧本、三档家世、一张明清历史地图。南北卷、解额与文风差异，从开局就改变你的起点。</p>
+        <p class="gh-hook-meta">抽签 · 地图 · 有限重抽</p>
+        <a class="gh-hook-cta" href="../play/?lang=zh">从抽身份开始<span class="arrow" aria-hidden="true">→</span></a>
+      </li>
+      <li class="gh-hook reveal">
+        <div class="gh-hook-top">
+          <span class="gh-hook-num" aria-hidden="true">02</span>
+          <span class="gh-hook-icon" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M24 7c4.2 5.6 6.6 9.4 6.6 13.2a6.6 6.6 0 0 1-13.2 0C17.4 16.4 19.8 12.6 24 7z"/><path d="M24 24v8"/><path d="M15 39h18M20 39v-4h8v4" /><path d="M11 14l3 2M37 14l-3 2" opacity=".55"/></g></svg></span>
+        </div>
+        <h3 class="gh-hook-title">九天六夜<span class="gh-hook-en" lang="en">Nine days, six nights</span></h3>
+        <p class="gh-hook-text">三场考试、昼夜行动与突发状况：雨漏移卷、护烛、巡场、邻舍咳嗽；体力、心神、卷面、卷质、银两，每晚都要取舍。</p>
+        <p class="gh-hook-meta">规划 · 破题 · 写卷 · 应急</p>
+        <a class="gh-hook-cta" href="../play/?lang=zh">进号舍看看<span class="arrow" aria-hidden="true">→</span></a>
+      </li>
+      <li class="gh-hook reveal">
+        <div class="gh-hook-top">
+          <span class="gh-hook-num" aria-hidden="true">03</span>
+          <span class="gh-hook-icon" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="11" y="6" width="26" height="36" rx="1.5"/><path d="M17 14h14M17 20h14M17 26h9"/><rect x="25" y="31" width="8" height="8" fill="currentColor" stroke="none"/></g></svg></span>
+        </div>
+        <h3 class="gh-hook-title">放榜与排行榜<span class="gh-hook-en" lang="en">The list &amp; the board</span></h3>
+        <p class="gh-hook-text">在长榜里找名字，看你的结局、科举分与分项；中举者继续会试、殿试，或停在“举人·史料沉默”，落榜者拿到榜外人物卡。</p>
+        <p class="gh-hook-meta">放榜 · 结局 · 金榜 / 同年榜</p>
+        <a class="gh-hook-cta" href="../play/?lang=zh">去放榜<span class="arrow" aria-hidden="true">→</span></a>
+      </li>
+      </ol>
+      <p class="gh-hooks-note">所有互动支持键盘、触屏与静音；重玩可跳过教程、快进已读文本。</p>
+    </div>
+  </section>
+
+  <section class="gh-profiles" id="profiles" aria-labelledby="profiles-title">
+    <div class="wrap">
+      <header class="gh-sec-head gh-sec-head--split">
+        <div>
+          <p class="kicker"><span class="kicker-rule" aria-hidden="true"></span><span>Four historical profiles · 四个历史剧本</span></p>
+          <h2 class="gh-sec-title" id="profiles-title">四个历史剧本，同一台机器。</h2>
+        </div>
+        <p class="gh-sec-note">游戏里的四个剧本来自现有《金榜》深读与来源表：每个剧本只使用有据的数字，无据处写明“无可靠统计”，不把估算拼成“全国平均”。</p>
+      </header>
+      <ul class="gh-profile-grid">
+      <li class="gh-profile gh-profile--main reveal">
+        <div class="gh-profile-top">
+          <span class="gh-profile-tag">主打磨剧本</span>
+          <span class="gh-profile-stat"><strong>0.94%</strong><span>乡试录取率 · 估算</span></span>
+        </div>
+        <h3 class="gh-profile-name">清道光 · 浙江</h3>
+        <p class="gh-profile-en" lang="en">Qing, Daoguang era · Zhejiang</p>
+        <p class="gh-profile-text">按约一万人应考估算约 0.94%（伍跃 2016；估算，非实际应试统计）。九天六夜与放榜的主打磨剧本。</p>
+      </li>
+      <li class="gh-profile reveal">
+        <div class="gh-profile-top">
+          <span class="gh-profile-tag">北方考区</span>
+          <span class="gh-profile-stat"><strong>1.4%</strong><span>乡试录取率 · 案例</span></span>
+        </div>
+        <h3 class="gh-profile-name">清乾隆二十四年 · 山东</h3>
+        <p class="gh-profile-en" lang="en">Qing, 1759 · Shandong</p>
+        <p class="gh-profile-text">乾隆二十四年（1759）山东乡试：4,800 人应考，取 69 人。</p>
+      </li>
+      <li class="gh-profile reveal">
+        <div class="gh-profile-top">
+          <span class="gh-profile-tag">文风最盛</span>
+          <span class="gh-profile-stat"><strong>0.7%</strong><span>乡试录取率 · 案例</span></span>
+        </div>
+        <h3 class="gh-profile-name">清乾隆三年 · 江南</h3>
+        <p class="gh-profile-en" lang="en">Qing, 1738 · Jiangnan</p>
+        <p class="gh-profile-text">乾隆三年（1738）江南乡试录取率约 0.7%（伍跃 2016 所列案例）。</p>
+      </li>
+      <li class="gh-profile reveal">
+        <div class="gh-profile-top">
+          <span class="gh-profile-tag">明代基准</span>
+          <span class="gh-profile-stat"><strong>3.1–3.95%</strong><span>乡试录取率 · 实际区间</span></span>
+        </div>
+        <h3 class="gh-profile-name">明万历 · 全国平均</h3>
+        <p class="gh-profile-en" lang="en">Ming, Wanli era · national average</p>
+        <p class="gh-profile-text">明代乡试实际平均区间（郭培贵 2006）；童试没有全国统一录取率，不编造。</p>
+      </li>
+      </ul>
+      <aside class="gh-datanote" aria-labelledby="datanote-title">
+        <div class="gh-datanote-main">
+          <p class="gh-datanote-kicker">Definitions · 数据口径</p>
+          <h3 class="gh-datanote-title" id="datanote-title">0.94% 是历史参照，不是你的中举概率。</h3>
+          <ul class="gh-datanote-points">
+          <li>它是道光年间浙江乡试按约一万人估算的录取率，不是全国平均，也不是实际应试统计。</li>
+          <li>玩家的结局由表现分决定：卷面、卷质、临场、身心与策略，加上结局分；好表现可以高于历史平均。</li>
+          <li>结局页会写明：这是被放大的个体，不是统计样本。0.94% 只用来提醒你，这张榜原本有多窄。</li>
+          </ul>
+          <a class="gh-inline-link" href="sources/#method">看数据口径与来源<span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="gh-datanote-side" aria-hidden="true">
+          <p class="gh-datanote-badge">0.94<span>%</span></p>
+          <p class="gh-datanote-badge-label">历史参照 · 非个人概率</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="gh-film" id="film" aria-labelledby="film-title">
+    <div class="wrap">
+      <header class="gh-sec-head gh-sec-head--split gh-sec-head--light">
+        <div>
+          <p class="kicker kicker--light"><span class="kicker-rule" aria-hidden="true"></span><span>Opening film &amp; screens · 开场片与画面</span></p>
+          <h2 class="gh-sec-title" id="film-title">先看开场片，再进场。</h2>
+        </div>
+        <p class="gh-sec-note gh-sec-note--light">约 20 秒的开场预告采用游戏画面与关键美术：抽身份、九天六夜、放榜、排行榜。无旁白、中英字幕、可静音、可跳过；不自动带声播放。</p>
+      </header>
+      <div class="gh-film-card reveal">
+        <a class="gh-film-poster" href="../promo/" data-film-open aria-haspopup="dialog" aria-controls="film-layer">
+          <img src="../assets/visual/game/landing-film-frame.svg" alt="雨夜号舍、五道门、千名考生点阵与金榜长卷组成的开场画面" width="1280" height="720" loading="lazy" decoding="async">
+          <span class="gh-film-play" aria-hidden="true"><span class="gh-play"></span></span>
+          <span class="gh-film-poster-cap"><span class="gh-film-poster-title">看开场片</span><span>开场预告 · 可跳过 · 默认静音</span></span>
+        </a>
+        <div class="gh-film-links">
+          <a class="gh-inline-link gh-inline-link--light" href="../promo/">看完整 54 秒宣传片<span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <ol class="gh-stills">
+        <li class="gh-still reveal">
+        <figure>
+          <div class="gh-still-media">
+            <img src="../assets/visual/game/landing-still-identity.svg" alt="时代、考区、家世，三签定起点" width="640" height="360" loading="lazy" decoding="async">
+          </div>
+          <figcaption>
+            <p class="gh-still-tag">序章 · 抽身份</p>
+            <h3 class="gh-still-title">时代、考区、家世，三签定起点</h3>
+            <p class="gh-still-text">一张明清历史地图，四个剧本，三档家世。抽到谁，牌就不一样。</p>
+          </figcaption>
+        </figure>
+      </li>
+        <li class="gh-still reveal">
+        <figure>
+          <div class="gh-still-media">
+            <img src="../assets/visual/game/landing-still-cell.svg" alt="九天六夜，撑住才写得完" width="640" height="360" loading="lazy" decoding="async">
+          </div>
+          <figcaption>
+            <p class="gh-still-tag">第二幕 · 号舍九天</p>
+            <h3 class="gh-still-title">九天六夜，撑住才写得完</h3>
+            <p class="gh-still-text">昼夜行动、三场考试、雨漏与烛火。体力、心神、卷面、卷质、银两，每晚都要取舍。</p>
+          </figcaption>
+        </figure>
+      </li>
+        <li class="gh-still reveal">
+        <figure>
+          <div class="gh-still-media">
+            <img src="../assets/visual/game/landing-still-list.svg" alt="长榜找名字，也看排名" width="640" height="360" loading="lazy" decoding="async">
+          </div>
+          <figcaption>
+            <p class="gh-still-tag">第三幕 · 放榜与排行榜</p>
+            <h3 class="gh-still-title">长榜找名字，也看排名</h3>
+            <p class="gh-still-text">结局、科举分与分项进入“金榜 / 同年榜”：总榜与分剧本榜，和所有考生同榜。</p>
+          </figcaption>
+        </figure>
+      </li>
+      </ol>
+      <p class="gh-stills-note">画面为设计示意；实机画面以《科举模拟》游戏内为准。</p>
+    </div>
+  </section>
+
+  <section class="gh-deep" id="deepread" aria-labelledby="deep-title">
+    <div class="wrap">
+      <header class="gh-sec-head gh-sec-head--split">
+        <div>
+          <p class="kicker"><span class="kicker-rule" aria-hidden="true"></span><span>The Deep Read · 深读 · 金榜六章</span></p>
+          <h2 class="gh-sec-title" id="deep-title">玩过之后，再弄懂这台机器。</h2>
+        </div>
+        <p class="gh-sec-note">想深究的人，读这六章。《金榜》六章与三个交互保留为深读：它许诺人人可考，却注定绝大多数人落榜——科举是一台把读书、家族、帝国与运气编进同一张名单的机器；我们至今仍活在这台机器留下的语法里。</p>
+      </header>
+
+      <div class="gh-deep-grid">
+        <div class="gh-deep-machine">
+          <h3 class="gh-deep-sub">这台机器，三句话</h3>
+          <ol class="gh-machine-list">
+          <li class="gh-machine-item">
+        <p class="gh-machine-num" aria-hidden="true">01</p>
+        <div>
+          <h4 class="gh-machine-title">开门，也关门</h4>
+          <p class="gh-machine-text">它把“人人可考”写进制度，却用极低的录取率把多数人挡在门外；它选拔的不只是才学，也是耐力、资源与运气。</p>
+        </div>
+      </li>
+          <li class="gh-machine-item">
+        <p class="gh-machine-num" aria-hidden="true">02</p>
+        <div>
+          <h4 class="gh-machine-title">一张纸的技术</h4>
+          <p class="gh-machine-text">弥封、誊录、朱卷、朱批、金榜，把主观判断包装成可复核的证据，也让“社会流动”变得可以被统计。但档案记录了什么，也漏掉了什么。</p>
+        </div>
+      </li>
+          <li class="gh-machine-item">
+        <p class="gh-machine-num" aria-hidden="true">03</p>
+        <div>
+          <h4 class="gh-machine-title">制度会结束，语法不会</h4>
+          <p class="gh-machine-text">1905 年停的是科举，不是考试的逻辑；配额、出身、公平感与落榜的焦虑，仍在今天的考场里。</p>
+        </div>
+      </li>
+          </ol>
+          <blockquote class="gh-quote">
+            <p class="gh-quote-orig" lang="zh-CN">天下英雄入吾彀中矣。</p>
+            <cite>—— 唐太宗，见王定保《唐摭言》卷一</cite>
+            <p class="gh-quote-note">“彀”是张满的弓弩，也是牢笼：求贤的得意，与把人才收入彀中的自觉，是同一句话的两面。</p>
+          </blockquote>
+        </div>
+        <figure class="gh-plate">
+          <div class="gh-plate-media">
+            <img src="../assets/img/exam-cell.webp" alt="明代木刻版画：号舍中醉卧的考生与鬼魅，画面带讽刺笔意" width="960" height="1017" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="gh-plate-cap">
+            <span class="gh-plate-label">史料 · 图 2</span>
+            <span class="gh-plate-text">明代木刻版画（1604/1605）：一名醉卧号舍的考生与鬼魅——讽刺考场百态，未必写实。</span>
+            <span class="gh-plate-credit">Public domain · Wikimedia Commons</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="gh-chapters">
+        <div class="gh-deep-head">
+          <h3 class="gh-deep-sub">六章导览</h3>
+          <p class="gh-deep-note">六章不是六段百科，而是六个可争论的问题。可以按顺序读，也可以直接跳到你最在意的一章。</p>
+        </div>
+        <ol class="gh-chapter-grid">
+        <li data-tone="paper">
+          <a class="gh-chapter" href="exhibition/#ch1">
+            <span class="gh-chapter-top"><span class="gh-chapter-num" aria-hidden="true">01</span><span class="gh-chapter-time"></span></span>
+            <span class="gh-chapter-title">天下英雄入吾彀中</span>
+            <span class="gh-chapter-q">一场考试，如何变成整个帝国的承诺？</span>
+            <span class="gh-chapter-cta">读这一章<span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li data-tone="ink">
+          <a class="gh-chapter" href="exhibition/#ch2">
+            <span class="gh-chapter-top"><span class="gh-chapter-num" aria-hidden="true">02</span><span class="gh-chapter-time"></span></span>
+            <span class="gh-chapter-title">五道闸门</span>
+            <span class="gh-chapter-q">从童生到进士，一个人要穿过什么？</span>
+            <span class="gh-chapter-cta">读这一章<span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li data-tone="paper">
+          <a class="gh-chapter" href="exhibition/#ch3">
+            <span class="gh-chapter-top"><span class="gh-chapter-num" aria-hidden="true">03</span><span class="gh-chapter-time"></span></span>
+            <span class="gh-chapter-title">一张朱卷的考古</span>
+            <span class="gh-chapter-q">一张试卷，如何变成一个社会的数据？</span>
+            <span class="gh-chapter-cta">读这一章<span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li data-tone="red">
+          <a class="gh-chapter" href="exhibition/#ch4">
+            <span class="gh-chapter-top"><span class="gh-chapter-num" aria-hidden="true">04</span><span class="gh-chapter-time"></span></span>
+            <span class="gh-chapter-title">南北配额</span>
+            <span class="gh-chapter-q">科举是全国的公平竞争，还是分省的配额政治？</span>
+            <span class="gh-chapter-cta">读这一章<span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li data-tone="gold">
+          <a class="gh-chapter" href="exhibition/#ch5">
+            <span class="gh-chapter-top"><span class="gh-chapter-num" aria-hidden="true">05</span><span class="gh-chapter-time"></span></span>
+            <span class="gh-chapter-title">金榜与落榜者</span>
+            <span class="gh-chapter-q">谁被写进金榜，谁又从榜外改写了历史？</span>
+            <span class="gh-chapter-cta">读这一章<span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li data-tone="light">
+          <a class="gh-chapter" href="exhibition/#ch6">
+            <span class="gh-chapter-top"><span class="gh-chapter-num" aria-hidden="true">06</span><span class="gh-chapter-time"></span></span>
+            <span class="gh-chapter-title">1905 与回响</span>
+            <span class="gh-chapter-q">废掉科举之后，我们真的走出考场了吗？</span>
+            <span class="gh-chapter-cta">读这一章<span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        </ol>
+      </div>
+
+      <div class="gh-ways-wrap">
+        <h3 class="gh-deep-sub">三种读法 · 动手</h3>
+        <ul class="gh-ways">
+        <li class="gh-way">
+        <div class="gh-way-top">
+          <span class="gh-way-motif" aria-hidden="true"><svg class="motif" viewBox="0 0 64 48" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="5" width="56" height="38"/><rect x="12" y="10" width="40" height="28" opacity=".82"/><rect x="20" y="15" width="24" height="18" opacity=".66"/><rect x="27.5" y="19.5" width="9" height="9" opacity=".9"/><path d="M32 44v-6.5" opacity=".8"/></g><circle cx="32" cy="24" r="1.6" fill="currentColor"/></svg></span>
+          <span class="gh-way-num" aria-hidden="true">01</span>
+        </div>
+        <h4 class="gh-way-title">五道闸门</h4>
+        <p class="gh-way-en" lang="en">The Five Gates</p>
+        <p class="gh-way-text">选一个时代、一个考区、一种家世，看看五道门分别会筛掉多少人——以及哪些门其实没有可靠统计。</p>
+        <a class="gh-way-cta" href="exhibition/#gates">去过闸<span class="arrow" aria-hidden="true">→</span></a>
+      </li>
+        <li class="gh-way">
+        <div class="gh-way-top">
+          <span class="gh-way-motif" aria-hidden="true"><svg class="motif" viewBox="0 0 64 48" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4"><rect x="8" y="4" width="48" height="40"/><path d="M18 4v40M28 4v40M38 4v40M48 4v40" opacity=".75"/></g><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 12h3M12 18h3M12 24h3M12 30h3M22 14h3M22 20h3M22 26h3M22 32h3M32 11h3M32 17h3M32 23h3M32 29h3M42 13h3M42 19h3M42 25h3M42 31h3M52 12h3M52 18h3M52 24h3M52 30h3"/></g><circle cx="32" cy="38" r="1.7" fill="currentColor"/></svg></span>
+          <span class="gh-way-num" aria-hidden="true">02</span>
+        </div>
+        <h4 class="gh-way-title">一张朱卷的解剖</h4>
+        <p class="gh-way-en" lang="en">Reading a Vermilion Paper</p>
+        <p class="gh-way-text">点开一份清代朱卷的履历：三代、师承、姻亲，如何变成史家手里的社会流动数据？它又漏掉了谁？</p>
+        <a class="gh-way-cta" href="exhibition/#paper">拆一张朱卷<span class="arrow" aria-hidden="true">→</span></a>
+      </li>
+        <li class="gh-way">
+        <div class="gh-way-top">
+          <span class="gh-way-motif" aria-hidden="true"><svg class="motif" viewBox="0 0 64 48" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 8h52M6 38h52" opacity=".55"/><path d="M6 16h52M6 24h52M6 32h52" opacity=".8"/></g><circle cx="11" cy="16" r="2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="11" cy="24" r="2" fill="currentColor"/><circle cx="11" cy="32" r="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 20h52" stroke="currentColor" stroke-width="2.4" opacity=".65"/></svg></span>
+          <span class="gh-way-num" aria-hidden="true">03</span>
+        </div>
+        <h4 class="gh-way-title">金榜与落榜者</h4>
+        <p class="gh-way-en" lang="en">The List and the Left Out</p>
+        <p class="gh-way-text">把金榜与落榜并置：谁被记住，谁从榜外改写了历史？</p>
+        <a class="gh-way-cta" href="exhibition/#list">看名单<span class="arrow" aria-hidden="true">→</span></a>
+      </li>
+        </ul>
+      </div>
+
+      <p class="gh-ai-note">《科举模拟》与《金榜》深读由 Evan 发起并主导，AI 协作者参与研究、写作、设计与实现。关键事实均附来源；历史图像为公有领域或开放许可素材，游戏画面与插画为原创绘制，不是 AI 伪造史料。详见“关于”与“来源”。</p>
+      <div class="gh-deep-actions">
+        <a class="btn btn--primary btn--lg" href="exhibition/">进入深读 · 金榜六章<span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="sources/">来源与方法</a>
+        <a class="btn btn--ghost" href="about/">关于本作</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="gh-final" aria-labelledby="final-title">
+    <div class="gh-final-bg" aria-hidden="true"></div>
+    <div class="wrap gh-final-inner">
+      <p class="kicker kicker--light"><span class="kicker-rule" aria-hidden="true"></span><span>One thousand candidates. One list.</span></p>
+      <h2 class="gh-final-title" id="final-title">一千人入场。你会是第几个？</h2>
+      <p class="gh-final-text">一局 5–15 分钟。抽身份，进号舍，撑过九天六夜，然后在长榜上找你的名字。1905 年结束的是外壳，不是逻辑——每一次放榜、每一次申请季，都在问同样的问题。</p>
+      <div class="gh-actions gh-actions--center">
+        <a class="btn btn--game" href="../play/?lang=zh">开始科举模拟<span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--film" href="../promo/" data-film-open aria-haspopup="dialog" aria-controls="film-layer"><span class="gh-play" aria-hidden="true"></span><span>看开场片</span><span class="gh-film-note">开场预告 · 可跳过</span></a>
+      </div>
+      <ul class="gh-final-links">
+        <li><a href="exhibition/">深读六章<span class="arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="../promo/">完整宣传片<span class="arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="sources/">来源与方法<span class="arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="about/">关于本作<span class="arrow" aria-hidden="true">→</span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<dialog class="film-layer" id="film-layer" data-film-layer aria-labelledby="film-layer-title">
+  <div class="film-shell">
+    <header class="film-bar">
+      <p class="film-bar-title" id="film-layer-title"><span class="film-bar-dot" aria-hidden="true"></span>开场片 · 科举模拟</p>
+      <button class="film-skip" type="button" data-film-close>跳过片头<span aria-hidden="true"> ✕</span></button>
+    </header>
+    <div class="film-stage" data-film-stage>
+      <video class="film-video" data-film-video
+        data-primary-src="../promo/assets/video/game-trailer.mp4"
+        data-fallback-src="../promo/assets/video/golden-list-promo.mp4"
+        poster="../assets/visual/game/landing-film-frame.svg"
+        preload="none" playsinline muted>
+        <source src="../promo/assets/video/golden-list-promo.mp4" type="video/mp4">
+        <p class="film-fallback">影片暂时无法加载。你可以直接开始游戏。 <a href="../play/?lang=zh">开始科举模拟 →</a></p>
+      </video>
+      <button class="film-bigplay" type="button" data-film-playbig aria-label="播放开场片" hidden>
+        <span class="film-bigplay-icon" aria-hidden="true"></span>
+      </button>
+      <div class="film-end" data-film-end hidden>
+        <div class="film-end-inner">
+          <p class="kicker kicker--light"><span class="kicker-rule" aria-hidden="true"></span><span>End of the opening · 片终</span></p>
+          <h2 class="film-end-title">轮到你入场了。</h2>
+          <p class="film-end-text">一千人入场，一张榜定终身。</p>
+          <div class="film-end-actions">
+            <a class="btn btn--game" href="../play/?lang=zh">开始科举模拟<span class="arrow" aria-hidden="true">→</span></a>
+            <button class="btn btn--film" type="button" data-film-replay>重看开场片</button>
+            <button class="btn btn--film" type="button" data-film-close>返回首页</button>
+          </div>
+        </div>
+      </div>
+      <p class="film-error" data-film-error hidden>影片暂时无法加载。你可以直接开始游戏。 <a href="../play/?lang=zh">开始科举模拟 →</a></p>
+    </div>
+    <div class="film-controls" data-film-controls>
+      <button class="film-ctrl film-ctrl--play" type="button" data-film-play aria-label="播放" data-label-play="暂停" data-label-pause="播放">
+        <span class="film-ctrl-icon film-ctrl-icon--play" aria-hidden="true"></span>
+      </button>
+      <input class="film-seek" type="range" min="0" max="1000" step="1" value="0" data-film-seek aria-label="播放进度">
+      <p class="film-time"><span data-film-cur>0:00</span><span class="film-time-sep" aria-hidden="true">/</span><span data-film-dur>0:20</span></p>
+      <button class="film-ctrl film-ctrl--text" type="button" data-film-mute aria-label="开启声音" data-label-on="关闭声音" data-label-off="开启声音">开启声音</button>
+      <p class="film-cc" title="中英字幕已嵌入画面"><span class="film-cc-icon" aria-hidden="true">CC</span><span>字幕：中英内嵌</span></p>
+    </div>
+    <p class="film-hint"><span class="film-hint-dot" aria-hidden="true"></span>默认静音播放 · 可随时开启声音或跳过 · 按 Esc 关闭</p>
+  </div>
+</dialog>
+<footer class="site-footer" role="contentinfo">
+  <div class="wrap footer-primary">
+    <nav class="footer-primary-nav" aria-label="主导航">
+      <a class="footer-primary-link footer-primary-link--cta" href="../play/?lang=zh">开始游戏<span class="arrow" aria-hidden="true">→</span></a>
+      <a class="footer-primary-link" href="./exhibition/">金榜六章<span class="arrow" aria-hidden="true">→</span></a>
+      <a class="footer-primary-link" href="../promo/">宣传片<span class="arrow" aria-hidden="true">→</span></a>
+      <a class="footer-primary-link" href="./sources/">来源<span class="arrow" aria-hidden="true">→</span></a>
+      <a class="footer-primary-link" href="./about/">关于<span class="arrow" aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+  <div class="wrap footer-top">
+    <div class="footer-brand">
+      <a class="brand" href="./" aria-label="科举模拟 · KEJU SIMULATOR — 首页">
+  <img class="brand-seal" src="../assets/visual/game/seal-keju.svg" alt="" width="40" height="40" aria-hidden="true">
+  <span class="brand-name"><span class="brand-zh" lang="zh-CN">科举模拟</span><span class="brand-en" lang="en">KEJU SIMULATOR</span></span>
+</a>
+      <p class="footer-tagline">一千人入场，一张榜定终身</p>
+      <p class="footer-byline">Curated &amp; directed by Evan · 2026</p>
+    </div>
+    <nav class="footer-cols" aria-label="页脚导航">
+      <div class="footer-col">
+        <p class="footer-col-title">游戏</p>
+        <ul><li><a href="../play/?lang=zh">开始游戏</a></li><li><a href="./#film">看开场片</a></li><li><a href="./#profiles">四个历史剧本</a></li><li><a href="../promo/">完整宣传片</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">深读六章</p>
+        <ul><li><a href="./exhibition/">金榜六章</a></li><li><a href="./exhibition/#gates">五道闸门</a></li><li><a href="./exhibition/#paper">朱卷解剖</a></li><li><a href="./exhibition/#list">金榜与落榜者</a></li><li><a href="./sources/">来源与方法</a></li><li><a href="./about/">关于本作</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">归档与声明</p>
+        <ul><li><a href="../promo/machine.html">2D 实验 · 公平机器（归档）</a></li><li><a href="../promo/cell.html">2D 微游戏 · 号舍九天（归档）</a></li><li><a href="../promo/all.html">全站总览 · 一页看全</a></li><li><a href="./sources/#method">方法与口径</a></li><li><a href="./sources/#image-credits">图像许可</a></li><li><a href="./sources/#ai-disclosure">AI 协作披露</a></li><li><a href="./sources/#corrections">引用与更正</a></li></ul>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap footer-mid">
+    <p class="footer-note">历史复原与示意内容已在深读与来源页标注；游戏内的估算、游戏化与示意内容均有标签。完整来源与图像许可见“来源”。</p>
+    <p class="footer-ai">《科举模拟》与《金榜》深读由 Evan 发起并主导，AI 协作者参与研究、写作、设计与实现；关键事实均附来源，历史图像非 AI 生成。 <a href="./about/#ai-collaboration">AI 协作与来源声明</a></p>
+  </div>
+  <div class="wrap footer-base">
+    <p class="footer-rights">一局 5–15 分钟 · 4 个历史剧本 · 8 种以上结局 · 金榜 / 同年榜</p>
+    <p class="footer-meta">Curated &amp; directed by Evan · 2026</p>
+  </div>
+</footer>
+<script defer src="../assets/scripts/app.js"></script>
+</body>
+</html>

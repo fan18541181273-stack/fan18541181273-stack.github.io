@@ -1,0 +1,1561 @@
+{
+  "version": "1.0",
+  "project": "科举模拟 / KEJU SIMULATOR",
+  "generated": "2026-12-18",
+  "base": "assets/audio/",
+  "format": "mp3",
+  "sampleRate": 44100,
+  "license": {
+    "type": "Original project work — procedural synthesis (numpy); no samples, no sample libraries, no library music, no third-party recordings, no AI-generated audio.",
+    "attribution": "No external attribution required. Credit: 《科举模拟 / KEJU SIMULATOR》 original sound design (Curated by Evan).",
+    "source": "_src/make_game_audio.py + _src/synth_lib.py (full reproducible source in this folder)."
+  },
+  "gains": {
+    "music": 0.35,
+    "sfx": 0.5,
+    "ambient": 0.45
+  },
+  "gainsNotes": "Recommended WebAudio/HTMLAudio bus gains (GDD §12.5). Music 0.35 ≈ -9.1 dB; SFX 0.5 ≈ -6.0 dB; ambient 0.45 ≈ -6.9 dB. BGM is delivered at ≈ -19 to -20.5 LUFS so 0.35 yields ≈ -28 to -30 LUFS effective — not intrusive; raise music to 0.45–0.55 if the mix feels too quiet. When ambient plays alone (or under quiet reveal), use 0.6–0.85.",
+  "defaults": {
+    "muted": true,
+    "music": "day",
+    "ambient": "day",
+    "autoplay": false,
+    "firstGestureRequired": true
+  },
+  "bgmStates": {
+    "day": "bgm-day",
+    "night": "bgm-night",
+    "reveal": "bgm-reveal",
+    "ending": "bgm-ending",
+    "none": null
+  },
+  "ambStates": {
+    "day": "amb-day",
+    "night": "amb-night",
+    "rain": "amb-rain",
+    "rainHeavy": "amb-rain-heavy",
+    "wind": "amb-wind",
+    "candle": "amb-candle",
+    "crowd": "amb-crowd",
+    "none": null
+  },
+  "files": {
+    "bgm-day": "bgm-day.mp3",
+    "bgm-night": "bgm-night.mp3",
+    "bgm-reveal": "bgm-reveal.mp3",
+    "bgm-ending": "bgm-ending.mp3",
+    "amb-day": "amb-day.mp3",
+    "amb-night": "amb-night.mp3",
+    "amb-rain": "amb-rain.mp3",
+    "amb-rain-heavy": "amb-rain-heavy.mp3",
+    "amb-wind": "amb-wind.mp3",
+    "amb-candle": "amb-candle.mp3",
+    "amb-crowd": "amb-crowd.mp3",
+    "sfx-ui-click": "sfx-ui-click.mp3",
+    "sfx-ui-confirm": "sfx-ui-confirm.mp3",
+    "sfx-ui-tick": "sfx-ui-tick.mp3",
+    "sfx-paper-page": "sfx-paper-page.mp3",
+    "sfx-paper-unroll": "sfx-paper-unroll.mp3",
+    "sfx-paper-collect": "sfx-paper-collect.mp3",
+    "sfx-event-card": "sfx-event-card.mp3",
+    "sfx-ink-dip": "sfx-ink-dip.mp3",
+    "sfx-brush-1": "sfx-brush-1.mp3",
+    "sfx-brush-2": "sfx-brush-2.mp3",
+    "sfx-brush-3": "sfx-brush-3.mp3",
+    "sfx-brush-lift": "sfx-brush-lift.mp3",
+    "sfx-ink-spread": "sfx-ink-spread.mp3",
+    "sfx-write-steady": "sfx-write-steady.mp3",
+    "sfx-write-good": "sfx-write-good.mp3",
+    "sfx-write-miss": "sfx-write-miss.mp3",
+    "sfx-stamp-vermilion": "sfx-stamp-vermilion.mp3",
+    "sfx-seal-final": "sfx-seal-final.mp3",
+    "sfx-vermilion-mark": "sfx-vermilion-mark.mp3",
+    "sfx-candle-blow": "sfx-candle-blow.mp3",
+    "sfx-raindrop": "sfx-raindrop.mp3",
+    "sfx-cough": "sfx-cough.mp3",
+    "sfx-footsteps-patrol": "sfx-footsteps-patrol.mp3",
+    "sfx-night-watch": "sfx-night-watch.mp3",
+    "sfx-heartbeat": "sfx-heartbeat.mp3",
+    "sfx-board-drum": "sfx-board-drum.mp3",
+    "sfx-gong": "sfx-gong.mp3",
+    "sfx-bell-far": "sfx-bell-far.mp3",
+    "sfx-success": "sfx-success.mp3",
+    "sfx-fail": "sfx-fail.mp3",
+    "sfx-rank-up": "sfx-rank-up.mp3",
+    "sfx-leaderboard-reveal": "sfx-leaderboard-reveal.mp3",
+    "sfx-coin": "sfx-coin.mp3",
+    "sfx-warning": "sfx-warning.mp3"
+  },
+  "loops": {
+    "bgm-day": true,
+    "bgm-night": true,
+    "bgm-reveal": true,
+    "bgm-ending": true,
+    "amb-day": true,
+    "amb-night": true,
+    "amb-rain": true,
+    "amb-rain-heavy": true,
+    "amb-wind": true,
+    "amb-candle": true,
+    "amb-crowd": true,
+    "sfx-ui-click": false,
+    "sfx-ui-confirm": false,
+    "sfx-ui-tick": false,
+    "sfx-paper-page": false,
+    "sfx-paper-unroll": false,
+    "sfx-paper-collect": false,
+    "sfx-event-card": false,
+    "sfx-ink-dip": false,
+    "sfx-brush-1": false,
+    "sfx-brush-2": false,
+    "sfx-brush-3": false,
+    "sfx-brush-lift": false,
+    "sfx-ink-spread": false,
+    "sfx-write-steady": false,
+    "sfx-write-good": false,
+    "sfx-write-miss": false,
+    "sfx-stamp-vermilion": false,
+    "sfx-seal-final": false,
+    "sfx-vermilion-mark": false,
+    "sfx-candle-blow": false,
+    "sfx-raindrop": false,
+    "sfx-cough": false,
+    "sfx-footsteps-patrol": false,
+    "sfx-night-watch": false,
+    "sfx-heartbeat": false,
+    "sfx-board-drum": false,
+    "sfx-gong": false,
+    "sfx-bell-far": false,
+    "sfx-success": false,
+    "sfx-fail": false,
+    "sfx-rank-up": false,
+    "sfx-leaderboard-reveal": false,
+    "sfx-coin": false,
+    "sfx-warning": false
+  },
+  "category": {
+    "bgm-day": "music",
+    "bgm-night": "music",
+    "bgm-reveal": "music",
+    "bgm-ending": "music",
+    "amb-day": "ambient",
+    "amb-night": "ambient",
+    "amb-rain": "ambient",
+    "amb-rain-heavy": "ambient",
+    "amb-wind": "ambient",
+    "amb-candle": "ambient",
+    "amb-crowd": "ambient",
+    "sfx-ui-click": "sfx",
+    "sfx-ui-confirm": "sfx",
+    "sfx-ui-tick": "sfx",
+    "sfx-paper-page": "sfx",
+    "sfx-paper-unroll": "sfx",
+    "sfx-paper-collect": "sfx",
+    "sfx-event-card": "sfx",
+    "sfx-ink-dip": "sfx",
+    "sfx-brush-1": "sfx",
+    "sfx-brush-2": "sfx",
+    "sfx-brush-3": "sfx",
+    "sfx-brush-lift": "sfx",
+    "sfx-ink-spread": "sfx",
+    "sfx-write-steady": "sfx",
+    "sfx-write-good": "sfx",
+    "sfx-write-miss": "sfx",
+    "sfx-stamp-vermilion": "sfx",
+    "sfx-seal-final": "sfx",
+    "sfx-vermilion-mark": "sfx",
+    "sfx-candle-blow": "sfx",
+    "sfx-raindrop": "sfx",
+    "sfx-cough": "sfx",
+    "sfx-footsteps-patrol": "sfx",
+    "sfx-night-watch": "sfx",
+    "sfx-heartbeat": "sfx",
+    "sfx-board-drum": "sfx",
+    "sfx-gong": "sfx",
+    "sfx-bell-far": "sfx",
+    "sfx-success": "sfx",
+    "sfx-fail": "sfx",
+    "sfx-rank-up": "sfx",
+    "sfx-leaderboard-reveal": "sfx",
+    "sfx-coin": "sfx",
+    "sfx-warning": "sfx"
+  },
+  "aliases": {
+    "tap": "sfx-ui-click",
+    "ui.tap": "sfx-ui-click",
+    "confirm": "sfx-ui-confirm",
+    "ui.confirm": "sfx-ui-confirm",
+    "tick": "sfx-ui-tick",
+    "ui.tick": "sfx-ui-tick",
+    "back": "sfx-ui-click",
+    "ui.back": "sfx-ui-click",
+    "paper": "sfx-paper-page",
+    "ink.paper": "sfx-paper-page",
+    "unroll": "sfx-paper-unroll",
+    "ink.unroll": "sfx-paper-unroll",
+    "collect": "sfx-paper-collect",
+    "ink.collect": "sfx-paper-collect",
+    "event": "sfx-event-card",
+    "ink.event": "sfx-event-card",
+    "dip": "sfx-ink-dip",
+    "ink.dip": "sfx-ink-dip",
+    "brush": "sfx-brush-1",
+    "ink.brush": "sfx-brush-1",
+    "lift": "sfx-brush-lift",
+    "ink.lift": "sfx-brush-lift",
+    "spread": "sfx-ink-spread",
+    "ink.spread": "sfx-ink-spread",
+    "steady": "sfx-write-steady",
+    "write.steady": "sfx-write-steady",
+    "good": "sfx-write-good",
+    "write.good": "sfx-write-good",
+    "miss": "sfx-write-miss",
+    "write.miss": "sfx-write-miss",
+    "stamp": "sfx-stamp-vermilion",
+    "stamp.stamp": "sfx-stamp-vermilion",
+    "seal": "sfx-seal-final",
+    "stamp.seal": "sfx-seal-final",
+    "mark": "sfx-vermilion-mark",
+    "stamp.mark": "sfx-vermilion-mark",
+    "raindrop": "sfx-raindrop",
+    "weather.raindrop": "sfx-raindrop",
+    "candle": "sfx-candle-blow",
+    "weather.candle": "sfx-candle-blow",
+    "cough": "sfx-cough",
+    "weather.cough": "sfx-cough",
+    "patrol": "sfx-footsteps-patrol",
+    "weather.patrol": "sfx-footsteps-patrol",
+    "drum": "sfx-night-watch",
+    "weather.drum": "sfx-night-watch",
+    "heartbeat": "sfx-heartbeat",
+    "weather.heartbeat": "sfx-heartbeat",
+    "board": "sfx-board-drum",
+    "ceremony.board": "sfx-board-drum",
+    "gong": "sfx-gong",
+    "ceremony.gong": "sfx-gong",
+    "bell": "sfx-bell-far",
+    "ceremony.bell": "sfx-bell-far",
+    "win": "sfx-success",
+    "ceremony.win": "sfx-success",
+    "fail": "sfx-fail",
+    "ceremony.fail": "sfx-fail",
+    "rank": "sfx-rank-up",
+    "ceremony.rank": "sfx-rank-up",
+    "reveal": "sfx-leaderboard-reveal",
+    "ceremony.reveal": "sfx-leaderboard-reveal",
+    "coin": "sfx-coin",
+    "ceremony.coin": "sfx-coin",
+    "warn": "sfx-warning",
+    "ceremony.warn": "sfx-warning"
+  },
+  "aliasGroups": {
+    "ui": {
+      "tap": "sfx-ui-click",
+      "confirm": "sfx-ui-confirm",
+      "tick": "sfx-ui-tick",
+      "back": "sfx-ui-click"
+    },
+    "ink": {
+      "paper": "sfx-paper-page",
+      "unroll": "sfx-paper-unroll",
+      "collect": "sfx-paper-collect",
+      "event": "sfx-event-card",
+      "dip": "sfx-ink-dip",
+      "brush": "sfx-brush-1",
+      "lift": "sfx-brush-lift",
+      "spread": "sfx-ink-spread"
+    },
+    "write": {
+      "steady": "sfx-write-steady",
+      "good": "sfx-write-good",
+      "miss": "sfx-write-miss"
+    },
+    "stamp": {
+      "stamp": "sfx-stamp-vermilion",
+      "seal": "sfx-seal-final",
+      "mark": "sfx-vermilion-mark"
+    },
+    "weather": {
+      "raindrop": "sfx-raindrop",
+      "candle": "sfx-candle-blow",
+      "cough": "sfx-cough",
+      "patrol": "sfx-footsteps-patrol",
+      "drum": "sfx-night-watch",
+      "heartbeat": "sfx-heartbeat"
+    },
+    "ceremony": {
+      "board": "sfx-board-drum",
+      "gong": "sfx-gong",
+      "bell": "sfx-bell-far",
+      "win": "sfx-success",
+      "fail": "sfx-fail",
+      "rank": "sfx-rank-up",
+      "reveal": "sfx-leaderboard-reveal",
+      "coin": "sfx-coin",
+      "warn": "sfx-warning"
+    }
+  },
+  "tracks": {
+    "bgm-day": {
+      "file": "bgm-day.mp3",
+      "category": "music",
+      "loop": true,
+      "name": {
+        "zh": "日 · 号舍主音乐",
+        "en": "Day · cell main theme"
+      },
+      "desc": {
+        "zh": "D 大调/Dorian，80 BPM，暖毛毡钢琴 + 铺底 + 低音；稀疏、留白，适合长时间听不抢戏。",
+        "en": "D major/Dorian, 80 BPM: warm felt piano + pad + bass; sparse and unobtrusive for long play."
+      },
+      "use": {
+        "zh": "白天号舍/行动/事件/写卷（循环，淡入淡出 0.8–1.2 s）",
+        "en": "Daytime cell, actions, events, writing (loop; crossfade 0.8–1.2 s)"
+      },
+      "durationSec": 48.0,
+      "sizeKB": 469.6,
+      "bitrateKbps": 80,
+      "channels": 2,
+      "lufs": -19.9,
+      "truePeakDb": -9.2,
+      "peakDb": -9.15,
+      "rmsDb": -22.05,
+      "clippedSamples": 0,
+      "seamJump": 0.00919,
+      "loopNote": "Seamless by construction: event tails folded into head, circular bed cross-fade, circular-convolution reverb. Use WebAudio decodeAudioData + AudioBufferSourceNode.loop for gapless loop; HTMLAudio may add 20–40 ms codec padding."
+    },
+    "bgm-night": {
+      "file": "bgm-night.mp3",
+      "category": "music",
+      "loop": true,
+      "name": {
+        "zh": "夜 · 号舍主音乐",
+        "en": "Night · cell theme"
+      },
+      "desc": {
+        "zh": "D Dorian/小调，60 BPM，低音持续 + 暗色铺底 + 稀疏钢琴 + 非谐钟；每 16 s 远处更鼓。",
+        "en": "D Dorian/minor, 60 BPM: low drone, dark pad, sparse piano, inharmonic bell; distant watch drum every 16 s."
+      },
+      "use": {
+        "zh": "夜晚/静坐/初夜更鼓/雨夜（循环）",
+        "en": "Night, quiet action, first-night, rainy nights (loop)"
+      },
+      "durationSec": 48.0,
+      "sizeKB": 469.6,
+      "bitrateKbps": 80,
+      "channels": 2,
+      "lufs": -20.9,
+      "truePeakDb": -10.5,
+      "peakDb": -10.53,
+      "rmsDb": -22.98,
+      "clippedSamples": 0,
+      "seamJump": 0.01004,
+      "loopNote": "Seamless by construction: event tails folded into head, circular bed cross-fade, circular-convolution reverb. Use WebAudio decodeAudioData + AudioBufferSourceNode.loop for gapless loop; HTMLAudio may add 20–40 ms codec padding."
+    },
+    "bgm-reveal": {
+      "file": "bgm-reveal.mp3",
+      "category": "music",
+      "loop": true,
+      "name": {
+        "zh": "桂榜 / 放榜",
+        "en": "Reveal · list of names"
+      },
+      "desc": {
+        "zh": "32 s（60 BPM，8 小节）：Dsus4 悬置 → Dadd9 转暖；前半屏息、后半轻脉冲与计数轻响，适合在榜上找名字。",
+        "en": "32 s (60 BPM, 8 bars): Dsus4 held breath -> Dadd9 warmth; soft pulse + counting ticks in the second half for scanning the list."
+      },
+      "use": {
+        "zh": "放榜/桂榜找名字/查落卷/排行榜揭晓前的榜面（循环）",
+        "en": "List reveal, name search, ranking reveal (loop)"
+      },
+      "durationSec": 32.0,
+      "sizeKB": 313.3,
+      "bitrateKbps": 80,
+      "channels": 2,
+      "lufs": -19.9,
+      "truePeakDb": -8.0,
+      "peakDb": -8.04,
+      "rmsDb": -22.07,
+      "clippedSamples": 0,
+      "seamJump": 0.00876,
+      "loopNote": "Seamless by construction: event tails folded into head, circular bed cross-fade, circular-convolution reverb. Use WebAudio decodeAudioData + AudioBufferSourceNode.loop for gapless loop; HTMLAudio may add 20–40 ms codec padding."
+    },
+    "bgm-ending": {
+      "file": "bgm-ending.mp3",
+      "category": "music",
+      "loop": true,
+      "name": {
+        "zh": "结局 · 余韵",
+        "en": "Ending · afterglow"
+      },
+      "desc": {
+        "zh": "40 s（60 BPM，10 小节）：Dadd9 解决，暖铺底 + 钢琴动机 + 钟/微光；不喧闹、不庆祝，中举与落第都可承载。",
+        "en": "40 s (60 BPM, 10 bars): resolved Dadd9, warm pad, piano motif, bell/shimmer; restrained enough for both 中举 and 落第."
+      },
+      "use": {
+        "zh": "结局/分数/人物卡/结局图鉴（循环；中举、落第共用，靠 SFX success/fail 区分）",
+        "en": "Ending, score, people cards, ending gallery (loop; shared by pass/fail, differentiated by success/fail SFX)"
+      },
+      "durationSec": 40.0,
+      "sizeKB": 391.6,
+      "bitrateKbps": 80,
+      "channels": 2,
+      "lufs": -19.4,
+      "truePeakDb": -8.1,
+      "peakDb": -8.14,
+      "rmsDb": -21.63,
+      "clippedSamples": 0,
+      "seamJump": 0.0108,
+      "loopNote": "Seamless by construction: event tails folded into head, circular bed cross-fade, circular-convolution reverb. Use WebAudio decodeAudioData + AudioBufferSourceNode.loop for gapless loop; HTMLAudio may add 20–40 ms codec padding."
+    },
+    "amb-day": {
+      "file": "amb-day.mp3",
+      "category": "ambient",
+      "loop": true,
+      "name": {
+        "zh": "号舍日间底噪",
+        "en": "Cell · day ambience"
+      },
+      "desc": {
+        "zh": "微风、纸页、远处贡院人声感、偶有木响/脚步/远鸟；24 s 循环。",
+        "en": "Breeze, paper, distant courtyard murmur, occasional wood/footsteps/far birds; 24 s loop."
+      },
+      "use": {
+        "zh": "白天号舍环境（与 bgm-day 叠加；音量约 0.45–0.65）",
+        "en": "Daytime cell ambience (layer under bgm-day; gain ~0.45–0.65)"
+      },
+      "durationSec": 24.0,
+      "sizeKB": 141.3,
+      "bitrateKbps": 48,
+      "channels": 2,
+      "lufs": -25.9,
+      "truePeakDb": -14.7,
+      "peakDb": -14.67,
+      "rmsDb": -28.79,
+      "clippedSamples": 0,
+      "seamJump": 0.00858,
+      "loopNote": "Seamless by construction: event tails folded into head, circular bed cross-fade, circular-convolution reverb. Use WebAudio decodeAudioData + AudioBufferSourceNode.loop for gapless loop; HTMLAudio may add 20–40 ms codec padding."
+    },
+    "amb-night": {
+      "file": "amb-night.mp3",
+      "category": "ambient",
+      "loop": true,
+      "name": {
+        "zh": "号舍夜晚底噪",
+        "en": "Cell · night ambience"
+      },
+      "desc": {
+        "zh": "更静的房间底噪、两组虫鸣、远处更鼓与梆子、偶发远咳/纸声；28 s 循环。",
+        "en": "Quieter room tone, two crickets, distant watch drum + clapper, occasional far cough/paper; 28 s loop."
+      },
+      "use": {
+        "zh": "夜晚号舍（与 bgm-night 叠加；初夜更鼓事件可再触发 sfx-night-watch）",
+        "en": "Night cell (layer under bgm-night; first-night event can trigger sfx-night-watch)"
+      },
+      "durationSec": 28.0,
+      "sizeKB": 164.7,
+      "bitrateKbps": 48,
+      "channels": 2,
+      "lufs": -26.9,
+      "truePeakDb": -14.9,
+      "peakDb": -14.91,
+      "rmsDb": -29.22,
+      "clippedSamples": 0,
+      "seamJump": 0.0014,
+      "loopNote": "Seamless by construction: event tails folded into head, circular bed cross-fade, circular-convolution reverb. Use WebAudio decodeAudioData + AudioBufferSourceNode.loop for gapless loop; HTMLAudio may add 20–40 ms codec padding."
+    },
+    "amb-rain": {
+      "file": "amb-rain.mp3",
+      "category": "ambient",
+      "loop": true,
+      "name": {
+        "zh": "雨声（中雨）",
+        "en": "Rain · moderate"
+      },
+      "desc": {
+        "zh": "持续雨幕 + 檐滴 + 纸角/屋瓦轻响；20 s 循环。",
+        "en": "Steady rain + eaves drips + soft paper/roof taps; 20 s loop."
+      },
+      "use": {
+        "zh": "雨夜/雨漏事件/写卷雨景（与 bgm-night 或 bgm-day 叠加）",
+        "en": "Rainy night / rain-leak event / rain scene (layer under bgm-night or bgm-day)"
+      },
+      "durationSec": 20.0,
+      "sizeKB": 117.8,
+      "bitrateKbps": 48,
+      "channels": 2,
+      "lufs": -24.0,
+      "truePeakDb": -14.1,
+      "peakDb": -14.13,
+      "rmsDb": -27.78,
+      "clippedSamples": 0,
+      "seamJump": 0.04547,
+      "loopNote": "Seamless by construction: event tails folded into head, circular bed cross-fade, circular-convolution reverb. Use WebAudio decodeAudioData + AudioBufferSourceNode.loop for gapless loop; HTMLAudio may add 20–40 ms codec padding."
+    },
+    "amb-rain-heavy": {
+      "file": "amb-rain-heavy.mp3",
+      "category": "ambient",
+      "loop": true,
+      "name": {
+        "zh": "重雨 / 雨漏",
+        "en": "Rain · heavy / leak"
+      },
+      "desc": {
+        "zh": "更重的雨幕、漏滴与远处闷雷；16 s 循环，用于号舍应急与暴雨。",
+        "en": "Heavier rain, leak drips and distant low rumble; 16 s loop for emergency / downpour scenes."
+      },
+      "use": {
+        "zh": "号舍应急·雨漏、重雨场景、暴雨转场（可选；KJA.amb 未列时可直接用文件名）",
+        "en": "Emergency rain-leak, downpours (optional extra; can be requested by filename)"
+      },
+      "durationSec": 16.0,
+      "sizeKB": 94.4,
+      "bitrateKbps": 48,
+      "channels": 2,
+      "lufs": -22.6,
+      "truePeakDb": -12.3,
+      "peakDb": -12.36,
+      "rmsDb": -26.1,
+      "clippedSamples": 0,
+      "seamJump": 0.02075,
+      "loopNote": "Seamless by construction: event tails folded into head, circular bed cross-fade, circular-convolution reverb. Use WebAudio decodeAudioData + AudioBufferSourceNode.loop for gapless loop; HTMLAudio may add 20–40 ms codec padding."
+    },
+    "amb-wind": {
+      "file": "amb-wind.mp3",
+      "category": "ambient",
+      "loop": true,
+      "name": {
+        "zh": "风 / 油布门帘",
+        "en": "Wind · oilcloth flap"
+      },
+      "desc": {
+        "zh": "低啸阵风 + 门帘拍动 + 纸声；16 s 循环。",
+        "en": "Low gusting wind, oilcloth flaps, paper; 16 s loop."
+      },
+      "use": {
+        "zh": "起风/护烛/应急/冷夜（可单独或叠雨）",
+        "en": "Wind event, candle-guard, cold night (alone or with rain)"
+      },
+      "durationSec": 16.0,
+      "sizeKB": 94.4,
+      "bitrateKbps": 48,
+      "channels": 2,
+      "lufs": -25.0,
+      "truePeakDb": -14.4,
+      "peakDb": -14.36,
+      "rmsDb": -27.33,
+      "clippedSamples": 0,
+      "seamJump": 0.02457,
+      "loopNote": "Seamless by construction: event tails folded into head, circular bed cross-fade, circular-convolution reverb. Use WebAudio decodeAudioData + AudioBufferSourceNode.loop for gapless loop; HTMLAudio may add 20–40 ms codec padding."
+    },
+    "amb-candle": {
+      "file": "amb-candle.mp3",
+      "category": "ambient",
+      "loop": true,
+      "name": {
+        "zh": "烛火",
+        "en": "Candle flame"
+      },
+      "desc": {
+        "zh": "极轻的火焰颤动 + 蜡裂；8 s 极短循环。",
+        "en": "Very soft flame flutter + wax crackles; 8 s short loop."
+      },
+      "use": {
+        "zh": "夜间/写卷/护烛的近场氛围（可叠在 amb-night 上，音量 0.3–0.5）",
+        "en": "Close night/writing ambience (layer over amb-night at 0.3–0.5)"
+      },
+      "durationSec": 8.0,
+      "sizeKB": 47.6,
+      "bitrateKbps": 48,
+      "channels": 2,
+      "lufs": -28.9,
+      "truePeakDb": -18.5,
+      "peakDb": -18.53,
+      "rmsDb": -31.29,
+      "clippedSamples": 0,
+      "seamJump": 0.01056,
+      "loopNote": "Seamless by construction: event tails folded into head, circular bed cross-fade, circular-convolution reverb. Use WebAudio decodeAudioData + AudioBufferSourceNode.loop for gapless loop; HTMLAudio may add 20–40 ms codec padding."
+    },
+    "amb-crowd": {
+      "file": "amb-crowd.mp3",
+      "category": "ambient",
+      "loop": true,
+      "name": {
+        "zh": "放榜人群",
+        "en": "Crowd at the list"
+      },
+      "desc": {
+        "zh": "远处人声、轻雨、脚步、纸卷与远鼓；20 s 循环。",
+        "en": "Distant crowd murmur, light rain, shuffles, paper, far drum; 20 s loop."
+      },
+      "use": {
+        "zh": "贡院外/放榜/看榜（与 bgm-reveal 叠加；人群不构成清晰语句）",
+        "en": "Outside the exam hall / list reveal (layer under bgm-reveal)"
+      },
+      "durationSec": 20.0,
+      "sizeKB": 117.8,
+      "bitrateKbps": 48,
+      "channels": 2,
+      "lufs": -23.9,
+      "truePeakDb": -12.4,
+      "peakDb": -12.39,
+      "rmsDb": -26.61,
+      "clippedSamples": 0,
+      "seamJump": 0.02142,
+      "loopNote": "Seamless by construction: event tails folded into head, circular bed cross-fade, circular-convolution reverb. Use WebAudio decodeAudioData + AudioBufferSourceNode.loop for gapless loop; HTMLAudio may add 20–40 ms codec padding."
+    },
+    "sfx-ui-click": {
+      "file": "sfx-ui-click.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "按钮轻点",
+        "en": "UI tap"
+      },
+      "desc": {
+        "zh": "极短软木/纸感轻点；不刺耳。",
+        "en": "Tiny soft wood/paper tap; never harsh."
+      },
+      "use": {
+        "zh": "按钮、行动牌、选项、选项切换、标签",
+        "en": "Buttons, action cards, options, tabs"
+      },
+      "durationSec": 0.16,
+      "sizeKB": 1.9,
+      "bitrateKbps": 56,
+      "channels": 1,
+      "lufs": -70.0,
+      "truePeakDb": -13.3,
+      "peakDb": -13.27,
+      "rmsDb": -33.84,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    },
+    "sfx-ui-confirm": {
+      "file": "sfx-ui-confirm.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "确认 / 主按钮",
+        "en": "Confirm / primary"
+      },
+      "desc": {
+        "zh": "两个上行毛毡音 + 纸点；比 click 更明确。",
+        "en": "Two rising felt notes + paper tick; clearer than click."
+      },
+      "use": {
+        "zh": "主按钮、开始、继续、确认抽签",
+        "en": "Primary CTA, begin, continue, confirm draw"
+      },
+      "durationSec": 0.48,
+      "sizeKB": 4.0,
+      "bitrateKbps": 56,
+      "channels": 1,
+      "lufs": -20.5,
+      "truePeakDb": -11.5,
+      "peakDb": -11.45,
+      "rmsDb": -20.6,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    },
+    "sfx-ui-tick": {
+      "file": "sfx-ui-tick.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "计时/数字轻响",
+        "en": "UI tick"
+      },
+      "desc": {
+        "zh": "极短高频轻响，用于计数、点阵、数字滚动。",
+        "en": "Tiny high tick for counters, dot matrix, number rolls."
+      },
+      "use": {
+        "zh": "1,000 点阵、分数滚动、计数、逐字",
+        "en": "Dot matrix, score count-up, counters, text ticker"
+      },
+      "durationSec": 0.09,
+      "sizeKB": 1.3,
+      "bitrateKbps": 56,
+      "channels": 1,
+      "lufs": -70.0,
+      "truePeakDb": -14.9,
+      "peakDb": -15.08,
+      "rmsDb": -33.98,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    },
+    "sfx-paper-page": {
+      "file": "sfx-paper-page.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "纸页翻动",
+        "en": "Page turn"
+      },
+      "desc": {
+        "zh": "单页纸翻动，带颗粒感。",
+        "en": "Single paper page move with crackle."
+      },
+      "use": {
+        "zh": "翻页、题面/说明/人物卡切换",
+        "en": "Page turns, question/help/people-card transitions"
+      },
+      "durationSec": 0.85,
+      "sizeKB": 6.5,
+      "bitrateKbps": 56,
+      "channels": 1,
+      "lufs": -19.3,
+      "truePeakDb": -4.4,
+      "peakDb": -4.6,
+      "rmsDb": -23.25,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    },
+    "sfx-paper-unroll": {
+      "file": "sfx-paper-unroll.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "翻卷 / 榜文展开",
+        "en": "Scroll unroll"
+      },
+      "desc": {
+        "zh": "卷轴展开：纸声 + 木轴轻响；比纸页更长更庄重。",
+        "en": "Scroll unrolling: paper + soft roller rattle; longer and more ceremonial than a page turn."
+      },
+      "use": {
+        "zh": "榜文展开、放榜、结局卷轴、开场",
+        "en": "List scroll unroll, reveal, ending scroll, opening"
+      },
+      "durationSec": 1.25,
+      "sizeKB": 13.0,
+      "bitrateKbps": 80,
+      "channels": 2,
+      "lufs": -13.9,
+      "truePeakDb": -5.2,
+      "peakDb": -5.38,
+      "rmsDb": -21.52,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    },
+    "sfx-paper-collect": {
+      "file": "sfx-paper-collect.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "收卷",
+        "en": "Collect papers"
+      },
+      "desc": {
+        "zh": "收拢试卷 + 轻落案；收笔/交卷。",
+        "en": "Gathering papers + soft thud; pen-down / hand-in."
+      },
+      "use": {
+        "zh": "收卷、交卷、收笔、D9 交卷",
+        "en": "Hand in papers, pen down, D9 paper call"
+      },
+      "durationSec": 1.05,
+      "sizeKB": 7.9,
+      "bitrateKbps": 56,
+      "channels": 1,
+      "lufs": -18.3,
+      "truePeakDb": -5.5,
+      "peakDb": -5.5,
+      "rmsDb": -21.58,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    },
+    "sfx-event-card": {
+      "file": "sfx-event-card.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "事件卡弹出",
+        "en": "Event card"
+      },
+      "desc": {
+        "zh": "纸卡滑入 + 柔和拨音；提示事件到来。",
+        "en": "Paper card slide + soft pluck; announces an event."
+      },
+      "use": {
+        "zh": "事件卡/消息/提示出现（非警告）",
+        "en": "Event/message/tip appears (non-urgent)"
+      },
+      "durationSec": 0.8,
+      "sizeKB": 6.1,
+      "bitrateKbps": 56,
+      "channels": 1,
+      "lufs": -22.6,
+      "truePeakDb": -9.1,
+      "peakDb": -9.22,
+      "rmsDb": -22.59,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    },
+    "sfx-ink-dip": {
+      "file": "sfx-ink-dip.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "蘸墨",
+        "en": "Ink dip"
+      },
+      "desc": {
+        "zh": "笔入砚池：轻 plip + 墨液旋动 + 小滴。",
+        "en": "Brush into ink: soft plip, swirl, tiny drops."
+      },
+      "use": {
+        "zh": "写卷蘸墨、硯台/墨槽操作",
+        "en": "Ink dip in writing minigame, inkwell actions"
+      },
+      "durationSec": 0.9,
+      "sizeKB": 6.9,
+      "bitrateKbps": 56,
+      "channels": 1,
+      "lufs": -24.1,
+      "truePeakDb": -6.4,
+      "peakDb": -6.44,
+      "rmsDb": -21.91,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    },
+    "sfx-brush-1": {
+      "file": "sfx-brush-1.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "落笔 A（轻）",
+        "en": "Brush stroke A (soft)"
+      },
+      "desc": {
+        "zh": "单笔轻落，短促；适合一般落笔。",
+        "en": "Single soft brush stroke; general writing."
+      },
+      "use": {
+        "zh": "落笔 / 写卷一拍 / 点击可写区",
+        "en": "Brush down, writing beats, tapping writable area"
+      },
+      "durationSec": 0.78,
+      "sizeKB": 6.0,
+      "bitrateKbps": 56,
+      "channels": 1,
+      "lufs": -19.5,
+      "truePeakDb": -8.1,
+      "peakDb": -8.06,
+      "rmsDb": -22.63,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    },
+    "sfx-brush-2": {
+      "file": "sfx-brush-2.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "落笔 B（双顿）",
+        "en": "Brush stroke B (double)"
+      },
+      "desc": {
+        "zh": "中间带一次提按的双顿笔触。",
+        "en": "Brush stroke with an inner press-release."
+      },
+      "use": {
+        "zh": "落笔变体（随机轮换）/ 行笔",
+        "en": "Brush variant (random rotate) / swift style"
+      },
+      "durationSec": 0.92,
+      "sizeKB": 7.0,
+      "bitrateKbps": 56,
+      "channels": 1,
+      "lufs": -18.1,
+      "truePeakDb": -5.4,
+      "peakDb": -5.39,
+      "rmsDb": -21.45,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    },
+    "sfx-brush-3": {
+      "file": "sfx-brush-3.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "落笔 C（重/长）",
+        "en": "Brush stroke C (heavy)"
+      },
+      "desc": {
+        "zh": "更重更长的笔触，带二次拖笔；适合“佳/稳”或重笔。",
+        "en": "Heavier, longer stroke with a second drag."
+      },
+      "use": {
+        "zh": "落笔变体 / 佳笔 / 重写",
+        "en": "Brush variant / good stroke / rewrite"
+      },
+      "durationSec": 1.08,
+      "sizeKB": 8.1,
+      "bitrateKbps": 56,
+      "channels": 1,
+      "lufs": -17.7,
+      "truePeakDb": -6.3,
+      "peakDb": -6.34,
+      "rmsDb": -21.21,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    },
+    "sfx-brush-lift": {
+      "file": "sfx-brush-lift.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "收笔",
+        "en": "Brush lift"
+      },
+      "desc": {
+        "zh": "提笔离纸：短促上扬 + 轻点。",
+        "en": "Brush lifted off paper: short upward flick + tick."
+      },
+      "use": {
+        "zh": "每拍收笔、停笔、离开写卷",
+        "en": "Stroke end, pause writing, leave paper"
+      },
+      "durationSec": 0.5,
+      "sizeKB": 4.2,
+      "bitrateKbps": 56,
+      "channels": 1,
+      "lufs": -22.3,
+      "truePeakDb": -9.0,
+      "peakDb": -9.24,
+      "rmsDb": -24.66,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    },
+    "sfx-ink-spread": {
+      "file": "sfx-ink-spread.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "墨迹扩散",
+        "en": "Ink spread"
+      },
+      "desc": {
+        "zh": "写完一列的墨韵/纸面扩散；柔和正向反馈。",
+        "en": "Ink blooming across paper after a finished column; gentle positive feedback."
+      },
+      "use": {
+        "zh": "完成一列/一段、卷面 +、墨迹动画",
+        "en": "Column finished, paper +, ink animation"
+      },
+      "durationSec": 1.0,
+      "sizeKB": 7.6,
+      "bitrateKbps": 56,
+      "channels": 1,
+      "lufs": -22.1,
+      "truePeakDb": -8.2,
+      "peakDb": -8.42,
+      "rmsDb": -22.73,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    },
+    "sfx-write-steady": {
+      "file": "sfx-write-steady.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "写卷 · 稳",
+        "en": "Writing · steady"
+      },
+      "desc": {
+        "zh": "落笔 + 柔和 D5：命中稳区，稳妥克制。",
+        "en": "Brush + soft D5: hit the steady zone; composed, not celebratory."
+      },
+      "use": {
+        "zh": "写卷判定「稳」、稳妥朱批",
+        "en": "Writing result 'steady', 稳妥 mark"
+      },
+      "durationSec": 0.9,
+      "sizeKB": 6.9,
+      "bitrateKbps": 56,
+      "channels": 1,
+      "lufs": -19.8,
+      "truePeakDb": -6.1,
+      "peakDb": -6.15,
+      "rmsDb": -20.53,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    },
+    "sfx-write-good": {
+      "file": "sfx-write-good.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "写卷 · 良",
+        "en": "Writing · good"
+      },
+      "desc": {
+        "zh": "落笔 + D5/A5 小钟 + 微光：命中良区，明确愉悦但不刺耳。",
+        "en": "Brush + D5/A5 chimes + shimmer: 'good' zone; clearly pleasant, never shrill."
+      },
+      "use": {
+        "zh": "写卷判定「良」、朱圈「佳」、完成一段",
+        "en": "Writing result 'good', 朱圈/佳, segment complete"
+      },
+      "durationSec": 1.25,
+      "sizeKB": 13.0,
+      "bitrateKbps": 80,
+      "channels": 2,
+      "lufs": -16.8,
+      "truePeakDb": -5.4,
+      "peakDb": -5.45,
+      "rmsDb": -20.56,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    },
+    "sfx-write-miss": {
+      "file": "sfx-write-miss.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "写卷 · 失",
+        "en": "Writing · miss"
+      },
+      "desc": {
+        "zh": "闷低音 + 纸皱 + 小二度摩擦：失手/墨团，不吓人。",
+        "en": "Muted low thud + paper crumple + minor-second rub: mistake/ink blot, not scary."
+      },
+      "use": {
+        "zh": "写卷判定「失」、墨团、漏拍",
+        "en": "Writing result 'miss', ink blot, missed beat"
+      },
+      "durationSec": 0.98,
+      "sizeKB": 7.4,
+      "bitrateKbps": 56,
+      "channels": 1,
+      "lufs": -21.5,
+      "truePeakDb": -6.3,
+      "peakDb": -6.34,
+      "rmsDb": -20.2,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    },
+    "sfx-stamp-vermilion": {
+      "file": "sfx-stamp-vermilion.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "朱印 / 落印",
+        "en": "Vermilion stamp"
+      },
+      "desc": {
+        "zh": "厚纸闷响 + 纸裂 + 木/墨细节：盖朱印、印面落定。",
+        "en": "Thick paper thump + crack + wood/ink detail: vermilion stamp lands."
+      },
+      "use": {
+        "zh": "朱印、盖印、抽签结果、榜文落印、身份确认",
+        "en": "Vermilion seal, stamp, draw result, list seal, identity confirm"
+      },
+      "durationSec": 1.1,
+      "sizeKB": 11.7,
+      "bitrateKbps": 80,
+      "channels": 2,
+      "lufs": -18.0,
+      "truePeakDb": -3.0,
+      "peakDb": -2.96,
+      "rmsDb": -18.53,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    },
+    "sfx-seal-final": {
+      "file": "sfx-seal-final.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "印章 · 结局大印",
+        "en": "Final seal"
+      },
+      "desc": {
+        "zh": "更深更沉的一印 + 轻金属余韵：结局/及第/落第落印。",
+        "en": "Deeper, weightier stamp + faint metallic ring: ending / 及第 / 落第 seal."
+      },
+      "use": {
+        "zh": "结局落印、分享卡盖印、及第/中举/落第印",
+        "en": "Ending seal, share-card stamp, 及第/中举/落第 seal"
+      },
+      "durationSec": 1.8,
+      "sizeKB": 18.4,
+      "bitrateKbps": 80,
+      "channels": 2,
+      "lufs": -19.5,
+      "truePeakDb": -2.3,
+      "peakDb": -2.35,
+      "rmsDb": -19.6,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    },
+    "sfx-vermilion-mark": {
+      "file": "sfx-vermilion-mark.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "朱笔圈点",
+        "en": "Vermilion mark"
+      },
+      "desc": {
+        "zh": "短促朱笔划过纸面 + 轻点：圈点/批语/勾选。",
+        "en": "Short vermilion brush scratch + tap: circling, marking, ticking."
+      },
+      "use": {
+        "zh": "朱批、圈点、避讳圈选、审题标记",
+        "en": "Vermilion mark, circling, taboo selection"
+      },
+      "durationSec": 0.66,
+      "sizeKB": 5.3,
+      "bitrateKbps": 56,
+      "channels": 1,
+      "lufs": -24.5,
+      "truePeakDb": -8.7,
+      "peakDb": -8.71,
+      "rmsDb": -26.17,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    },
+    "sfx-candle-blow": {
+      "file": "sfx-candle-blow.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "烛火熄灭",
+        "en": "Candle blown out"
+      },
+      "desc": {
+        "zh": "轻吹气 + 烛芯嘶声 + 余烟小裂；不惊悚。",
+        "en": "Soft breath puff + wick hiss + tiny smoke crackle; not spooky."
+      },
+      "use": {
+        "zh": "护烛失败、烛灭、熄灯就寝",
+        "en": "Candle-guard fail, candle out, lights out"
+      },
+      "durationSec": 1.35,
+      "sizeKB": 9.9,
+      "bitrateKbps": 56,
+      "channels": 1,
+      "lufs": -22.3,
+      "truePeakDb": -7.1,
+      "peakDb": -7.11,
+      "rmsDb": -25.78,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    },
+    "sfx-raindrop": {
+      "file": "sfx-raindrop.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "雨滴 / 檐滴",
+        "en": "Raindrop / eaves drip"
+      },
+      "desc": {
+        "zh": "单滴檐水 + 小溅落；可用于雨漏、雨景点缀。",
+        "en": "Single eaves drip + small splash; for leaks or rain accents."
+      },
+      "use": {
+        "zh": "雨漏小游戏、雨景点缀、檐滴",
+        "en": "Rain-leak minigame, rain accents, eaves drip"
+      },
+      "durationSec": 0.9,
+      "sizeKB": 6.9,
+      "bitrateKbps": 56,
+      "channels": 1,
+      "lufs": -27.9,
+      "truePeakDb": -9.1,
+      "peakDb": -9.13,
+      "rmsDb": -27.39,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    },
+    "sfx-cough": {
+      "file": "sfx-cough.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "邻号咳嗽",
+        "en": "Neighbour cough"
+      },
+      "desc": {
+        "zh": "两声低哑远处咳嗽（合成声门脉冲 + 共振峰，无采样）；不滑稽。",
+        "en": "Two soft distant coughs (synthetic glottal pulses + formants, no samples); not comic."
+      },
+      "use": {
+        "zh": "邻号咳嗽事件、病/咳嗽、候场人群",
+        "en": "Neighbour-cough event, sickness, waiting crowd"
+      },
+      "durationSec": 1.25,
+      "sizeKB": 9.2,
+      "bitrateKbps": 56,
+      "channels": 1,
+      "lufs": -30.3,
+      "truePeakDb": -10.4,
+      "peakDb": -10.45,
+      "rmsDb": -29.85,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    },
+    "sfx-footsteps-patrol": {
+      "file": "sfx-footsteps-patrol.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "脚步巡场",
+        "en": "Patrol footsteps"
+      },
+      "desc": {
+        "zh": "湿砖上由远及近的 6 步 + 巡场梆子；低通远处感。",
+        "en": "Six footsteps on wet brick approaching + patrol clapper; low-passed to feel distant."
+      },
+      "use": {
+        "zh": "巡场事件/应急、号军经过、放榜人群脚步",
+        "en": "Patrol event/emergency, guard passing, crowd footsteps"
+      },
+      "durationSec": 2.75,
+      "sizeKB": 27.8,
+      "bitrateKbps": 80,
+      "channels": 2,
+      "lufs": -23.7,
+      "truePeakDb": -8.0,
+      "peakDb": -8.02,
+      "rmsDb": -25.15,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    },
+    "sfx-night-watch": {
+      "file": "sfx-night-watch.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "更鼓 / 梆子",
+        "en": "Night watch drum"
+      },
+      "desc": {
+        "zh": "两记远处更鼓 + 三声梆子；接在初夜/静坐/更漏提示。",
+        "en": "Two distant watch-drum strokes + three clapper taps; for first-night/quiet/timer cues."
+      },
+      "use": {
+        "zh": "初夜更鼓事件、静坐、夜晚/time warning",
+        "en": "First-night event, quiet action, night/timer cues"
+      },
+      "durationSec": 2.7,
+      "sizeKB": 27.3,
+      "bitrateKbps": 80,
+      "channels": 2,
+      "lufs": -24.9,
+      "truePeakDb": -6.9,
+      "peakDb": -6.91,
+      "rmsDb": -23.75,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    },
+    "sfx-heartbeat": {
+      "file": "sfx-heartbeat.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "心跳",
+        "en": "Heartbeat"
+      },
+      "desc": {
+        "zh": "一记 lub-dub（约 1.0 s 周期）；可循环触发做紧张感。",
+        "en": "One lub-dub (~1.0 s cycle); retrigger for tension."
+      },
+      "use": {
+        "zh": "放榜找名字、低体力/低心神、催卷、屏息时刻（按 0.9–1.2 s 重触发；reduced-motion 可用视觉等价）",
+        "en": "List search, low vitals, paper call, held breath (retrigger every 0.9–1.2 s)"
+      },
+      "durationSec": 0.82,
+      "sizeKB": 6.3,
+      "bitrateKbps": 56,
+      "channels": 1,
+      "lufs": -25.1,
+      "truePeakDb": -8.5,
+      "peakDb": -8.47,
+      "rmsDb": -20.95,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    },
+    "sfx-board-drum": {
+      "file": "sfx-board-drum.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "榜鼓",
+        "en": "List drum roll"
+      },
+      "desc": {
+        "zh": "渐强滚奏 + 大鼓落点 + 二击；放榜/中举揭晓的仪式重心（不是史诗战鼓）。",
+        "en": "Crescendo roll + big downbeat + second hit; ceremonial weight for the list reveal (not epic war drums)."
+      },
+      "use": {
+        "zh": "放榜开场/中举揭晓/点中自己名字/名次公布",
+        "en": "List reveal opening, 中举 reveal, tapping own name, rank announcement"
+      },
+      "durationSec": 3.0,
+      "sizeKB": 30.1,
+      "bitrateKbps": 80,
+      "channels": 2,
+      "lufs": -13.8,
+      "truePeakDb": -1.9,
+      "peakDb": -1.9,
+      "rmsDb": -16.45,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    },
+    "sfx-gong": {
+      "file": "sfx-gong.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "铜锣",
+        "en": "Gong"
+      },
+      "desc": {
+        "zh": "非谐青铜锣/钵：缓慢拍频与泛音 bloom，不是刻板“当当”锣。",
+        "en": "Inharmonic bronze gong/bowl: slow beating and bloom, not a stock 'dong' cliché."
+      },
+      "use": {
+        "zh": "放榜/放榜结果/大结局/排行榜揭晓的高点（与榜鼓二选一或先后）",
+        "en": "List reveal / ending / leaderboard peak (pair or alternate with board drum)"
+      },
+      "durationSec": 3.3,
+      "sizeKB": 33.2,
+      "bitrateKbps": 80,
+      "channels": 2,
+      "lufs": -17.9,
+      "truePeakDb": -2.5,
+      "peakDb": -2.48,
+      "rmsDb": -20.33,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    },
+    "sfx-bell-far": {
+      "file": "sfx-bell-far.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "远钟",
+        "en": "Far bell"
+      },
+      "desc": {
+        "zh": "远处钟/磬的一声，低通 + 长混响；不抢戏。",
+        "en": "Distant struck bell, low-passed with long reverb; unobtrusive."
+      },
+      "use": {
+        "zh": "时辰/章节转场、放榜夜、结局留白",
+        "en": "Hour/chapter transitions, reveal night, ending pause"
+      },
+      "durationSec": 3.2,
+      "sizeKB": 32.1,
+      "bitrateKbps": 80,
+      "channels": 2,
+      "lufs": -15.4,
+      "truePeakDb": -5.9,
+      "peakDb": -5.88,
+      "rmsDb": -17.87,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    },
+    "sfx-success": {
+      "file": "sfx-success.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "成功 / 中举短句",
+        "en": "Success motif"
+      },
+      "desc": {
+        "zh": "D 大调上行动机（D–F#–A–D）+ 小钟 + 微光：中举/通过/达成。",
+        "en": "Rising D-major motif (D–F#–A–D) + chimes + shimmer: 中举 / pass / achievement."
+      },
+      "use": {
+        "zh": "中举、过门、结局达成、抽签好结果、任务完成",
+        "en": "中举, gate passed, ending achieved, good draw, task complete"
+      },
+      "durationSec": 2.8,
+      "sizeKB": 28.3,
+      "bitrateKbps": 80,
+      "channels": 2,
+      "lufs": -13.5,
+      "truePeakDb": -3.5,
+      "peakDb": -3.46,
+      "rmsDb": -16.91,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    },
+    "sfx-fail": {
+      "file": "sfx-fail.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "失败 / 落第短句",
+        "en": "Fail motif"
+      },
+      "desc": {
+        "zh": "D 小调下行 + 低鼓：落第/失败/止步；沉而不刺，不嘲弄。",
+        "en": "Descending D-minor + low thud: 落第 / fail / stopped; somber, not harsh or mocking."
+      },
+      "use": {
+        "zh": "落第、止步、童试/科考失、病倒/未完成结局",
+        "en": "Fail endings, early stops, illness/unfinished"
+      },
+      "durationSec": 2.8,
+      "sizeKB": 28.3,
+      "bitrateKbps": 80,
+      "channels": 2,
+      "lufs": -13.5,
+      "truePeakDb": -4.0,
+      "peakDb": -4.0,
+      "rmsDb": -15.69,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    },
+    "sfx-rank-up": {
+      "file": "sfx-rank-up.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "名次上升",
+        "en": "Rank up"
+      },
+      "desc": {
+        "zh": "D–F#–A–D 上行小钟 + 微光；轻快不浮夸。",
+        "en": "Rising D–F#–A–D chimes + shimmer; bright without being flashy."
+      },
+      "use": {
+        "zh": "名次上升、榜上名次揭示、分数提升、本机榜刷新",
+        "en": "Rank rising, list position reveal, score up, local board refresh"
+      },
+      "durationSec": 1.4,
+      "sizeKB": 10.2,
+      "bitrateKbps": 56,
+      "channels": 1,
+      "lufs": -18.4,
+      "truePeakDb": -4.7,
+      "peakDb": -4.77,
+      "rmsDb": -18.79,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    },
+    "sfx-leaderboard-reveal": {
+      "file": "sfx-leaderboard-reveal.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "排行榜揭晓",
+        "en": "Leaderboard reveal"
+      },
+      "desc": {
+        "zh": "榜文展开 + 轻鼓 + 钟/微光：排行榜/榜单出现。",
+        "en": "Scroll unroll + soft drum + chimes/shimmer: leaderboard / ranking appears."
+      },
+      "use": {
+        "zh": "排行榜页出现、提交成功、揭榜、名次公布",
+        "en": "Leaderboard screen, submit success, ranking reveal"
+      },
+      "durationSec": 2.5,
+      "sizeKB": 25.3,
+      "bitrateKbps": 80,
+      "channels": 2,
+      "lufs": -14.3,
+      "truePeakDb": -3.3,
+      "peakDb": -3.32,
+      "rmsDb": -18.14,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    },
+    "sfx-coin": {
+      "file": "sfx-coin.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "铜钱 / 银两",
+        "en": "Coins"
+      },
+      "desc": {
+        "zh": "两三枚铜钱轻碰 + 小落点；银两增减。",
+        "en": "Two or three copper coins clinking + small thud; silver changes."
+      },
+      "use": {
+        "zh": "银两 +/-、买卖、打点、铜钱图标",
+        "en": "Silver +/- , trade, bribe, coin icon"
+      },
+      "durationSec": 0.85,
+      "sizeKB": 6.5,
+      "bitrateKbps": 56,
+      "channels": 1,
+      "lufs": -23.7,
+      "truePeakDb": -7.0,
+      "peakDb": -7.07,
+      "rmsDb": -27.87,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    },
+    "sfx-warning": {
+      "file": "sfx-warning.mp3",
+      "category": "sfx",
+      "loop": false,
+      "name": {
+        "zh": "提示 / 更漏将尽",
+        "en": "Warning / hourglass"
+      },
+      "desc": {
+        "zh": "三声木梆 + 低音 + 轻滴：更漏将尽、体力/心神告急。",
+        "en": "Three woodblock ticks + low tone + drip: hourglass running out, low vitals."
+      },
+      "use": {
+        "zh": "更漏将尽(12:00/13:00)、体力/心神低、时限提示",
+        "en": "Hourglass warning, low vitals, time limit"
+      },
+      "durationSec": 1.35,
+      "sizeKB": 9.9,
+      "bitrateKbps": 56,
+      "channels": 1,
+      "lufs": -21.4,
+      "truePeakDb": -6.4,
+      "peakDb": -6.45,
+      "rmsDb": -20.39,
+      "clippedSamples": 0,
+      "seamJump": null,
+      "loopNote": null
+    }
+  }
+}

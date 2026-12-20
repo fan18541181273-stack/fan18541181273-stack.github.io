@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V3「灯下铸卷」关键视觉总览 · Key Art Preview</title>
+<style>
+  :root{
+    --ink0:#0B0F10; --ink1:#10171A; --ink2:#162326; --ink3:#1F3034; --ink4:#2A4045;
+    --candle:#F0B45E; --candle-hi:#FFDCA2; --candle-deep:#C9833B;
+    --gold:#C9A45C; --gold-hi:#E8C982; --gold-deep:#8A6A33;
+    --verm:#B8452F; --verm-deep:#7E2A20; --verm-hi:#D96A4C; --verm-text:#E58A6E;
+    --paper:#F7EFDD; --paper2:#E9D9B9; --paper-ink:#2A2118; --paper-muted:#6C5E4C;
+    --rain:#9FB3B6; --rain-teal:#3A5560;
+    --text:#F4EBD8; --text2:#C9B99C; --text3:#A3957D; --muted:#8F836C;
+    --danger:#E08A70; --positive:#A9BFA0;
+    --rc:#B7A98F; --ru:#8FB3A8; --rr:#86A0CC; --re:#C18BAE; --rl:#E8C982; --rt:#D96A4C; --rx:#C9A45C;
+    --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+    --latin:"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,serif;
+    --mono:"IBM Plex Mono","SFMono-Regular","Menlo",Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--ink0);color:var(--text);font-family:var(--serif);line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:var(--gold-hi)}
+  .wrap{max-width:1280px;margin:0 auto;padding:48px 28px 96px}
+  header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;border-bottom:1px solid rgba(201,164,92,.28);padding-bottom:22px;margin-bottom:34px}
+  .brandline{display:flex;align-items:center;gap:14px}
+  .seal{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;background:var(--verm);color:var(--paper);font-weight:900;font-size:15px;line-height:1.05;text-align:center;border-radius:4px;letter-spacing:1px;writing-mode:vertical-rl;text-orientation:upright}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase}
+  h1{font-size:36px;font-weight:900;letter-spacing:.06em;margin:6px 0 4px}
+  .sub{color:var(--text2);font-size:15px;margin:0}
+  nav.links{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em}
+  nav.links a{border:1px solid rgba(201,164,92,.36);padding:7px 12px;border-radius:6px;text-decoration:none;color:var(--text2)}
+  nav.links a:hover{color:var(--gold-hi);border-color:var(--gold)}
+  section{margin:52px 0}
+  h2{font-size:22px;letter-spacing:.06em;margin:0 0 6px;display:flex;align-items:baseline;gap:12px}
+  h2 .en{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:400}
+  .lead{color:var(--text2);font-size:14.5px;margin:0 0 18px;max-width:78ch}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:900px){.grid2,.grid3{grid-template-columns:1fr}}
+  figure{margin:0;background:linear-gradient(160deg,#131E21,#0B1012);border:1px solid rgba(201,164,92,.22);border-radius:12px;overflow:hidden}
+  figure img{display:block;width:100%;height:auto}
+  figcaption{padding:12px 14px;font-size:12.5px;color:var(--text3);border-top:1px solid rgba(201,164,92,.14);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  figcaption b{color:var(--text);font-weight:700}
+  figcaption code{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.02em}
+  .tag{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--paper);background:rgba(184,69,47,.82);padding:2px 7px;border-radius:3px;white-space:nowrap}
+  .tag.gold{background:rgba(201,164,92,.2);color:var(--gold-hi);border:1px solid rgba(201,164,92,.4)}
+  /* palette */
+  .pal{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 20px}
+  .sw{width:122px;border:1px solid rgba(201,164,92,.18);border-radius:7px;overflow:hidden;background:#0C1214;font-size:10.5px}
+  .sw i{display:block;height:44px}
+  .sw span{display:block;padding:5px 7px;font-family:var(--mono);color:var(--text2);letter-spacing:.02em}
+  .sw b{display:block;color:var(--text);font-family:var(--serif);font-size:11.5px;letter-spacing:.04em}
+  .rar{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 18px}
+  .rchip{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;background:#10181A;border:1px solid rgba(201,164,92,.16);font-size:12px}
+  .rchip i{width:26px;height:26px;border-radius:7px;background:#162326;display:inline-block;position:relative}
+  .rchip i::after{content:"";position:absolute;inset:3px;border-radius:6px;border:2px solid var(--c)}
+  .rchip em{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--text3)}
+  /* demo frames */
+  .demo{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid rgba(201,164,92,.28);background:#0B0F10;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .demo > .bg{position:absolute;inset:0;background-size:cover;background-position:center}
+  .demo .scrimL{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,15,16,.9) 0%,rgba(11,15,16,.72) 30%,rgba(11,15,16,.1) 52%,rgba(11,15,16,0) 66%)}
+  .demo .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 60% 54%,transparent 42%,rgba(6,9,10,.7) 100%)}
+  .demo .nav{position:absolute;left:3.4%;right:3.4%;top:3.4%;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:clamp(7px,0.78vw,11px);letter-spacing:.12em;color:var(--text2);z-index:3}
+  .demo .nav .b{display:flex;gap:.7em;align-items:center;color:var(--text)}
+  .demo .nav .b i{width:1.9em;height:1.9em;background:var(--verm);color:var(--paper);display:inline-flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:900;font-style:normal;border-radius:3px}
+  .demo .copy{position:absolute;left:5.2%;top:13%;width:44%;z-index:3}
+  .demo .copy .k{font-family:var(--mono);font-size:clamp(7px,0.8vw,11px);letter-spacing:.24em;color:var(--gold);margin-bottom:1.2em}
+  .demo .copy h3{font-size:clamp(38px,6.2vw,88px);line-height:1.04;font-weight:900;letter-spacing:.06em;margin:0 0 .1em}
+  .demo .copy .en{font-family:var(--latin);font-style:italic;color:var(--gold-hi);font-size:clamp(13px,2vw,29px);letter-spacing:.05em}
+  .demo .copy p{font-size:clamp(9px,1.12vw,16px);color:var(--text2);margin:.7em 0 0}
+  .demo .copy p.hi{color:var(--candle-hi)}
+  .demo .cta{display:flex;gap:10px;margin-top:1.2em;flex-wrap:wrap}
+  .demo .cta span{font-size:clamp(8px,0.95vw,13px);padding:.62em 1.1em;border-radius:5px;border:1px solid rgba(201,164,92,.55);color:var(--text)}
+  .demo .cta span.p{background:var(--verm);border-color:var(--verm);color:var(--paper);font-weight:700}
+  .demo .meta{position:absolute;left:5.2%;bottom:5%;font-family:var(--mono);font-size:clamp(6.5px,0.72vw,10px);letter-spacing:.14em;color:var(--text3);z-index:3}
+  /* main screen demo */
+  .demo-main .hero{position:absolute;left:5.2%;top:22%;z-index:3}
+  .demo-main .hero .day{font-size:clamp(48px,8vw,112px);font-weight:900;line-height:1;letter-spacing:.04em}
+  .demo-main .hero .en{font-family:var(--latin);font-style:italic;color:var(--gold-hi);font-size:clamp(12px,1.7vw,24px)}
+  .demo-main .hero .t{font-size:clamp(11px,1.25vw,18px);margin-top:.5em;color:var(--text)}
+  .demo-main .hero .desc{font-size:clamp(8px,0.85vw,12px);color:var(--text3);max-width:22em;margin-top:.8em;border-left:2px solid rgba(184,69,47,.8);padding-left:.8em}
+  .demo-main .panel{position:absolute;right:4%;top:16%;width:33%;background:linear-gradient(160deg,rgba(22,35,38,.9),rgba(11,15,16,.94));border:1px solid rgba(201,164,92,.3);border-radius:8px;padding:1.3em 1.4em;z-index:3;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+  .demo-main .panel .k{font-family:var(--mono);font-size:clamp(6.5px,0.72vw,10px);letter-spacing:.2em;color:var(--gold)}
+  .demo-main .panel h4{margin:.35em 0 .7em;font-size:clamp(13px,1.7vw,24px);font-weight:800;letter-spacing:.04em}
+  .demo-main .panel .row{display:flex;justify-content:space-between;gap:10px;font-size:clamp(7.5px,0.82vw,12px);padding:.5em .7em;border:1px solid rgba(201,164,92,.2);border-radius:5px;margin-bottom:.45em;color:var(--text2)}
+  .demo-main .panel .row b{color:var(--text);font-weight:600}
+  .demo-main .hud{position:absolute;left:4%;right:4%;top:4%;display:flex;gap:.7em;z-index:3;font-family:var(--mono);font-size:clamp(6.5px,0.7vw,10px);color:var(--text2)}
+  .demo-main .hud span{border:1px solid rgba(201,164,92,.22);padding:.32em .6em;border-radius:4px;background:rgba(11,15,16,.5)}
+  /* ending demo */
+  .demo-end .endcopy{position:absolute;left:5.4%;top:11%;width:44%;z-index:3}
+  .demo-end .endcopy .k{font-family:var(--mono);font-size:clamp(7px,0.76vw,10.5px);letter-spacing:.22em;color:var(--gold)}
+  .demo-end .endcopy .row{display:flex;align-items:center;gap:1em;margin:.5em 0 .2em}
+  .demo-end .endcopy .es{width:clamp(36px,4.6vw,66px);height:clamp(36px,4.6vw,66px);background:var(--verm);color:var(--paper);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:clamp(14px,1.8vw,26px);writing-mode:vertical-rl;text-orientation:upright;border-radius:4px;line-height:1.05;letter-spacing:1px}
+  .demo-end .endcopy h3{font-size:clamp(40px,6.4vw,92px);font-weight:900;margin:0;line-height:1;letter-spacing:.06em}
+  .demo-end .endcopy .en{font-family:var(--latin);font-style:italic;color:var(--gold-hi);font-size:clamp(13px,1.8vw,27px);margin-top:.25em}
+  .demo-end .endcopy .card{margin-top:.9em;background:var(--paper);color:var(--paper-ink);border-radius:5px;padding:.8em 1em;font-size:clamp(8px,0.9vw,13px);line-height:1.65;max-width:34em}
+  .demo-end .endcopy .card b{color:var(--verm-deep);font-family:var(--mono);font-size:.72em;letter-spacing:.12em;display:block;margin-bottom:.25em}
+  .demo-end .score{position:absolute;right:4.4%;top:16%;width:27%;background:linear-gradient(160deg,rgba(22,35,38,.9),rgba(11,15,16,.94));border:1px solid rgba(201,164,92,.32);border-radius:8px;padding:1.2em 1.3em;z-index:3}
+  .demo-end .score .k{font-family:var(--mono);font-size:clamp(6.5px,0.7vw,9.5px);letter-spacing:.2em;color:var(--gold)}
+  .demo-end .score .num{font-family:var(--mono);font-weight:700;font-size:clamp(26px,4vw,58px);color:var(--paper);line-height:1.1}
+  .demo-end .score .num small{font-size:.36em;color:var(--text3);font-weight:400}
+  .demo-end .score .bar{height:7px;border-radius:4px;background:rgba(244,235,216,.12);margin:.45em 0 .7em;overflow:hidden}
+  .demo-end .score .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--candle-deep),var(--candle-hi))}
+  .demo-end .score .bar.red i{background:linear-gradient(90deg,var(--verm-deep),var(--verm-hi))}
+  .demo-end .score .lbl{display:flex;justify-content:space-between;font-size:clamp(7px,0.76vw,11px);color:var(--text2);font-family:var(--mono)}
+  /* share demo */
+  .sharewrap{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:26px;align-items:start}
+  @media (max-width:900px){.sharewrap{grid-template-columns:1fr}}
+  .sharecard{position:relative;aspect-ratio:1080/1350;border-radius:10px;overflow:hidden;background:radial-gradient(ellipse at 62% 44%,#2A3A3A 0%,#142022 46%,#0B0F10 100%);box-shadow:0 20px 50px rgba(0,0,0,.55)}
+  .sharecard .inner{position:absolute;left:7.4%;right:7.4%;top:13%;bottom:14%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:2.2%}
+  .sharecard .inner .es{width:17%;aspect-ratio:1;background:var(--verm);color:var(--paper);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:clamp(18px,3vw,34px);writing-mode:vertical-rl;text-orientation:upright;border-radius:5px;letter-spacing:2px}
+  .sharecard .inner h3{font-size:clamp(30px,5.4vw,58px);margin:0;font-weight:900;letter-spacing:.1em}
+  .sharecard .inner .en{font-family:var(--latin);font-style:italic;color:var(--gold-hi);font-size:clamp(11px,1.7vw,18px)}
+  .sharecard .inner .sc{font-family:var(--mono);font-weight:700;font-size:clamp(38px,7vw,74px);color:var(--paper);line-height:1}
+  .sharecard .inner .sc small{font-size:.28em;color:var(--text3);font-weight:400}
+  .sharecard .inner .rows{width:82%;font-family:var(--mono);font-size:clamp(7px,0.95vw,11px);color:var(--text2);text-align:left}
+  .sharecard .inner .rows div{display:flex;justify-content:space-between;border-bottom:1px solid rgba(244,235,216,.12);padding:.38em 0}
+  .sharecard .inner .rows b{color:var(--gold-hi);font-weight:600}
+  .sharecard img.frame{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+  /* safe zone diagram */
+  .safe{position:relative;aspect-ratio:16/9;border:1px solid rgba(201,164,92,.35);border-radius:10px;background:linear-gradient(160deg,#142023,#0B1012);overflow:hidden;font-family:var(--mono);font-size:11px;color:var(--text2)}
+  .safe .z{position:absolute;border:1px dashed rgba(201,164,92,.55);border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px}
+  .safe .zl{left:0;top:0;bottom:0;width:32%;border-left:0;border-top:0;border-bottom:0;background:rgba(11,15,16,.55);border-right:1px dashed rgba(201,164,92,.5);color:var(--gold-hi)}
+  .safe .zr{right:0;top:14%;bottom:14%;width:34%;background:rgba(22,35,38,.6);color:var(--text)}
+  .safe .zt{left:0;right:0;top:0;height:8%;border-top:0;border-left:0;border-right:0;background:rgba(11,15,16,.5);color:var(--text3)}
+  .safe .zb{left:0;right:0;bottom:0;height:9%;border-bottom:0;border-left:0;border-right:0;background:rgba(11,15,16,.55);color:var(--text3)}
+  .safe .focus{position:absolute;left:62%;top:52%;width:26%;height:34%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(240,180,94,.38),rgba(240,180,94,0) 70%);border:1px dashed rgba(240,180,94,.5)}
+  .safe .focus b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--candle-hi);font-weight:400;white-space:nowrap}
+  .cols{columns:2;column-gap:34px;font-size:13.5px;color:var(--text2)}
+  @media (max-width:900px){.cols{columns:1}}
+  .cols p{margin:0 0 10px;break-inside:avoid}
+  .cols b{color:var(--text)}
+  .ok::before{content:"✓ ";color:var(--positive)}
+  .no::before{content:"✕ ";color:var(--danger)}
+  footer{margin-top:70px;border-top:1px solid rgba(201,164,92,.22);padding-top:18px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--text3);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="brandline"><span class="seal">金榜</span><div><div class="kicker">V3 · 灯下铸卷 · KEY ART &amp; VISUAL SYSTEM</div><h1>关键视觉总览</h1><p class="sub">雨夜号舍 · 卷案如铁砧 · 一烛如炉 · 朱笔如锤 · 墨如铁水 —— 暗场电影感；金色是稀缺资源，纸与印是硬的。</p></div></div>
+    </div>
+    <nav class="links">
+      <a href="../style-guide.md">style-guide.md</a>
+      <a href="key-board.svg">规范板 1 图流</a>
+      <a href="../relics/preview.html">文房图标 72</a>
+      <a href="../scenes/preview.html">场景总览</a>
+      <a href="../../../../../../../review/v3-art-direction.md">美术评审</a>
+    </nav>
+  </header>
+
+  <section>
+    <h2>01 · 标题主视觉 <span class="en">TITLE KEY ART</span></h2>
+    <p class="lead">左 0–42% 为品牌留白区（暗、低对比、无亮细节）；右 56% 为雨夜号舍+卷案+烛火+朱卷。`key-title.svg` 含内置标题（分享/预告/兜底）；`key-title-clean.svg` 同构图无字，供 UI 用 HTML 排标题；`key-title-og.svg` 为 1200×630 横版。</p>
+    <div class="grid2">
+      <figure><img src="key-title.svg" alt="标题主视觉：雨夜号舍、卷案、烛火、朱卷与朱批圈，左侧为科举模拟标题"><figcaption><span><b>key-title.svg</b> · 1920×1080 · 内置标题</span><span><code>分享 / OG / 兜底</code></span></figcaption></figure>
+      <figure><img src="key-title-clean.svg" alt="无字版标题主视觉"><figcaption><span><b>key-title-clean.svg</b> · 1920×1080 · 无字（UI 叠 HTML 标题）</span><span class="tag gold">UI 标题屏首选</span></figcaption></figure>
+    </div>
+    <div style="margin-top:18px" class="grid2">
+      <figure><img src="key-title-og.svg" alt="1200×630 分享横图"><figcaption><span><b>key-title-og.svg</b> · 1200×630</span><span><code>OG / 分享横图</code></span></figcaption></figure>
+      <figure><img src="../scenes/study-night.svg" alt="主屏全场景 study-night（scene-illustrator）"><figcaption><span><b>../scenes/study-night.svg</b> · 2400×1350 · 主屏全场景（scene 席）</span><span><code>与 key-desk-overlay 互补</code></span></figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>02 · 实机叠层演示 <span class="en">IN-CONTEXT DEMOS</span></h2>
+    <p class="lead">以下为 HTML+SVG 合成示意（非最终 UI）：演示安全区、scrim/vignette、暗玻璃面板与纸卡反差。真实实现由 ui-lead 负责。</p>
+
+    <div class="demo" style="margin-bottom:16px">
+      <div class="bg" style="background-image:url('key-title-clean.svg')"></div>
+      <div class="scrimL"></div><div class="vig"></div>
+      <div class="nav"><span class="b"><i>考</i> 科举模拟 <span style="color:var(--text3);font-weight:400;letter-spacing:.16em">KEJU SIMULATOR</span></span><span>深读 · 宣传片 · 来源 · 关于　｜　规则　声音　EN</span></div>
+      <div class="copy">
+        <div class="k">V3 · 灯下铸卷　BY CANDLELIGHT</div>
+        <h3>科举模拟</h3>
+        <div class="en">KEJU SIMULATOR</div>
+        <p style="color:var(--text);font-size:clamp(11px,1.5vw,22px);font-weight:600;letter-spacing:.12em">一千人入场，一张榜定终身</p>
+        <p>它许诺人人可考，却注定绝大多数人落榜。</p>
+        <p class="hi">这一次，你是那一千个人里的一个。</p>
+        <div class="cta"><span class="p">开始科举模拟 →</span><span>看 23s 预告</span><span>怎么玩？</span></div>
+      </div>
+      <div class="meta">5–15 分钟 · 无需登录 · 可静音 · 键盘 / 触屏 · 无内购　｜　CURATED BY EVAN</div>
+    </div>
+    <figcaption style="margin-bottom:26px;border:0;padding:0"><span><b>标题屏叠层示意</b>：<code>key-title-clean.svg</code> cover + 左 scrim + HTML 标题/CTA；左 42% 保持暗、无高光细节。</span><span class="tag">DEMO</span></figcaption>
+
+    <div class="demo demo-main" style="margin-bottom:16px">
+      <div class="bg" style="background-image:url('../scenes/study-night.svg')"></div>
+      <div class="bg" style="background-image:url('key-desk-overlay.svg');opacity:.34;mix-blend-mode:normal"></div>
+      <div class="scrimL"></div>
+      <div class="vignette" style="position:absolute;inset:0;background:radial-gradient(ellipse at 62% 54%,transparent 38%,rgba(11,15,16,.86) 100%)"></div>
+      <div class="hud"><span>第 2 场 · 第 5 天 · 第 2/3 卷</span><span>更漏 14:32</span><span>灯温 62</span><span>文思 6/10</span><span>银两 9</span></div>
+      <div class="hero"><div class="day">夜</div><div class="en">NIGHT</div><div class="t">第 5 天 · 正场日</div><div class="desc">号舍 1.3–1.4 平方米，朝南、三面有墙、无门；九天六夜吃睡写都在这一格。原创示意插画。</div></div>
+      <div class="panel"><div class="k">行动 · ACTION</div><h4>选一个行动</h4>
+        <div class="row"><b>1　落笔 · 工笔</b><span>稳 · 破 14%</span></div>
+        <div class="row"><b>2　落笔 · 行笔</b><span>险 · 神来 17%</span></div>
+        <div class="row"><b>3　添烛</b><span>灯温 +30</span></div>
+        <div class="row"><b>4　收笔</b><span>定稿 · 抽卷评</span></div>
+      </div>
+    </div>
+    <figcaption style="margin-bottom:26px;border:0;padding:0"><span><b>主屏叠层示意</b>：<code>scenes/study-night.svg</code> + <code>key/key-desk-overlay.svg</code>（约 34% 低透明）+ 左/上 scrim + 暗角 + 暗玻璃面板（右 34%）+ 左 hero 大字。安全区：左 6vw、右 34–38vw、底 96px。</span><span class="tag">DEMO</span></figcaption>
+
+    <div class="demo demo-end" style="margin-bottom:16px">
+      <div class="bg" style="background-image:url('key-ending-stage.svg')"></div>
+      <div class="scrimL" style="background:linear-gradient(90deg,rgba(11,15,16,.86) 0%,rgba(11,15,16,.62) 34%,rgba(11,15,16,.08) 56%,rgba(11,15,16,0) 68%)"></div>
+      <div class="vignette" style="position:absolute;inset:0;background:radial-gradient(ellipse at 56% 46%,transparent 40%,rgba(6,9,10,.78) 100%)"></div>
+      <div class="endcopy"><div class="k">结局 · ENDING 06 / 11</div>
+        <div class="row"><span class="es">状元</span><h3>状元</h3></div>
+        <div class="en">Zhuangyuan</div>
+        <div class="card"><b>史料卡 · 游戏化场景示意</b>文天祥 1256 状元，宋亡起兵抗元；刘春霖 1904 甲辰科状元，中国最后一位状元，一年后科举废止。——状元是被放大的个体，不是统计样本。</div>
+      </div>
+      <div class="score"><div class="k">科举分 · KEJU SCORE</div><div class="num">927 <small>/ 1000</small></div><div class="lbl"><span>卷面 228/250</span><span>卷质 344/350</span></div><div class="bar"><i style="width:91%"></i></div><div class="bar"><i style="width:98%"></i></div><div class="lbl"><span>临场 178/200</span><span>身心 77/100</span></div><div class="bar"><i style="width:89%"></i></div><div class="bar"><i style="width:77%"></i></div><div class="bar red"><i style="width:100%"></i></div></div>
+    </div>
+    <figcaption style="margin-bottom:26px;border:0;padding:0"><span><b>结局屏叠层示意</b>：<code>key-ending-stage.svg</code> 作全页底（左中排结局名/大印/纸卡史料，右列暗玻璃记分卡，首屏 1000px 内见分数）；冷色结局可换 <code>key-ending-stage-cold.svg</code>（榜外/会试落败/早退）。</span><span class="tag">DEMO</span></figcaption>
+  </section>
+
+  <section>
+    <h2>03 · 结局仪式舞台 <span class="en">ENDING STAGES</span></h2>
+    <p class="lead">巨幅朱卷为底 + 巨大「金榜」朱印 + 手绘朱批圈 + 暖/冷光池 + 金屑/纸灰 + 暗沿与一支朱笔。**不含结局名与分数**（由 UI 叠加）；左中与右侧留暗。</p>
+    <div class="grid2">
+      <figure><img src="key-ending-stage.svg" alt="暖金及第版结局舞台"><figcaption><span><b>key-ending-stage.svg</b> · 暖金及第版</span><span><code>状元/一甲/进士/举人止步</code></span></figcaption></figure>
+      <figure><img src="key-ending-stage-cold.svg" alt="冷雨余烬版结局舞台"><figcaption><span><b>key-ending-stage-cold.svg</b> · 冷雨余烬版</span><span><code>榜外/会试落败/早退</code></span></figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>04 · 卷案 · 铁砧叠层 <span class="en">DESK / ANVIL OVERLAY</span></h2>
+    <p class="lead">无人物、低对比满幅。与 <code>scenes/study-night.svg</code> 分工：scene 席出完整号舍全场景；本图是卷案/铁砧特写叠层，用于标题、加载、结局或压在主屏场景上加深前景。左侧 0–40% 留暗（HUD/大字），细节在右/下。</p>
+    <figure><img src="key-desk-overlay.svg" alt="卷案铁砧特写叠层"><figcaption><span><b>key-desk-overlay.svg</b> · 1920×1080 · 无人物 · 低对比</span><span><code>叠层 opacity .3–.7 / 或独立用</code></span></figcaption></figure>
+  </section>
+
+  <section>
+    <h2>05 · 朱批符号 · 反应条 · 签筒 · 分享卡 <span class="en">MOTIFS &amp; FRAME</span></h2>
+    <p class="lead">五签=形+色+字三重编码；反应条母题供 reaction-engineer / ui-lead 参考；签筒用于序章/帮助/商店/空态；分享卡边框为 1080×1350 叠层，中央透明安全区。</p>
+    <figure style="margin-bottom:18px"><img src="key-zhupi-marks.svg" alt="朱批五签符号规范"><figcaption><span><b>key-zhupi-marks.svg</b> · 1600×1020 · 五签：破/败/平/佳/神 + 特殊签 + 反应条对应 + 冗余规则</span><span class="tag gold">符号真源</span></figcaption></figure>
+    <figure style="margin-bottom:18px"><img src="key-reaction-motif.svg" alt="文思泉涌反应条母题"><figcaption><span><b>key-reaction-motif.svg</b> · 1600×800 · 墨线金轨 + 朱心方印 + 笔锋指针 + 五档带 + 倍率</span><span><code>母题参考</code></span></figcaption></figure>
+    <div class="grid2">
+      <figure><img src="key-slip-tube.svg" alt="朱批签筒插画"><figcaption><span><b>key-slip-tube.svg</b> · 1200×1200 · 签筒 + 五签 + 特殊签</span><span><code>序章/帮助/商店/空态</code></span></figcaption></figure>
+      <div class="sharewrap">
+        <div>
+          <div class="sharecard">
+            <div class="inner">
+              <div class="es">状元</div>
+              <h3>状元</h3>
+              <div class="en">Zhuangyuan</div>
+              <div class="sc">927 <small>/ 1000</small></div>
+              <div class="rows"><div><span>剧本 · 家世</span><b>道光浙江 · 寒素</b></div><div><span>卷阶 / 卷值</span><b>+16 / 3,420</b></div><div><span>场额</span><b>三场达标</b></div><div><span>种子</span><b>482913</b></div></div>
+            </div>
+            <img class="frame" src="key-share-frame.svg" alt="分享卡边框">
+          </div>
+        </div>
+        <div>
+          <h3 style="margin:0 0 6px;font-size:17px">key-share-frame.svg <span style="font-family:var(--mono);font-size:11px;color:var(--gold);font-weight:400">1080×1350 · 中心透明</span></h3>
+          <p style="color:var(--text2);font-size:13.5px">UI 自绘 1080×1350 分享 canvas 后，将本框作为同源叠层（或参考其边距/印章/署名）。内容安全区：<b style="color:var(--text)">x 80–1000、y 180–1170</b>；顶部 168px、底部 176px、左右 34px 为边框带；底 96px 不放关键信息。边框内文案全部为纸白/暖金，对比 ≥4.5:1。</p>
+          <p style="color:var(--text3);font-size:12.5px">※ 上方卡片为 HTML 模拟合成，仅示安全区与层次；实际内容由 ui-lead canvas 绘制，不依赖本预览页。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>05b · 规范板一图流 <span class="en">ART DIRECTION BOARD</span></h2>
+    <p class="lead">给评审/QA/预告取色用的一张完整规范板：色板 token、光线等级与安全区、稀有度双编码、五签、12 母题家族、字体、Do/Don't。</p>
+    <figure><img src="key-board.svg" alt="灯下铸卷 V3 美术规范板"><figcaption><span><b>key-board.svg</b> · 1600×3060 · 色板/光线/构图/稀有度/五签/12 家族/字体/Do-Don't</span><span class="tag gold">一图流</span></figcaption></figure>
+  </section>
+
+  <section>
+    <h2>06 · 色板与稀有度 <span class="en">TOKENS &amp; RARITY</span></h2>
+    <p class="lead">色板 v0.9 已冻结（含 WCAG 实算，见 <a href="../style-guide.md">style-guide.md</a> §2）。夜底小字不用 <code>#B8452F</code>（3.61:1），用 <code>#E58A6E</code>（7.52:1）；金色只给 L / 神笔 / 金榜印 / 品牌金线。</p>
+    <div class="pal">
+      <div class="sw"><i style="background:#0B0F10"></i><span><b>ink-0</b>#0B0F10</span></div>
+      <div class="sw"><i style="background:#10171A"></i><span><b>ink-1</b>#10171A</span></div>
+      <div class="sw"><i style="background:#162326"></i><span><b>ink-2</b>#162326</span></div>
+      <div class="sw"><i style="background:#1F3034"></i><span><b>ink-3</b>#1F3034</span></div>
+      <div class="sw"><i style="background:#2A4045"></i><span><b>ink-4</b>#2A4045</span></div>
+      <div class="sw"><i style="background:#3A5560"></i><span><b>haze</b>#3A5560</span></div>
+      <div class="sw"><i style="background:#F0B45E"></i><span><b>candle</b>#F0B45E</span></div>
+      <div class="sw"><i style="background:#FFDCA2"></i><span><b>candle-hi</b>#FFDCA2</span></div>
+      <div class="sw"><i style="background:#C9833B"></i><span><b>candle-deep</b>#C9833B</span></div>
+      <div class="sw"><i style="background:#C9A45C"></i><span><b>gold</b>#C9A45C</span></div>
+      <div class="sw"><i style="background:#E8C982"></i><span><b>gold-hi</b>#E8C982</span></div>
+      <div class="sw"><i style="background:#8A6A33"></i><span><b>gold-deep</b>#8A6A33</span></div>
+      <div class="sw"><i style="background:#B8452F"></i><span><b>vermilion</b>#B8452F</span></div>
+      <div class="sw"><i style="background:#7E2A20"></i><span><b>verm-deep</b>#7E2A20</span></div>
+      <div class="sw"><i style="background:#D96A4C"></i><span><b>verm-hi</b>#D96A4C</span></div>
+      <div class="sw"><i style="background:#E58A6E"></i><span><b>verm-text</b>#E58A6E</span></div>
+      <div class="sw"><i style="background:#F7EFDD"></i><span><b>paper</b>#F7EFDD</span></div>
+      <div class="sw"><i style="background:#E9D9B9"></i><span><b>paper-2</b>#E9D9B9</span></div>
+      <div class="sw"><i style="background:#D3BF98"></i><span><b>paper-deep</b>#D3BF98</span></div>
+      <div class="sw"><i style="background:#EAD9A2"></i><span><b>list</b>#EAD9A2</span></div>
+      <div class="sw"><i style="background:#9FB3B6"></i><span><b>rain</b>#9FB3B6</span></div>
+      <div class="sw"><i style="background:#BEE3EA"></i><span><b>rain-hi</b>#BEE3EA</span></div>
+      <div class="sw"><i style="background:#F4EBD8"></i><span><b>text</b>#F4EBD8</span></div>
+      <div class="sw"><i style="background:#C9B99C"></i><span><b>text-2</b>#C9B99C</span></div>
+      <div class="sw"><i style="background:#A3957D"></i><span><b>text-3</b>#A3957D</span></div>
+      <div class="sw"><i style="background:#E08A70"></i><span><b>danger</b>#E08A70</span></div>
+      <div class="sw"><i style="background:#A9BFA0"></i><span><b>positive</b>#A9BFA0</span></div>
+    </div>
+    <div class="rar">
+      <div class="rchip" style="--c:var(--rc)"><i></i><div><b>C 普通</b> · 骨色<br><em>1.5px 单线 + 右下 1 点</em></div></div>
+      <div class="rchip" style="--c:var(--ru)"><i></i><div><b>U 精良</b> · 青瓷<br><em>1.5px 单线 + 右下 2 点</em></div></div>
+      <div class="rchip" style="--c:var(--rr)"><i></i><div><b>R 稀有</b> · 靛蓝<br><em>双线 + 左上菱形</em></div></div>
+      <div class="rchip" style="--c:var(--re)"><i></i><div><b>E 史诗</b> · 紫檀<br><em>双线 + 四角角括</em></div></div>
+      <div class="rchip" style="--c:var(--rl)"><i></i><div><b>L 传说</b> · 暖金<br><em>双线 + 角饰/焰冠 + 金洗</em></div></div>
+      <div class="rchip" style="--c:var(--rt)"><i></i><div><b>T 禁物</b> · 朱裂框<br><em>断线裂角 + 「禁」印 / 双刃</em></div></div>
+      <div class="rchip" style="--c:#D3BF98"><i style="border-color:#E9D9B9"></i><div><b>H 传家宝</b> · 随稀有度<br><em>左上朱绳结 + 内纸线</em></div></div>
+      <div class="rchip" style="--c:var(--rx)"><i style="border-style:dashed"></i><div><b>X 消耗品</b> · 票签<br><em>切角 + 虚线内框</em></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>07 · 安全区与构图 <span class="en">SAFE AREAS</span></h2>
+    <div class="grid2">
+      <div class="safe">
+        <div class="z zt">顶 72–96px：导航 / HUD</div>
+        <div class="z zl">左 6vw（约 0–32%）：hero 大字 / 品牌留白<br>只放低对比暗部</div>
+        <div class="z zr">右 34–38vw：暗玻璃面板落位<br>（行动 / 文房栏 / 记分卡）</div>
+        <div class="z zb">底 96px：场额条 / 脚注</div>
+        <div class="focus"><b>主光池 / 焦点（约 60–72% x, 50–62% y）</b></div>
+      </div>
+      <div class="cols" style="columns:1">
+        <p><b class="ok">场景</b>：16:9 满幅；单主光；左/上安全区压暗；四角暗角 85–95%；静态帧完整；≤250KB。</p>
+        <p><b class="ok">标题</b>：左 80–820px 品牌区；主标题 120–180px；英文斜体；主 CTA 1 个实心朱；内置标题版用于分享/兜底。</p>
+        <p><b class="ok">主屏</b>：场景 +（可选）desk 叠层 30–70% + 左/上 scrim + 暗角；面板暗玻璃；左侧大字。</p>
+        <p><b class="ok">结局</b>：左中结局名/大印/正文/纸卡史料；右列记分卡；首屏 1000px 内见分数；冷色结局用 cold 舞台或 endings 场景。</p>
+        <p><b class="ok">分享卡</b>：1080×1350；边框带顶 168 / 底 176 / 侧 34；内容安全区 x 80–1000、y 180–1170。</p>
+        <p><b class="no">禁止</b>：亮细节进左安全区；纸/金/朱满屏；红金渐变；仙侠龙凤；AI 写实历史像；做旧撕边；图标星芒泛滥；颜色单独编码。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>08 · 文件清单 <span class="en">ASSET LIST</span></h2>
+    <div class="cols">
+      <p><b>key-title.svg</b> 1920×1080 · 内置标题（分享/OG/兜底）</p>
+      <p><b>key-title-clean.svg</b> 1920×1080 · 无字版（UI 标题屏首选）</p>
+      <p><b>key-title-og.svg</b> 1200×630 · OG / 横版分享</p>
+      <p><b>key-desk-overlay.svg</b> 1920×1080 · 卷案/铁砧叠层（无人物）</p>
+      <p><b>key-ending-stage.svg</b> 1920×1080 · 结局仪式舞台（暖金）</p>
+      <p><b>key-ending-stage-cold.svg</b> 1920×1080 · 结局仪式舞台（冷雨余烬）</p>
+      <p><b>key-zhupi-marks.svg</b> 1600×1020 · 五签符号规范 + 特殊签 + 冗余</p>
+      <p><b>key-reaction-motif.svg</b> 1600×800 · 反应条母题（朱心/笔锋/五档）</p>
+      <p><b>key-slip-tube.svg</b> 1200×1200 · 朱批签筒插画</p>
+      <p><b>key-share-frame.svg</b> 1080×1350 · 分享卡边框（中心透明）</p>
+      <p><b>key-board.svg</b> 1600×3060 · 一图流规范板</p>
+      <p><b>preview.html</b> · 本页（总览/演示/安全区）</p>
+      <p><b>shots/*</b> · 渲染检查截图（非上线资产）</p>
+      <p><b>_build/*.py</b> · 可复现生成脚本（kutil + build_title / build_scenes / build_motifs / build_board）</p>
+      <p><b>../style-guide.md</b> · 完整规范 v1.0（色板/光线/材质/图标/场景/结局/验收）</p>
+      <p><b>../relics/*</b> · 72 文房图标（relic-icon-illustrator）</p>
+      <p><b>../scenes/* ../endings/* ../examiners/* ../symbols/*</b> · 场景/结局/主考/符号（scene &amp; icon 席）</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>V3「灯下铸卷」· 关键视觉总览 · art-director-v3 · 2026-12-19</span>
+    <span>原创矢量绘制 · 无外链 · 无 AI 历史像 · 游戏化内容明示</span>
+  </footer>
+</div>
+</body>
+</html>

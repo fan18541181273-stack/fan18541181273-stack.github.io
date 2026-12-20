@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fan18541181273-stack.github.io/sitemap.xml

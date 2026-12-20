@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<title>科举模拟 · KEJU SIMULATOR</title>
+<meta name="description" content="《科举模拟》是一款关于科举的 2D 历史模拟游戏：一千人入场，一张榜定终身。抽身份、九天六夜、放榜与排行榜；想深究再进入《金榜》六章深读。">
+<meta name="author" content="Evan">
+<meta name="theme-color" content="#F0E6D0">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="mask-icon" href="./favicon-mask.svg" color="#A63B2A">
+<link rel="preload" href="./assets/fonts/noto-serif-sc.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="./assets/styles/main.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="科举模拟 · KEJU SIMULATOR">
+<meta property="og:title" content="科举模拟 · KEJU SIMULATOR">
+<meta property="og:description" content="《科举模拟》是一款关于科举的 2D 历史模拟游戏：一千人入场，一张榜定终身。抽身份、九天六夜、放榜与排行榜；想深究再进入《金榜》六章深读。">
+<meta property="og:image" content="https://fan18541181273-stack.github.io/./assets/og/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="科举模拟 · KEJU SIMULATOR">
+<meta name="twitter:description" content="《科举模拟》是一款关于科举的 2D 历史模拟游戏：一千人入场，一张榜定终身。抽身份、九天六夜、放榜与排行榜；想深究再进入《金榜》六章深读。">
+<meta name="twitter:image" content="https://fan18541181273-stack.github.io/./assets/og/og-home.png">
+</head>
+<script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search);
+    var qlang = q.get('lang');
+    var saved = null;
+    try { saved = localStorage.getItem('jg-lang'); } catch (e) {}
+    var nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+    var raw = /^(zh|en)$/i.test(qlang || '') ? qlang : (saved || nav);
+    var lang = /^zh/i.test(String(raw)) ? 'zh' : 'en';
+    if (/^(zh|en)$/i.test(qlang || '')) { try { localStorage.setItem('jg-lang', lang); } catch (e) {} }
+    q.delete('lang');
+    var qs = q.toString();
+    var target = lang + '/' + (location.protocol === 'file:' ? 'index.html' : '');
+    location.replace(target + (qs ? '?' + qs : '') + location.hash);
+  } catch (e) {}
+})();
+</script>
+</head>
+<body class="page-root">
+<a class="skip-link" href="#main">跳到主要内容 / Skip to content</a>
+<main id="main" class="root-main">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="root-inner">
+    <p class="kicker root-kicker"><span class="kicker-rule" aria-hidden="true"></span><span>A 2D historical simulation by Evan · 2026</span></p>
+    <div class="root-title-wrap">
+      <h1 class="root-title"><span class="root-title-zh" lang="zh-CN">科举模拟</span><span class="root-title-en" lang="en">KEJU SIMULATOR</span></h1>
+      <img class="seal seal--jidi" src="./assets/visual/game/seal-keju.svg" alt="" width="76" height="76" aria-hidden="true">
+    </div>
+    <p class="root-sub"><span lang="zh-CN">一千人入场，一张榜定终身</span><span class="root-sub-en" lang="en">One thousand candidates. One list.</span></p>
+    <div class="root-theses">
+      <p lang="zh-CN">它许诺人人可考，却注定绝大多数人落榜。这一次，你是那一千个人里的一个。</p>
+      <p lang="en">It promised that anyone could sit the exam—and was designed so that most would fail. This time, you are one of the thousand.</p>
+    </div>
+    <div class="root-choose">
+      <div class="root-choose-head">
+        <p class="root-choose-zh" lang="zh-CN">选择语言进入</p>
+        <p class="root-choose-en" lang="en">Choose your language</p>
+      </div>
+      <div class="root-actions">
+        <a class="btn btn--primary btn--lg" href="./zh/" lang="zh-CN" data-root-lang="zh">中文 <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost btn--lg" href="./en/" lang="en" data-root-lang="en">English <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <p class="root-auto-note">启用 JavaScript 时将自动进入你的语言版本；也可以直接选择。</p>
+      <p class="root-links"><span>直接前往：</span>
+          <a href="./play/?lang=zh">开始游戏</a>
+          <a href="./zh/exhibition/">深读 · 金榜六章</a>
+          <a href="./zh/sources/">来源与方法</a>
+          <a href="./zh/about/">关于本作</a>
+          <a href="./play/?lang=en">Play</a>
+          <a href="./en/exhibition/">Exhibition</a>
+          <a href="./en/sources/">Sources</a>
+          <a href="./en/about/">About</a>
+      </p>
+    </div>
+    <p class="root-footer">Curated &amp; directed by Evan · 2026 · 科举模拟 / KEJU SIMULATOR</p>
+  </div>
+</main>
+</body>
+</html>

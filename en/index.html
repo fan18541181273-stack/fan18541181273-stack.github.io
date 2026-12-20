@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<title>KEJU SIMULATOR — One thousand candidates. One list.</title>
+<meta name="description" content="KEJU SIMULATOR is a 2D historical simulation game about the imperial examination: draw an era, a region and a family, survive nine days and six nights in an exam cell, then find your name on the list and enter the Golden List leaderboard. 5–15 minutes a run, 4 historical profiles, 8+ endings. The deep-read exhibition The Golden List remains for those who want to go further.">
+<meta name="author" content="Evan">
+<meta name="theme-color" content="#14110E">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="mask-icon" href="../favicon-mask.svg" color="#A63B2A">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/newsreader.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/styles/main.css">
+<link rel="canonical" href="https://fan18541181273-stack.github.io/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://fan18541181273-stack.github.io/zh/">
+<link rel="alternate" hreflang="en" href="https://fan18541181273-stack.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://fan18541181273-stack.github.io/.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KEJU SIMULATOR · 科举模拟">
+<meta property="og:title" content="KEJU SIMULATOR — One thousand candidates. One list.">
+<meta property="og:description" content="KEJU SIMULATOR is a 2D historical simulation game about the imperial examination: draw an era, a region and a family, survive nine days and six nights in an exam cell, then find your name on the list and enter the Golden List leaderboard. 5–15 minutes a run, 4 historical profiles, 8+ endings. The deep-read exhibition The Golden List remains for those who want to go further.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:image" content="https://fan18541181273-stack.github.io/assets/og/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KEJU SIMULATOR — One thousand candidates. One list.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KEJU SIMULATOR — One thousand candidates. One list.">
+<meta name="twitter:description" content="KEJU SIMULATOR is a 2D historical simulation game about the imperial examination: draw an era, a region and a family, survive nine days and six nights in an exam cell, then find your name on the list and enter the Golden List leaderboard. 5–15 minutes a run, 4 historical profiles, 8+ endings. The deep-read exhibition The Golden List remains for those who want to go further.">
+<meta name="twitter:image" content="https://fan18541181273-stack.github.io/assets/og/og-home.png">
+
+</head>
+<body class="page-home page-home-body">
+<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" data-site-header>
+  <div class="header-inner">
+    <a class="brand" href="./" aria-label="KEJU SIMULATOR — home">
+  <img class="brand-seal" src="../assets/visual/game/seal-keju.svg" alt="" width="40" height="40" aria-hidden="true">
+  <span class="brand-name"><span class="brand-zh" lang="zh-CN">科举模拟</span><span class="brand-en" lang="en">KEJU SIMULATOR</span></span>
+</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" data-menu-toggle>
+      <span class="menu-bars" aria-hidden="true"><span></span><span></span></span>
+      <span class="menu-text">Menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation" data-site-nav>
+      <ul class="nav-list">
+        <li><a href="../play/?lang=en" data-nav="play">Play</a></li>
+        <li><a href="./exhibition/" data-nav="exhibition">Deep Read</a></li>
+        <li><a href="../promo/" data-nav="film">Film</a></li>
+        <li><a href="./sources/" data-nav="sources">Sources</a></li>
+        <li><a href="./about/" data-nav="about">About</a></li>
+      </ul>
+      <div class="lang-switch" role="group" aria-label="Language">
+      <a href="../zh/" data-lang-switch data-lang-target="zh" lang="zh-CN" hreflang="zh-CN" aria-label="切换到中文">中</a><span class="lang-sep" aria-hidden="true">/</span><span class="lang-now" aria-current="true" lang="en">EN</span>
+    </div>
+      <a class="btn btn--header-cta" href="../play/?lang=en" data-header-cta>Play now<span class="arrow" aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section class="gh" id="top" aria-labelledby="hero-title">
+    <div class="gh-bg" aria-hidden="true"></div>
+    <div class="wrap gh-inner">
+      <div class="gh-copy">
+        <p class="gh-eyebrow"><span class="gh-eyebrow-dot" aria-hidden="true"></span>A 2D historical simulation · 5–15 min a run</p>
+        <p class="gh-byline">Curated &amp; directed by Evan · 2026 · Independent student project</p>
+        <h1 class="gh-title gh-title--en" id="hero-title"><span class="gh-title-main gh-title-main--en" lang="en"><span>KEJU</span><span>SIMULATOR</span></span><span class="gh-title-sub gh-title-sub--zh" lang="zh-CN">科举模拟</span></h1>
+        <p class="gh-sub">One thousand candidates. One list.<span class="gh-sub-alt" lang="zh-CN">一千人入场，一张榜定终身</span></p>
+        <p class="gh-thesis">It promised that <strong class="hl">anyone could sit</strong> the exam—and was designed so that <strong class="hl">most would fail</strong>.<span class="gh-thesis-lead">This time, you are one of the thousand.</span></p>
+        <div class="gh-actions">
+          <a class="btn btn--game" href="../play/?lang=en">Start the simulation<span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--film" href="../promo/" data-film-open aria-haspopup="dialog" aria-controls="film-layer"><span class="gh-play" aria-hidden="true"></span><span>Watch the opening</span><span class="gh-film-note">Opening trailer · skippable</span></a>
+        </div>
+        <p class="gh-primary-note">5–15 min · no sign-up · keyboard &amp; touch ready</p>
+        <ul class="gh-tertiary">
+          <li><a href="exhibition/">The deep read: six chapters<span class="arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="sources/">Sources &amp; method<span class="arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="about/">About this work<span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="gh-art">
+        <figure class="gh-poster">
+          <div class="gh-poster-frame">
+            <img src="../assets/visual/game/landing-keyart.svg" alt="One red dot among a thousand candidate dots; below it a rain-night examination cell with a candle and a paper, and a long scroll of names." width="900" height="1000" fetchpriority="high" decoding="async">
+            <span class="gh-poster-tag gh-poster-tag--you" aria-hidden="true">Red dot = you</span>
+            <span class="gh-poster-tag gh-poster-tag--days" aria-hidden="true">Nine days, six nights</span>
+            <span class="gh-poster-tag gh-poster-tag--list" aria-hidden="true">The list scroll</span>
+          </div>
+          <figcaption class="gh-poster-cap"><span class="gh-poster-fig">Key art</span><span>One of the thousand is you. The candidate field, the rain-night cell and the list scroll are original artwork.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="wrap gh-facts">
+      <ul class="gh-facts-grid" aria-label="Key facts about the game">
+        <li class="gh-fact">
+        <p class="gh-fact-value"><strong>1,000</strong><span class="gh-fact-unit">candidates</span></p>
+        <p class="gh-fact-label">You are one red dot</p>
+        <p class="gh-fact-note">Era, region and family are drawn — and the starting line is not level</p>
+      </li>
+        <li class="gh-fact">
+        <p class="gh-fact-value"><strong>9</strong><span class="gh-fact-unit">days, 6 nights</span></p>
+        <p class="gh-fact-label">Three sessions in an exam cell</p>
+        <p class="gh-fact-note">Body, mind, paper and silver: every day and night asks for a trade-off</p>
+      </li>
+        <li class="gh-fact">
+        <p class="gh-fact-value"><strong>4</strong><span class="gh-fact-unit">historical profiles</span></p>
+        <p class="gh-fact-label">Ming Wanli / 1759 Shandong / 1738 Jiangnan / Daoguang Zhejiang</p>
+        <p class="gh-fact-note">Figures follow published scholarship; Daoguang Zhejiang is the main profile</p>
+      </li>
+        <li class="gh-fact gh-fact--ref">
+        <p class="gh-fact-value"><strong>0.94</strong><span class="gh-fact-unit">%</span></p>
+        <p class="gh-fact-label">Daoguang Zhejiang provincial exam · historical reference</p>
+        <p class="gh-fact-note">Estimated by Wu Yue (2016) on an assumed 10,000 candidates; not a national average, not your odds</p>
+      </li>
+      </ul>
+      <p class="gh-facts-note">0.94% is a historical reference and a definition, not a player pass rate. Outcomes follow your performance score: a strong run can beat the historical average. Definitions are on Sources.</p>
+    </div>
+  </section>
+
+  <section class="gh-hooks" id="how" aria-labelledby="hooks-title">
+    <div class="wrap">
+      <header class="gh-sec-head">
+        <p class="kicker"><span class="kicker-rule" aria-hidden="true"></span><span>How a run works</span></p>
+        <h2 class="gh-sec-title" id="hooks-title">Three things decide whether your name is on the list.</h2>
+        <p class="gh-sec-lede">This is not a quiz. You draw an identity, hold out for nine days and six nights in a cell, and search the long list for your own name. Every choice moves your paper, your mind and your ending.</p>
+      </header>
+      <ol class="gh-hooks-grid">
+      <li class="gh-hook reveal">
+        <div class="gh-hook-top">
+          <span class="gh-hook-num" aria-hidden="true">01</span>
+          <span class="gh-hook-icon" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="13" y="19" width="22" height="22" rx="2"/><path d="M18 19V8M24 19V5M30 19V10"/><circle cx="24" cy="30" r="3.4"/><path d="M13 25h22" opacity=".5"/></g></svg></span>
+        </div>
+        <h3 class="gh-hook-title">Draw your start<span class="gh-hook-en" lang="zh-CN">抽身份</span></h3>
+        <p class="gh-hook-text">Draw an era, a region and a family: four historical profiles, three family tiers, one historical map. Regional quotas, jie’e allotments and literary fashion change where you begin.</p>
+        <p class="gh-hook-meta">Draw · map · limited redraws</p>
+        <a class="gh-hook-cta" href="../play/?lang=en">Start with the draw<span class="arrow" aria-hidden="true">→</span></a>
+      </li>
+      <li class="gh-hook reveal">
+        <div class="gh-hook-top">
+          <span class="gh-hook-num" aria-hidden="true">02</span>
+          <span class="gh-hook-icon" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M24 7c4.2 5.6 6.6 9.4 6.6 13.2a6.6 6.6 0 0 1-13.2 0C17.4 16.4 19.8 12.6 24 7z"/><path d="M24 24v8"/><path d="M15 39h18M20 39v-4h8v4" /><path d="M11 14l3 2M37 14l-3 2" opacity=".55"/></g></svg></span>
+        </div>
+        <h3 class="gh-hook-title">Nine days, six nights<span class="gh-hook-en" lang="zh-CN">九天六夜</span></h3>
+        <p class="gh-hook-text">Three exam sessions, day and night actions, sudden events: move your paper from a leaking roof, guard the candle, face the patrol, endure a neighbour’s cough. Body, mind, paper, quality and silver — every night asks for a trade-off.</p>
+        <p class="gh-hook-meta">Plan · thesis · writing · emergencies</p>
+        <a class="gh-hook-cta" href="../play/?lang=en">Enter the cell<span class="arrow" aria-hidden="true">→</span></a>
+      </li>
+      <li class="gh-hook reveal">
+        <div class="gh-hook-top">
+          <span class="gh-hook-num" aria-hidden="true">03</span>
+          <span class="gh-hook-icon" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="11" y="6" width="26" height="36" rx="1.5"/><path d="M17 14h14M17 20h14M17 26h9"/><rect x="25" y="31" width="8" height="8" fill="currentColor" stroke="none"/></g></svg></span>
+        </div>
+        <h3 class="gh-hook-title">The list &amp; the leaderboard<span class="gh-hook-en" lang="zh-CN">放榜与排行榜</span></h3>
+        <p class="gh-hook-text">Find your name on the long list and read your ending, score and breakdown. Those who pass go on to the metropolitan and palace exams — or stop at “juren · silence in the record.” Those who fail receive an outside-the-list figure card.</p>
+        <p class="gh-hook-meta">List · ending · Golden List / Tongnian board</p>
+        <a class="gh-hook-cta" href="../play/?lang=en">Go to the list<span class="arrow" aria-hidden="true">→</span></a>
+      </li>
+      </ol>
+      <p class="gh-hooks-note">Every interaction supports keyboard, touch and mute; replays can skip the tutorial and fast-forward text you have already read.</p>
+    </div>
+  </section>
+
+  <section class="gh-profiles" id="profiles" aria-labelledby="profiles-title">
+    <div class="wrap">
+      <header class="gh-sec-head gh-sec-head--split">
+        <div>
+          <p class="kicker"><span class="kicker-rule" aria-hidden="true"></span><span>Four historical profiles</span></p>
+          <h2 class="gh-sec-title" id="profiles-title">Four historical profiles, one machine.</h2>
+        </div>
+        <p class="gh-sec-note">The four game profiles come from the existing deep read and source table. Each uses only documented figures; where no reliable statistic exists, it says so rather than inventing a “national average.”</p>
+      </header>
+      <ul class="gh-profile-grid">
+      <li class="gh-profile gh-profile--main reveal">
+        <div class="gh-profile-top">
+          <span class="gh-profile-tag">Main profile</span>
+          <span class="gh-profile-stat"><strong>0.94%</strong><span>Provincial pass rate · estimate</span></span>
+        </div>
+        <h3 class="gh-profile-name">Qing, Daoguang era · Zhejiang</h3>
+        <p class="gh-profile-en" lang="zh-CN">清道光 · 浙江</p>
+        <p class="gh-profile-text">About 0.94% on an assumed 10,000 candidates (Wu Yue 2016; an estimate, not a count of actual candidates). The main profile for the nine days and the list.</p>
+      </li>
+      <li class="gh-profile reveal">
+        <div class="gh-profile-top">
+          <span class="gh-profile-tag">Northern region</span>
+          <span class="gh-profile-stat"><strong>1.4%</strong><span>Provincial pass rate · case</span></span>
+        </div>
+        <h3 class="gh-profile-name">Qing, 1759 · Shandong</h3>
+        <p class="gh-profile-en" lang="zh-CN">清乾隆二十四年 · 山东</p>
+        <p class="gh-profile-text">Shandong provincial examination, 1759: 4,800 candidates, 69 places.</p>
+      </li>
+      <li class="gh-profile reveal">
+        <div class="gh-profile-top">
+          <span class="gh-profile-tag">Literary heartland</span>
+          <span class="gh-profile-stat"><strong>0.7%</strong><span>Provincial pass rate · case</span></span>
+        </div>
+        <h3 class="gh-profile-name">Qing, 1738 · Jiangnan</h3>
+        <p class="gh-profile-en" lang="zh-CN">清乾隆三年 · 江南</p>
+        <p class="gh-profile-text">Jiangnan provincial examination, 1738: about 0.7% (a case listed by Wu Yue 2016).</p>
+      </li>
+      <li class="gh-profile reveal">
+        <div class="gh-profile-top">
+          <span class="gh-profile-tag">Ming baseline</span>
+          <span class="gh-profile-stat"><strong>3.1–3.95%</strong><span>Provincial pass rate · actual range</span></span>
+        </div>
+        <h3 class="gh-profile-name">Ming, Wanli era · national average</h3>
+        <p class="gh-profile-en" lang="zh-CN">明万历 · 全国平均</p>
+        <p class="gh-profile-text">Actual Ming provincial average range (Guo Peigui 2006). No national entry-exam rate exists; none is invented.</p>
+      </li>
+      </ul>
+      <aside class="gh-datanote" aria-labelledby="datanote-title">
+        <div class="gh-datanote-main">
+          <p class="gh-datanote-kicker">Definitions</p>
+          <h3 class="gh-datanote-title" id="datanote-title">0.94% is a historical reference, not your chance of passing.</h3>
+          <ul class="gh-datanote-points">
+          <li>It is an estimate for the Daoguang-era Zhejiang provincial examination on an assumed 10,000 candidates: not a national average, and not a count of actual candidates.</li>
+          <li>Player outcomes follow a performance score — paper, quality, presence, body and mind, plus an ending bonus. A strong run can beat the historical average.</li>
+          <li>The ending page says so outright: this is an amplified individual, not a statistical sample. 0.94% is only a reminder of how narrow the list was.</li>
+          </ul>
+          <a class="gh-inline-link" href="sources/#method">Read the definitions &amp; sources<span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="gh-datanote-side" aria-hidden="true">
+          <p class="gh-datanote-badge">0.94<span>%</span></p>
+          <p class="gh-datanote-badge-label">Historical reference · not personal odds</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="gh-film" id="film" aria-labelledby="film-title">
+    <div class="wrap">
+      <header class="gh-sec-head gh-sec-head--split gh-sec-head--light">
+        <div>
+          <p class="kicker kicker--light"><span class="kicker-rule" aria-hidden="true"></span><span>Opening film &amp; screens</span></p>
+          <h2 class="gh-sec-title" id="film-title">Watch the opening, then step in.</h2>
+        </div>
+        <p class="gh-sec-note gh-sec-note--light">The opening trailer runs about twenty seconds and uses game scenes and key art: the draw, nine days and six nights, the list and the leaderboard. No narration, bilingual captions, sound optional, skippable; it never autoplays with sound.</p>
+      </header>
+      <div class="gh-film-card reveal">
+        <a class="gh-film-poster" href="../promo/" data-film-open aria-haspopup="dialog" aria-controls="film-layer">
+          <img src="../assets/visual/game/landing-film-frame.svg" alt="Opening frame: a rain-night examination cell, five gates, a field of candidate dots and the list scroll" width="1280" height="720" loading="lazy" decoding="async">
+          <span class="gh-film-play" aria-hidden="true"><span class="gh-play"></span></span>
+          <span class="gh-film-poster-cap"><span class="gh-film-poster-title">Watch the opening</span><span>Opening trailer · skippable · starts muted</span></span>
+        </a>
+        <div class="gh-film-links">
+          <a class="gh-inline-link gh-inline-link--light" href="../promo/">Watch the full 54-second film<span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <ol class="gh-stills">
+        <li class="gh-still reveal">
+        <figure>
+          <div class="gh-still-media">
+            <img src="../assets/visual/game/landing-still-identity.svg" alt="Era, region, family: three slips set your start" width="640" height="360" loading="lazy" decoding="async">
+          </div>
+          <figcaption>
+            <p class="gh-still-tag">Prologue · the draw</p>
+            <h3 class="gh-still-title">Era, region, family: three slips set your start</h3>
+            <p class="gh-still-text">A historical map, four profiles, three family tiers. Who you draw changes the hand you are dealt.</p>
+          </figcaption>
+        </figure>
+      </li>
+        <li class="gh-still reveal">
+        <figure>
+          <div class="gh-still-media">
+            <img src="../assets/visual/game/landing-still-cell.svg" alt="Nine days and six nights — hold out, and finish the paper" width="640" height="360" loading="lazy" decoding="async">
+          </div>
+          <figcaption>
+            <p class="gh-still-tag">Act II · nine days in the cell</p>
+            <h3 class="gh-still-title">Nine days and six nights — hold out, and finish the paper</h3>
+            <p class="gh-still-text">Day and night actions, three sessions, a leaking roof and a candle. Body, mind, paper, quality and silver: every night asks for a trade-off.</p>
+          </figcaption>
+        </figure>
+      </li>
+        <li class="gh-still reveal">
+        <figure>
+          <div class="gh-still-media">
+            <img src="../assets/visual/game/landing-still-list.svg" alt="Find your name, and see your rank" width="640" height="360" loading="lazy" decoding="async">
+          </div>
+          <figcaption>
+            <p class="gh-still-tag">Act III · the list &amp; the board</p>
+            <h3 class="gh-still-title">Find your name, and see your rank</h3>
+            <p class="gh-still-text">Ending, score and breakdown enter the Golden List / Tongnian board: an overall board and per-profile boards, ranked with every candidate.</p>
+          </figcaption>
+        </figure>
+      </li>
+      </ol>
+      <p class="gh-stills-note">Screens are design mock-ups; in-game scenes are the reference.</p>
+    </div>
+  </section>
+
+  <section class="gh-deep" id="deepread" aria-labelledby="deep-title">
+    <div class="wrap">
+      <header class="gh-sec-head gh-sec-head--split">
+        <div>
+          <p class="kicker"><span class="kicker-rule" aria-hidden="true"></span><span>The Deep Read · The Golden List in six chapters</span></p>
+          <h2 class="gh-sec-title" id="deep-title">Understand the machine first — then step in.</h2>
+        </div>
+        <p class="gh-sec-note">The six chapters and three interactions of The Golden List remain as the deep read. It promised that anyone could sit the exam—and was designed so that most would fail: not a fair contest, but a machine that wove study, family, empire and luck into a single list. We still live inside its grammar.</p>
+      </header>
+
+      <div class="gh-deep-grid">
+        <div class="gh-deep-machine">
+          <h3 class="gh-deep-sub">The machine, in three sentences</h3>
+          <ol class="gh-machine-list">
+          <li class="gh-machine-item">
+        <p class="gh-machine-num" aria-hidden="true">01</p>
+        <div>
+          <h4 class="gh-machine-title">An open door, a closed gate</h4>
+          <p class="gh-machine-text">It wrote “anyone may sit” into the system, then filtered most people out through vanishingly low pass rates. It tested learning, but also endurance, resources and luck.</p>
+        </div>
+      </li>
+          <li class="gh-machine-item">
+        <p class="gh-machine-num" aria-hidden="true">02</p>
+        <div>
+          <h4 class="gh-machine-title">The technology of a sheet of paper</h4>
+          <p class="gh-machine-text">Sealed names, fair copying, vermilion copies, examiner’s marks and the Golden List turned subjective judgment into checkable evidence—and made “social mobility” countable. But the archive records some lives and erases others.</p>
+        </div>
+      </li>
+          <li class="gh-machine-item">
+        <p class="gh-machine-num" aria-hidden="true">03</p>
+        <div>
+          <h4 class="gh-machine-title">The shell ended. The grammar did not.</h4>
+          <p class="gh-machine-text">1905 abolished the examination, not the logic of examination. Quotas, family background, the feeling of fairness and the fear of failure are still with us.</p>
+        </div>
+      </li>
+          </ol>
+          <blockquote class="gh-quote">
+            <p class="gh-quote-orig" lang="zh-CN">天下英雄入吾彀中矣。</p>
+            <p class="gh-quote-trans">“All the heroes under heaven have entered my bow.”</p>
+            <cite>—— Emperor Taizong, as recorded in Wang Dingbao’s Tang zhiyan, juan 1</cite>
+            <p class="gh-quote-note">The Chinese word gou (彀) means both a drawn bow and a trap. The boast of finding talent and the ambition to capture it are one and the same sentence.</p>
+          </blockquote>
+        </div>
+        <figure class="gh-plate">
+          <div class="gh-plate-media">
+            <img src="../assets/img/exam-cell.webp" alt="Ming woodblock print of a drunken candidate and spectral figures in an examination cell" width="960" height="1017" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="gh-plate-cap">
+            <span class="gh-plate-label">Archive · Fig. 2</span>
+            <span class="gh-plate-text">Ming woodblock print (1604/1605): a drunken candidate with spectral figures—a satire of the examination cell, not a literal record.</span>
+            <span class="gh-plate-credit">Public domain · Wikimedia Commons</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="gh-chapters">
+        <div class="gh-deep-head">
+          <h3 class="gh-deep-sub">The six chapters</h3>
+          <p class="gh-deep-note">Not six encyclopedia entries but six arguable questions. Read in order, or jump to the one you cannot stop thinking about.</p>
+        </div>
+        <ol class="gh-chapter-grid">
+        <li data-tone="paper">
+          <a class="gh-chapter" href="exhibition/#ch1">
+            <span class="gh-chapter-top"><span class="gh-chapter-num" aria-hidden="true">01</span><span class="gh-chapter-time"></span></span>
+            <span class="gh-chapter-title">The Trap of Merit</span>
+            <span class="gh-chapter-q">How did an exam become the promise of an empire?</span>
+            <span class="gh-chapter-cta">Read the chapter<span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li data-tone="ink">
+          <a class="gh-chapter" href="exhibition/#ch2">
+            <span class="gh-chapter-top"><span class="gh-chapter-num" aria-hidden="true">02</span><span class="gh-chapter-time"></span></span>
+            <span class="gh-chapter-title">The Five Gates</span>
+            <span class="gh-chapter-q">What did it take to get from a village schoolboy to a jinshi?</span>
+            <span class="gh-chapter-cta">Read the chapter<span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li data-tone="paper">
+          <a class="gh-chapter" href="exhibition/#ch3">
+            <span class="gh-chapter-top"><span class="gh-chapter-num" aria-hidden="true">03</span><span class="gh-chapter-time"></span></span>
+            <span class="gh-chapter-title">Reading a Vermilion Paper</span>
+            <span class="gh-chapter-q">How does an examination paper become social data?</span>
+            <span class="gh-chapter-cta">Read the chapter<span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li data-tone="red">
+          <a class="gh-chapter" href="exhibition/#ch4">
+            <span class="gh-chapter-top"><span class="gh-chapter-num" aria-hidden="true">04</span><span class="gh-chapter-time"></span></span>
+            <span class="gh-chapter-title">The Geography of Fairness</span>
+            <span class="gh-chapter-q">Was the examination a national meritocracy—or a quota system?</span>
+            <span class="gh-chapter-cta">Read the chapter<span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li data-tone="gold">
+          <a class="gh-chapter" href="exhibition/#ch5">
+            <span class="gh-chapter-top"><span class="gh-chapter-num" aria-hidden="true">05</span><span class="gh-chapter-time"></span></span>
+            <span class="gh-chapter-title">The List and the Left Out</span>
+            <span class="gh-chapter-q">Who was written into the Golden List—and who rewrote history from outside it?</span>
+            <span class="gh-chapter-cta">Read the chapter<span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li data-tone="light">
+          <a class="gh-chapter" href="exhibition/#ch6">
+            <span class="gh-chapter-top"><span class="gh-chapter-num" aria-hidden="true">06</span><span class="gh-chapter-time"></span></span>
+            <span class="gh-chapter-title">After the Exam</span>
+            <span class="gh-chapter-q">After the examination was abolished, did we ever leave the examination hall?</span>
+            <span class="gh-chapter-cta">Read the chapter<span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        </ol>
+      </div>
+
+      <div class="gh-ways-wrap">
+        <h3 class="gh-deep-sub">Three ways in · hands on</h3>
+        <ul class="gh-ways">
+        <li class="gh-way">
+        <div class="gh-way-top">
+          <span class="gh-way-motif" aria-hidden="true"><svg class="motif" viewBox="0 0 64 48" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="5" width="56" height="38"/><rect x="12" y="10" width="40" height="28" opacity=".82"/><rect x="20" y="15" width="24" height="18" opacity=".66"/><rect x="27.5" y="19.5" width="9" height="9" opacity=".9"/><path d="M32 44v-6.5" opacity=".8"/></g><circle cx="32" cy="24" r="1.6" fill="currentColor"/></svg></span>
+          <span class="gh-way-num" aria-hidden="true">01</span>
+        </div>
+        <h4 class="gh-way-title">The Five Gates</h4>
+        <p class="gh-way-en" lang="zh-CN">五道闸门</p>
+        <p class="gh-way-text">Choose an era, an exam region and a family background. See how many people each gate filters out—and which gates have no reliable statistics at all.</p>
+        <a class="gh-way-cta" href="exhibition/#gates">Walk through the gates<span class="arrow" aria-hidden="true">→</span></a>
+      </li>
+        <li class="gh-way">
+        <div class="gh-way-top">
+          <span class="gh-way-motif" aria-hidden="true"><svg class="motif" viewBox="0 0 64 48" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4"><rect x="8" y="4" width="48" height="40"/><path d="M18 4v40M28 4v40M38 4v40M48 4v40" opacity=".75"/></g><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 12h3M12 18h3M12 24h3M12 30h3M22 14h3M22 20h3M22 26h3M22 32h3M32 11h3M32 17h3M32 23h3M32 29h3M42 13h3M42 19h3M42 25h3M42 31h3M52 12h3M52 18h3M52 24h3M52 30h3"/></g><circle cx="32" cy="38" r="1.7" fill="currentColor"/></svg></span>
+          <span class="gh-way-num" aria-hidden="true">02</span>
+        </div>
+        <h4 class="gh-way-title">Reading a Vermilion Paper</h4>
+        <p class="gh-way-en" lang="zh-CN">一张朱卷的解剖</p>
+        <p class="gh-way-text">Open the resume attached to a Qing examination paper: how did three generations, teachers and marriage networks become data for historians of mobility? And who is missing?</p>
+        <a class="gh-way-cta" href="exhibition/#paper">Open the paper<span class="arrow" aria-hidden="true">→</span></a>
+      </li>
+        <li class="gh-way">
+        <div class="gh-way-top">
+          <span class="gh-way-motif" aria-hidden="true"><svg class="motif" viewBox="0 0 64 48" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 8h52M6 38h52" opacity=".55"/><path d="M6 16h52M6 24h52M6 32h52" opacity=".8"/></g><circle cx="11" cy="16" r="2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="11" cy="24" r="2" fill="currentColor"/><circle cx="11" cy="32" r="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 20h52" stroke="currentColor" stroke-width="2.4" opacity=".65"/></svg></span>
+          <span class="gh-way-num" aria-hidden="true">03</span>
+        </div>
+        <h4 class="gh-way-title">The List and the Left Out</h4>
+        <p class="gh-way-en" lang="zh-CN">金榜与落榜者</p>
+        <p class="gh-way-text">Place the Golden List beside the list of failures: who was remembered, and who rewrote history from outside the list?</p>
+        <a class="gh-way-cta" href="exhibition/#list">Read the names<span class="arrow" aria-hidden="true">→</span></a>
+      </li>
+        </ul>
+      </div>
+
+      <p class="gh-ai-note">KEJU SIMULATOR and the deep read were initiated and directed by Evan, with AI collaborators contributing research, writing, design and implementation. Every key claim is cited; historical images are public-domain or openly licensed, and the game’s scenes and illustrations are original artwork, not AI-fabricated historical documents. See About and Sources.</p>
+      <div class="gh-deep-actions">
+        <a class="btn btn--primary btn--lg" href="exhibition/">Enter the deep read: The Golden List in six chapters<span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="sources/">Sources &amp; method</a>
+        <a class="btn btn--ghost" href="about/">About this work</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="gh-final" aria-labelledby="final-title">
+    <div class="gh-final-bg" aria-hidden="true"></div>
+    <div class="wrap gh-final-inner">
+      <p class="kicker kicker--light"><span class="kicker-rule" aria-hidden="true"></span><span>One thousand candidates. One list.</span></p>
+      <h2 class="gh-final-title" id="final-title">One thousand enter. Where will you rank?</h2>
+      <p class="gh-final-text">Five to fifteen minutes. Draw an identity, enter the cell, hold out for nine days and six nights, then find your name on the list. What ended in 1905 was the shell, not the logic—every results day and admissions season asks the same questions again.</p>
+      <div class="gh-actions gh-actions--center">
+        <a class="btn btn--game" href="../play/?lang=en">Start the simulation<span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--film" href="../promo/" data-film-open aria-haspopup="dialog" aria-controls="film-layer"><span class="gh-play" aria-hidden="true"></span><span>Watch the opening</span><span class="gh-film-note">Opening trailer · skippable</span></a>
+      </div>
+      <ul class="gh-final-links">
+        <li><a href="exhibition/">The deep read: six chapters<span class="arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="../promo/">Full 54-second film<span class="arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="sources/">Sources &amp; method<span class="arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="about/">About this work<span class="arrow" aria-hidden="true">→</span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<dialog class="film-layer" id="film-layer" data-film-layer aria-labelledby="film-layer-title">
+  <div class="film-shell">
+    <header class="film-bar">
+      <p class="film-bar-title" id="film-layer-title"><span class="film-bar-dot" aria-hidden="true"></span>Opening film · KEJU SIMULATOR</p>
+      <button class="film-skip" type="button" data-film-close>Skip<span aria-hidden="true"> ✕</span></button>
+    </header>
+    <div class="film-stage" data-film-stage>
+      <video class="film-video" data-film-video
+        data-primary-src="../promo/assets/video/game-trailer.mp4"
+        data-fallback-src="../promo/assets/video/golden-list-promo.mp4"
+        poster="../assets/visual/game/landing-film-frame.svg"
+        preload="none" playsinline muted>
+        <source src="../promo/assets/video/golden-list-promo.mp4" type="video/mp4">
+        <p class="film-fallback">The film could not be loaded. You can go straight to the game. <a href="../play/?lang=en">Start the simulation →</a></p>
+      </video>
+      <button class="film-bigplay" type="button" data-film-playbig aria-label="Play the opening film" hidden>
+        <span class="film-bigplay-icon" aria-hidden="true"></span>
+      </button>
+      <div class="film-end" data-film-end hidden>
+        <div class="film-end-inner">
+          <p class="kicker kicker--light"><span class="kicker-rule" aria-hidden="true"></span><span>End of the opening</span></p>
+          <h2 class="film-end-title">Your turn to step in.</h2>
+          <p class="film-end-text">One thousand candidates. One list.</p>
+          <div class="film-end-actions">
+            <a class="btn btn--game" href="../play/?lang=en">Start the simulation<span class="arrow" aria-hidden="true">→</span></a>
+            <button class="btn btn--film" type="button" data-film-replay>Replay the opening</button>
+            <button class="btn btn--film" type="button" data-film-close>Back to the page</button>
+          </div>
+        </div>
+      </div>
+      <p class="film-error" data-film-error hidden>The film could not be loaded. You can go straight to the game. <a href="../play/?lang=en">Start the simulation →</a></p>
+    </div>
+    <div class="film-controls" data-film-controls>
+      <button class="film-ctrl film-ctrl--play" type="button" data-film-play aria-label="Play" data-label-play="Pause" data-label-pause="Play">
+        <span class="film-ctrl-icon film-ctrl-icon--play" aria-hidden="true"></span>
+      </button>
+      <input class="film-seek" type="range" min="0" max="1000" step="1" value="0" data-film-seek aria-label="Playback progress">
+      <p class="film-time"><span data-film-cur>0:00</span><span class="film-time-sep" aria-hidden="true">/</span><span data-film-dur>0:20</span></p>
+      <button class="film-ctrl film-ctrl--text" type="button" data-film-mute aria-label="Turn sound on" data-label-on="Turn sound off" data-label-off="Turn sound on">Turn sound on</button>
+      <p class="film-cc" title="Bilingual captions are burned into the picture"><span class="film-cc-icon" aria-hidden="true">CC</span><span>Captions: EN + 中文 burned in</span></p>
+    </div>
+    <p class="film-hint"><span class="film-hint-dot" aria-hidden="true"></span>Starts muted · turn sound on or skip at any time · press Esc to close</p>
+  </div>
+</dialog>
+<footer class="site-footer" role="contentinfo">
+  <div class="wrap footer-primary">
+    <nav class="footer-primary-nav" aria-label="Main navigation">
+      <a class="footer-primary-link footer-primary-link--cta" href="../play/?lang=en">Play<span class="arrow" aria-hidden="true">→</span></a>
+      <a class="footer-primary-link" href="./exhibition/">The Golden List in six chapters<span class="arrow" aria-hidden="true">→</span></a>
+      <a class="footer-primary-link" href="../promo/">Film<span class="arrow" aria-hidden="true">→</span></a>
+      <a class="footer-primary-link" href="./sources/">Sources<span class="arrow" aria-hidden="true">→</span></a>
+      <a class="footer-primary-link" href="./about/">About<span class="arrow" aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+  <div class="wrap footer-top">
+    <div class="footer-brand">
+      <a class="brand" href="./" aria-label="KEJU SIMULATOR — home">
+  <img class="brand-seal" src="../assets/visual/game/seal-keju.svg" alt="" width="40" height="40" aria-hidden="true">
+  <span class="brand-name"><span class="brand-zh" lang="zh-CN">科举模拟</span><span class="brand-en" lang="en">KEJU SIMULATOR</span></span>
+</a>
+      <p class="footer-tagline">One thousand candidates. One list.</p>
+      <p class="footer-byline">Curated &amp; directed by Evan · 2026</p>
+    </div>
+    <nav class="footer-cols" aria-label="Footer navigation">
+      <div class="footer-col">
+        <p class="footer-col-title">Play</p>
+        <ul><li><a href="../play/?lang=en">Play</a></li><li><a href="./#film">Watch the opening</a></li><li><a href="./#profiles">Four historical profiles</a></li><li><a href="../promo/">Full 54-second film</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">The deep read</p>
+        <ul><li><a href="./exhibition/">The Golden List in six chapters</a></li><li><a href="./exhibition/#gates">The Five Gates</a></li><li><a href="./exhibition/#paper">Reading a Vermilion Paper</a></li><li><a href="./exhibition/#list">The List and the Left Out</a></li><li><a href="./sources/">Sources &amp; method</a></li><li><a href="./about/">About this work</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">Archive &amp; statements</p>
+        <ul><li><a href="../promo/machine.html">2D experiment · Fairness Machine (archive)</a></li><li><a href="../promo/cell.html">2D micro-game · Nine Days in the Cell (archive)</a></li><li><a href="../promo/all.html">All pages · site index</a></li><li><a href="./sources/#method">Method &amp; definitions</a></li><li><a href="./sources/#image-credits">Image credits</a></li><li><a href="./sources/#ai-disclosure">AI disclosure</a></li><li><a href="./sources/#corrections">Citation &amp; corrections</a></li></ul>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap footer-mid">
+    <p class="footer-note">Reconstructions and illustrative material are labelled in the deep read and on Sources; estimates, game conventions and illustrations inside the game carry labels too. Full sources and image licences are on Sources.</p>
+    <p class="footer-ai">KEJU SIMULATOR and the deep read were initiated and directed by Evan, with AI collaborators contributing research, writing, design and implementation. Every key claim is cited; historical images are not AI-generated. <a href="./about/#ai-collaboration">AI collaboration &amp; sources statement</a></p>
+  </div>
+  <div class="wrap footer-base">
+    <p class="footer-rights">5–15 minutes a run · 4 historical profiles · 8+ endings · Golden List leaderboard</p>
+    <p class="footer-meta">Curated &amp; directed by Evan · 2026</p>
+  </div>
+</footer>
+<script defer src="../assets/scripts/app.js"></script>
+</body>
+</html>

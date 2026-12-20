@@ -1,0 +1,1735 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>科举模拟 / KEJU SIMULATOR — 开场预告 timeline (23.0s · 1920×1080 · 30fps)</title>
+<meta name="description" content="Source timeline for the 23-second KEJU SIMULATOR opening trailer: deterministic setTime(t) renderer, original game art, bilingual burned-in captions, original/derived sound design.">
+<style>
+/* =========================================================================
+   科举模拟 / KEJU SIMULATOR — opening trailer (23.0 s · 1920×1080 · 30 fps)
+   Deterministic: window.setTime(t) sets every pixel for time t (seconds).
+   No CSS transitions/animations, no Math.random, no time-dependent state.
+   Art: original game art (promo/assets/media/trailer/art/), typed UI overlays.
+   No AI-generated historical imagery is used anywhere in this film.
+   ========================================================================= */
+@font-face{font-family:'TrailerSerif';src:url('assets/media/trailer/fonts/noto-serif-trailer.woff') format('woff');font-weight:100 900;font-style:normal;font-display:block}
+@font-face{font-family:'Newsreader';src:url('assets/media/fonts/newsreader.woff') format('woff');font-weight:200 800;font-style:normal;font-display:block}
+@font-face{font-family:'Newsreader';src:url('assets/media/fonts/newsreader.woff') format('woff');font-weight:200 800;font-style:italic;font-display:block}
+@font-face{font-family:'PlexMono';src:url('assets/media/fonts/ibm-plex-mono.woff') format('woff');font-weight:400 600;font-style:normal;font-display:block}
+
+:root{
+  --bg:#0B0908;--bg2:#0E0C0A;--night-0:#101517;
+  --cream:#F8F2E3;--light:#F4EBD8;--light-2:#D9C9AE;--light-3:#B7A98F;--muted:#8F8169;
+  --red:#A63B2A;--red-deep:#7E2A20;--red-hi:#C7563C;--red-bright:#E0603F;
+  --gold:#D8AE6A;--gold-2:#B98A42;--candle:#F0B45E;--candle-hi:#FFDCA2;
+  --list:#EAD9A2;--list-2:#DFC983;--ink:#1A1713;--ink-soft:#3D3429;--ink-3:#5C4E3B;
+  --rain:#9FB3B6;--paper:#F8F2E3;--rule-w:rgba(244,235,216,.18);
+  --zh:'TrailerSerif','Noto Serif SC','Songti SC','STSong',serif;
+  --en:'Newsreader','Iowan Old Style',Baskerville,Georgia,serif;
+  --mono:'PlexMono',ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#050404;overflow:hidden;width:100%;height:100%}
+body{font-family:var(--zh);-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#050404}
+#film{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--light);user-select:none}
+img{display:block}
+em{font-style:italic}
+.mono{font-family:var(--mono)}
+.zh{font-family:var(--zh)}
+.scene{position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden}
+.sub{position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden}
+
+/* ---------- persistent overlays ---------- */
+#rainbg{position:absolute;inset:-140px 0 0 0;z-index:2;pointer-events:none;opacity:.14;background-image:
+  repeating-linear-gradient(101deg,transparent 0 27px,rgba(190,214,216,.34) 28px 29px,transparent 30px 64px),
+  repeating-linear-gradient(97deg,transparent 0 41px,rgba(190,214,216,.18) 42px 43px,transparent 44px 92px);
+  background-size:150px 340px,230px 520px}
+#frame{position:absolute;inset:24px;border:1px solid rgba(185,138,66,.34);z-index:30;pointer-events:none}
+#frame::before,#frame::after{content:"";position:absolute;width:18px;height:18px;border:1.5px solid var(--red-hi)}
+#frame::before{left:-1.5px;top:-1.5px;border-right:0;border-bottom:0}
+#frame::after{right:-1.5px;bottom:-1.5px;border-left:0;border-top:0}
+#grain{position:absolute;inset:0;z-index:33;pointer-events:none;background:url('assets/media/grain.png') repeat;background-size:384px 384px;opacity:.26;mix-blend-mode:overlay}
+#topbar{position:absolute;left:74px;right:74px;top:44px;height:34px;z-index:40;display:flex;align-items:center;justify-content:space-between;pointer-events:none;color:#F0E6D2}
+#topbar .tb-l{display:flex;align-items:center;gap:12px}
+#topbar .tb-seal{width:30px;height:30px;background:#B8452F;color:#F8F0DF;display:grid;place-items:center;font-family:var(--zh);font-weight:700;font-size:18px;border-radius:2px;box-shadow:inset 0 0 0 2px rgba(255,240,220,.32)}
+#topbar .tb-zh{font-family:var(--zh);font-weight:700;font-size:19px;letter-spacing:.2em}
+#topbar .tb-en{font-family:var(--mono);font-size:10px;letter-spacing:.26em;color:#B7A98F;margin-left:2px}
+#topbar .tb-r{display:flex;align-items:center;gap:16px}
+#topbar .tb-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;color:#C9A15A}
+#scene-label{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#D9C9AE}
+#caption{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:50;opacity:0;max-width:1660px;width:max-content;
+  background:#F8F2E3;border:1px solid rgba(26,23,19,.34);border-top:3px solid #A63B2A;
+  box-shadow:0 16px 42px rgba(8,6,4,.46),0 1px 0 rgba(255,255,255,.5) inset;
+  padding:12px 42px 14px;text-align:center;pointer-events:none}
+#caption .en{font-family:var(--en);font-weight:600;font-size:32px;line-height:1.22;color:#1A1713;letter-spacing:.004em}
+#caption .zh{font-family:var(--zh);font-weight:600;font-size:24px;line-height:1.36;color:#3D3429;letter-spacing:.07em;margin-top:5px}
+#progress{position:absolute;left:0;bottom:0;height:3px;width:100%;z-index:60;background:rgba(185,138,66,.2)}
+#progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#B98A42,#C7563C)}
+#fade{position:absolute;inset:0;z-index:70;background:#050404;pointer-events:none;opacity:1}
+
+/* ---------- shared pieces ---------- */
+.kick{display:flex;align-items:center;gap:13px;font-family:var(--mono);font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:#D8AE6A}
+.kick i{display:block;width:34px;height:1px;background:var(--red-hi)}
+.kick b{font-family:var(--zh);font-weight:600;font-size:16px;letter-spacing:.2em;color:#EADFC8;text-transform:none}
+.seal{display:grid;place-items:center;background:var(--red);color:#F8F0DF;font-family:var(--zh);font-weight:700;border-radius:3px;
+  box-shadow:inset 0 0 0 2.5px rgba(255,240,220,.34),0 0 0 2px var(--red),0 0 0 4px rgba(166,59,42,.26),0 14px 30px rgba(60,18,12,.42);transform-origin:center}
+.tagpill{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#EADFC8;border:1px solid rgba(216,174,106,.42);background:rgba(16,13,10,.62);padding:6px 11px}
+.tagpill b{font-family:var(--zh);font-weight:600;font-size:15px;letter-spacing:.1em;color:var(--candle-hi);text-transform:none}
+.red-dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:#E0603F;box-shadow:0 0 0 3px rgba(224,96,63,.28),0 0 14px rgba(224,96,63,.9)}
+
+/* ============================================================ S1 · BRAND */
+#s1{background:radial-gradient(1000px 760px at 74% 48%,rgba(240,180,94,.16),transparent 68%),linear-gradient(180deg,#0C0A09 0%,#0A0807 62%,#070605 100%)}
+#s1-art{position:absolute;left:1048px;top:26px;width:832px;height:924px;opacity:0;filter:drop-shadow(0 34px 70px rgba(0,0,0,.72))}
+#s1-art img{width:100%;height:100%}
+#s1-art::after{content:"";position:absolute;inset:-2px;background:linear-gradient(90deg,rgba(10,8,7,.92) 0%,rgba(10,8,7,.34) 14%,transparent 30%),linear-gradient(180deg,rgba(10,8,7,.72) 0%,transparent 14%,transparent 84%,rgba(7,6,5,.94) 100%);pointer-events:none}
+#s1-glow{position:absolute;left:760px;top:120px;width:900px;height:840px;background:radial-gradient(closest-side,rgba(240,180,94,.22),transparent 72%);pointer-events:none}
+.s1-left{position:absolute;left:104px;top:128px;width:830px;z-index:6}
+#s1-kicker{opacity:0}
+#s1-title{display:flex;gap:0;margin-top:34px;font-family:var(--zh);font-weight:900;font-size:168px;line-height:.98;letter-spacing:.05em;color:var(--light);white-space:nowrap}
+#s1-title span{display:inline-block;opacity:0;will-change:transform}
+#s1-seal{position:absolute;left:722px;top:40px;width:92px;height:92px;font-size:52px;opacity:0}
+#s1-en{margin-top:22px;font-family:var(--en);font-weight:500;font-size:45px;letter-spacing:.19em;color:var(--gold);opacity:0;white-space:nowrap}
+#s1-rule{height:1px;background:linear-gradient(90deg,rgba(216,174,106,.7),rgba(216,174,106,0));margin:34px 0 26px;transform-origin:0 50%;transform:scaleX(0)}
+#s1-slogan{font-family:var(--zh);font-weight:700;font-size:46px;letter-spacing:.09em;color:#F4EBD8;opacity:0;white-space:nowrap}
+#s1-slogan-en{margin-top:10px;font-family:var(--en);font-style:italic;font-size:29px;letter-spacing:.02em;color:var(--candle);opacity:0;white-space:nowrap}
+#s1-meta{margin-top:44px;font-family:var(--mono);font-size:13px;letter-spacing:.16em;color:#B7A98F;opacity:0}
+#s1-meta b{color:#EADFC8;font-weight:400}
+#s1-meta .sep{color:#6C5E4C;margin:0 8px}
+#s1-note{margin-top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:#8F8169;opacity:0}
+
+/* ============================================================ S2 · THE DRAW */
+#s2{background:radial-gradient(1100px 760px at 46% 52%,rgba(240,180,94,.09),transparent 70%),linear-gradient(180deg,#0B0908,#0A0807 60%,#070605)}
+#cv-dots{position:absolute;left:140px;top:190px;width:1640px;height:690px;z-index:3}
+#s2-shade{position:absolute;inset:0;z-index:4;background:linear-gradient(180deg,rgba(8,7,6,.94) 0%,rgba(8,7,6,.72) 16%,rgba(8,7,6,.12) 36%,rgba(8,7,6,0) 52%,rgba(8,7,6,.32) 78%,rgba(8,7,6,.92) 100%);pointer-events:none}
+.s2-left{position:absolute;left:100px;top:96px;width:1000px;z-index:8}
+#s2-kicker{opacity:0}
+#s2-count-wrap{margin-top:24px;display:flex;align-items:flex-end;gap:22px;opacity:0}
+#s2-count{font-family:var(--en);font-weight:600;font-size:184px;line-height:.84;letter-spacing:-.02em;color:var(--light);font-variant-numeric:tabular-nums;text-shadow:0 8px 40px rgba(0,0,0,.6)}
+#s2-count-label{padding-bottom:14px;white-space:nowrap;flex:none}
+#s2-count-label .zh{display:block;font-family:var(--zh);font-weight:700;font-size:32px;letter-spacing:.12em;color:#EADFC8}
+#s2-count-label .en{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:#C9A15A;margin-top:7px;text-transform:uppercase;white-space:nowrap}
+#s2-you{position:absolute;left:736px;top:580px;z-index:9;opacity:0;background:rgba(12,10,8,.82);border:1px solid rgba(224,96,63,.5);padding:9px 13px 10px;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+#s2-you .l1{display:flex;align-items:center;gap:8px;font-family:var(--zh);font-weight:700;font-size:23px;letter-spacing:.08em;color:#F4EBD8;white-space:nowrap}
+#s2-you .l2{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#C9A15A;margin-top:4px}
+#s2-cardA,#s2-cardB{position:absolute;left:100px;width:630px;z-index:10;opacity:0;background:linear-gradient(160deg,#F7EFDD 0%,#F0E4CB 62%,#E9D9B9 100%);color:var(--ink);border:1px solid rgba(26,23,19,.34);box-shadow:0 24px 54px rgba(0,0,0,.56);padding:22px 28px 22px 30px}
+#s2-cardA{top:168px;height:208px;border-left:4px solid var(--red)}
+#s2-cardB{top:406px;height:196px;border-left:4px solid var(--gold-2)}
+#s2-cardA .ck,#s2-cardB .ck{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--red-deep);text-transform:uppercase}
+#s2-cardA .ck em,#s2-cardB .ck em{font-style:normal;color:#7A6952;letter-spacing:.14em}
+#s2-cardA .big{font-family:var(--zh);font-weight:900;font-size:62px;line-height:1.08;letter-spacing:.05em;margin-top:12px;color:#1A1713;white-space:nowrap}
+#s2-cardA .sub,#s2-cardB .sub{font-family:var(--en);font-style:italic;font-size:25px;color:var(--red-deep);margin-top:2px}
+#s2-cardB .big{font-family:var(--zh);font-weight:900;font-size:58px;line-height:1.08;letter-spacing:.1em;margin-top:12px;color:#1A1713;white-space:nowrap}
+#s2-cardB .sub{color:#7A5A22}
+#s2-cardA .foot,#s2-cardB .foot{display:flex;align-items:center;gap:12px;margin-top:14px;font-family:var(--zh);font-size:16px;color:#4A3D2C;letter-spacing:.03em}
+#s2-cardA .foot b,#s2-cardB .foot b{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.12em;color:#7A6952}
+#s2-cardA .stamp,#s2-cardB .stamp{position:absolute;right:24px;top:20px;width:58px;height:58px;font-size:32px;opacity:0}
+#s2-mapcard{position:absolute;left:920px;top:118px;width:892px;height:652px;z-index:10;opacity:0;background:#F3EAD6;border:1px solid rgba(26,23,19,.38);box-shadow:0 28px 64px rgba(0,0,0,.62);overflow:hidden}
+#s2-mapimg{position:absolute;left:0;top:0;width:890px;height:593px;transform-origin:64% 58%}
+#s2-pin{position:absolute;left:64%;top:344px;z-index:4;transform:translate(-50%,-50%)}
+#s2-pin i{display:block;width:22px;height:22px;border-radius:50%;background:rgba(224,96,63,.95);box-shadow:0 0 0 4px rgba(224,96,63,.3),0 0 22px rgba(224,96,63,.9)}
+#s2-pin b{position:absolute;right:26px;top:0;white-space:nowrap;font-family:var(--zh);font-weight:700;font-size:17px;letter-spacing:.08em;color:#7E2A20;background:rgba(248,242,227,.96);border:1px solid rgba(166,59,42,.55);padding:4px 10px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+#s2-maprib{position:absolute;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#EFE3CB;border-top:1px solid rgba(26,23,19,.22);font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:#5C4E3B;text-transform:uppercase}
+#s2-maprib b{font-family:var(--zh);font-weight:600;font-size:14px;letter-spacing:.08em;color:#7E2A20;text-transform:none}
+#s2-startline{position:absolute;left:100px;top:640px;z-index:11;opacity:0;display:flex;align-items:center;gap:16px}
+#s2-startline .bar{width:4px;height:66px;background:var(--red-hi)}
+#s2-startline .zh{font-family:var(--zh);font-weight:700;font-size:36px;letter-spacing:.1em;color:#F4EBD8;display:block;white-space:nowrap}
+#s2-startline .en{font-family:var(--en);font-style:italic;font-size:23px;color:var(--candle);display:block;margin-top:3px;white-space:nowrap}
+
+/* ============================================================ S3 · NINE DAYS */
+#s3{background:#080808}
+.cellimg{position:absolute;left:0;top:-100px;width:1920px;height:1280px;object-fit:cover}
+.cellscrim{position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(7,8,8,.9) 0%,rgba(7,8,8,.44) 18%,rgba(7,8,8,0) 40%,rgba(7,8,8,.06) 58%,rgba(7,8,8,.82) 88%,rgba(7,8,8,.97) 100%),
+  linear-gradient(90deg,rgba(7,8,8,.86) 0%,rgba(7,8,8,.6) 24%,rgba(7,8,8,.06) 52%,rgba(7,8,8,.12) 72%,rgba(7,8,8,.82) 100%)}
+.s3-left{position:absolute;left:100px;top:96px;width:520px;z-index:6}
+.s3-kick{opacity:1}
+.s3-day{display:flex;align-items:baseline;gap:18px;margin-top:24px;font-family:var(--zh);font-weight:900;font-size:152px;line-height:.9;letter-spacing:.04em;color:#F8F2E3;text-shadow:0 10px 44px rgba(0,0,0,.62);white-space:nowrap}
+.s3-day .en{font-family:var(--en);font-weight:500;font-size:34px;letter-spacing:.2em;color:var(--candle);text-shadow:0 4px 20px rgba(0,0,0,.7)}
+.s3-daytitle{margin-top:22px;font-family:var(--zh);font-weight:700;font-size:32px;letter-spacing:.1em;color:#F4EBD8;text-shadow:0 4px 18px rgba(0,0,0,.8);white-space:nowrap}
+.s3-dayen{margin-top:5px;font-family:var(--en);font-style:italic;font-size:23px;color:#E8C98F;text-shadow:0 4px 16px rgba(0,0,0,.8)}
+.s3-tags{display:flex;gap:8px;margin-top:14px}
+.s3-hud{margin-top:24px;width:372px;background:rgba(10,9,8,.66);border:1px solid rgba(244,235,216,.18);border-left:3px solid var(--candle);padding:13px 16px 14px;box-shadow:0 14px 34px rgba(0,0,0,.42)}
+.hrow{display:flex;align-items:center;gap:10px;height:32px}
+.hrow .hk{width:52px;font-family:var(--zh);font-weight:600;font-size:16px;letter-spacing:.06em;color:#EADFC8}
+.hrow .hbar{position:relative;flex:1;height:7px;background:rgba(244,235,216,.16);border-radius:1px;overflow:visible}
+.hrow .hbar i{display:block;height:100%;background:linear-gradient(90deg,#B98A42,#F0B45E);border-radius:1px}
+.hrow .hbar .tick{position:absolute;top:-4px;bottom:-4px;width:1px;background:rgba(224,96,63,.9);left:60%}
+.hrow .hbar .tick::after{content:"60";position:absolute;left:4px;top:-12px;font-family:var(--mono);font-size:8.5px;color:#E08A70;letter-spacing:0}
+.hrow .hv{width:46px;text-align:right;font-family:var(--mono);font-size:15px;color:#F4EBD8}
+.hrow .hv small{font-size:10px;color:#B7A98F;margin-left:2px}
+.s3-note{margin-top:12px;font-family:var(--zh);font-size:15px;line-height:1.55;letter-spacing:.03em;color:#D9C9AE;text-shadow:0 3px 12px rgba(0,0,0,.8)}
+.s3-note em{display:block;font-family:var(--en);font-size:14px;color:#B7A98F;margin-top:1px}
+
+/* event / action cards */
+.ecard{position:absolute;right:90px;top:252px;width:498px;z-index:8;background:rgba(13,11,9,.9);border:1px solid rgba(216,174,106,.38);border-top:3px solid var(--red-hi);box-shadow:0 26px 60px rgba(0,0,0,.62);padding:20px 24px 22px}
+.ec-head{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#C9A15A}
+.ec-head .tag{color:#E08A70;border:1px solid rgba(224,138,112,.42);padding:3px 7px;letter-spacing:.14em}
+.ec-title{margin-top:10px;font-family:var(--zh);font-weight:800;font-size:40px;letter-spacing:.08em;color:#F8F2E3;line-height:1.12}
+.ec-title em{display:block;font-family:var(--en);font-weight:400;font-size:21px;letter-spacing:.02em;color:#D8AE6A;margin-top:2px}
+.ec-text{margin-top:9px;font-family:var(--zh);font-size:18px;line-height:1.55;letter-spacing:.03em;color:#D9C9AE}
+.ec-opt{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:9px;padding:10px 13px;border:1px solid rgba(244,235,216,.18);background:rgba(244,235,216,.04)}
+.ec-opt b{font-family:var(--zh);font-weight:700;font-size:21px;letter-spacing:.08em;color:#F4EBD8;white-space:nowrap}
+.ec-opt span{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:#B7A98F;text-align:right;white-space:nowrap}
+.ec-opt.sel{border-color:rgba(240,180,94,.78);background:linear-gradient(90deg,rgba(240,180,94,.17),rgba(240,180,94,.05));box-shadow:inset 3px 0 0 var(--candle)}
+.ec-opt.sel b{color:var(--candle-hi)}
+.ec-opt.sel span{color:#EADFC8}
+.ec-opt .ok{font-family:var(--zh);font-size:13px;color:#1A1713;background:var(--candle);padding:2px 7px;letter-spacing:.08em;white-space:nowrap}
+.ec-bar{position:relative;height:8px;margin-top:13px;background:rgba(244,235,216,.12);overflow:hidden}
+.ec-bar i{display:block;height:100%;background:linear-gradient(90deg,#C9833B,#F0B45E)}
+.ec-barlab{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#B7A98F;margin-top:6px;text-transform:uppercase}
+.s3-pop{position:absolute;z-index:12;font-family:var(--mono);font-size:20px;letter-spacing:.04em;color:var(--candle-hi);background:rgba(13,11,9,.86);border:1px solid rgba(240,180,94,.55);padding:7px 12px;box-shadow:0 10px 24px rgba(0,0,0,.5);opacity:0;white-space:nowrap}
+.s3-pop b{font-family:var(--zh);font-weight:700;font-size:19px;letter-spacing:.06em}
+
+/* S3 · write panel */
+#s3w-panel{position:absolute;right:84px;top:200px;width:560px;height:628px;z-index:8;background:linear-gradient(160deg,#F6EEDC 0%,#EFE2C8 60%,#E7D6B2 100%);border:1px solid rgba(26,23,19,.4);box-shadow:0 28px 66px rgba(0,0,0,.66);color:var(--ink);padding:20px 24px 18px}
+#s3w-panel .ph{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:#7E2A20;text-transform:uppercase;border-bottom:1px solid rgba(126,42,32,.3);padding-bottom:9px}
+#s3w-panel .ph b{font-family:var(--zh);font-weight:600;font-size:13px;letter-spacing:.08em;color:#5C4E3B}
+#s3w-prompt{margin-top:10px;font-family:var(--zh);font-weight:700;font-size:22px;letter-spacing:.06em;color:#2A231A}
+#s3w-prompt small{display:block;font-family:var(--mono);font-weight:400;font-size:9.5px;letter-spacing:.14em;color:#7A6952;margin-bottom:3px}
+#s3w-paper{position:relative;margin-top:10px;height:400px;background:#FBF4E4;border:1px solid rgba(166,59,42,.42);box-shadow:inset 0 0 0 1px rgba(166,59,42,.14),0 8px 20px rgba(73,41,20,.16);overflow:hidden;
+  background-image:repeating-linear-gradient(90deg,transparent 0 63px,rgba(166,59,42,.42) 63px 64.4px);background-position:13px 0}
+#s3w-cols{position:absolute;right:18px;top:16px;display:flex;flex-direction:row-reverse;gap:0}
+.wcol{display:flex;flex-direction:column;align-items:center;width:64px;gap:2px}
+.wchar{font-family:var(--zh);font-weight:600;font-size:36px;line-height:1;color:#211B14;height:40px;display:flex;align-items:center;justify-content:center;opacity:0;text-shadow:0 0 0 transparent}
+.wchar.cur{color:#7E2A20}
+#s3w-brush{position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:rgba(26,23,19,.9);box-shadow:0 0 0 3px rgba(26,23,19,.18),0 0 12px rgba(126,42,32,.6);opacity:0;z-index:3}
+#s3w-ok{position:absolute;right:22px;bottom:16px;font-family:var(--zh);font-weight:700;font-size:19px;color:#7E2A20;border:2px solid rgba(166,59,42,.8);padding:4px 10px;transform:rotate(-4deg);opacity:0;background:rgba(251,244,228,.82)}
+#s3w-barwrap{margin-top:14px}
+#s3w-barlab{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#5C4E3B;text-transform:uppercase;margin-bottom:6px}
+#s3w-barlab b{font-family:var(--zh);font-weight:600;font-size:13px;letter-spacing:.08em;color:#2A231A}
+#s3w-track{position:relative;height:34px;background:#2A231A;border:1px solid rgba(26,23,19,.5);overflow:hidden}
+#s3w-zone{position:absolute;left:64%;width:18%;top:0;bottom:0;background:linear-gradient(180deg,rgba(240,180,94,.92),rgba(201,131,59,.92));border-left:2px solid #F0B45E;border-right:2px solid #F0B45E}
+#s3w-zone span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--zh);font-weight:700;font-size:15px;color:#1A1713;letter-spacing:.1em}
+#s3w-marker{position:absolute;left:0;top:-2px;width:6px;height:38px;background:#F8F2E3;box-shadow:0 0 12px rgba(255,220,162,.9);z-index:3}
+#s3w-pop{position:absolute;right:636px;top:708px;z-index:12;font-family:var(--mono);font-size:17px;letter-spacing:.03em;color:#FFE7BC;background:rgba(13,11,9,.9);border:1px solid rgba(240,180,94,.7);padding:8px 13px;box-shadow:0 12px 26px rgba(0,0,0,.6);opacity:0;white-space:nowrap}
+#s3w-pop b{font-family:var(--zh);font-weight:700;font-size:18px;letter-spacing:.06em}
+
+/* S3 · rain + patrol fx */
+#s3e-rain{position:absolute;inset:-20px 0 0 0;z-index:4;pointer-events:none;opacity:.58;background-image:
+  repeating-linear-gradient(100deg,transparent 0 56px,rgba(200,222,224,.34) 57px 58px,transparent 59px 132px),
+  repeating-linear-gradient(96deg,transparent 0 94px,rgba(200,222,224,.2) 95px 96px,transparent 97px 214px);
+  background-size:260px 430px,430px 640px}
+#s3e-flash{position:absolute;inset:0;z-index:5;background:radial-gradient(900px 700px at 62% 22%,rgba(206,226,230,.9),rgba(160,190,196,.32) 55%,transparent 78%);opacity:0;pointer-events:none}
+#s3d-light{position:absolute;top:0;bottom:0;width:560px;left:0;z-index:4;pointer-events:none;background:radial-gradient(closest-side,rgba(255,214,150,.34),rgba(255,200,120,.12) 55%,transparent 76%)}
+#s3d-head{position:absolute;left:0;top:0;z-index:5;opacity:0;pointer-events:none}
+
+/* S3 · 九日 grid */
+#s3f{background:radial-gradient(1000px 700px at 50% 34%,rgba(240,180,94,.12),transparent 70%),linear-gradient(180deg,#0C0A09,#0A0807 60%,#070605)}
+.s3f-kick{position:absolute;left:96px;top:98px;z-index:6}
+.s3f-title{position:absolute;left:96px;top:134px;z-index:6;font-family:var(--zh);font-weight:900;font-size:92px;line-height:1.06;letter-spacing:.06em;color:#F8F2E3;white-space:nowrap}
+.s3f-en{position:absolute;left:100px;top:252px;z-index:6;font-family:var(--en);font-style:italic;font-size:29px;color:var(--candle);letter-spacing:.02em}
+#s3f-grid{position:absolute;left:96px;top:330px;width:1180px;z-index:6}
+.s3f-row{display:flex;align-items:center;gap:16px;height:108px;margin-bottom:10px}
+.s3f-rowlab{width:196px;flex:none}
+.s3f-rowlab b{display:block;font-family:var(--zh);font-weight:700;font-size:26px;letter-spacing:.1em;color:#F4EBD8}
+.s3f-rowlab span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:#B7A98F;margin-top:3px}
+.dtile{position:relative;width:236px;height:96px;flex:none;background:rgba(16,13,10,.86);border:1px solid rgba(216,174,106,.34);padding:11px 14px 10px;opacity:0;box-shadow:0 12px 30px rgba(0,0,0,.42)}
+.dtile .dn{display:flex;align-items:baseline;justify-content:space-between}
+.dtile .dn b{font-family:var(--mono);font-weight:500;font-size:22px;letter-spacing:.04em;color:var(--candle)}
+.dtile .dn span{font-family:var(--zh);font-weight:600;font-size:16px;letter-spacing:.08em;color:#EADFC8}
+.dtile .dd{margin-top:5px;font-family:var(--zh);font-size:14px;letter-spacing:.06em;color:#D9C9AE}
+.dtile .dm{display:flex;align-items:center;gap:7px;margin-top:7px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:#B7A98F;text-transform:uppercase}
+.dtile .dm .d1{display:inline-block;width:8px;height:8px;border-radius:50%;background:#F0B45E;box-shadow:0 0 7px rgba(240,180,94,.7)}
+.dtile .dm .d2{display:inline-block;width:8px;height:8px;border-radius:50%;background:#9FB3B6;box-shadow:0 0 7px rgba(159,179,182,.5)}
+.dtile .dm .wx{font-family:var(--zh);font-size:11px;letter-spacing:.06em;color:#E08A70;border:1px solid rgba(224,138,112,.48);padding:1px 6px;margin-left:auto;text-transform:none}
+.dtile.wet{border-color:rgba(159,179,182,.6);background:rgba(16,24,26,.9)}
+.dtile.cold{border-color:rgba(159,179,182,.42)}
+.dtile.hot{border-color:rgba(224,138,112,.5)}
+#s3f-sum{position:absolute;left:1312px;top:330px;width:500px;z-index:6;opacity:0;background:rgba(13,11,9,.88);border:1px solid rgba(216,174,106,.36);border-top:3px solid var(--candle);padding:20px 24px 20px;box-shadow:0 22px 52px rgba(0,0,0,.56)}
+#s3f-sum .sh{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:#C9A15A;text-transform:uppercase}
+#s3f-sum .sline{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-bottom:10px;border-bottom:1px dashed rgba(244,235,216,.16);font-family:var(--zh);font-size:19px;letter-spacing:.06em;color:#EADFC8}
+#s3f-sum .sline b{font-family:var(--mono);font-weight:400;font-size:15px;color:#F8F2E3}
+#s3f-sum .sline .ok{color:var(--candle);font-family:var(--zh);font-weight:700}
+#s3f-sum .flow{margin-top:16px;display:flex;align-items:center;gap:9px;font-family:var(--zh);font-weight:700;font-size:24px;letter-spacing:.08em;color:#F8F2E3}
+#s3f-sum .flow i{font-family:var(--mono);font-style:normal;color:var(--red-hi);font-size:18px}
+#s3f-sum .flow em{font-family:var(--en);font-size:19px;color:var(--candle);font-weight:400}
+#s3f-foot{position:absolute;left:96px;top:880px;z-index:6;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:#8F8169;text-transform:uppercase}
+#s3f-foot b{font-family:var(--zh);font-weight:500;font-size:13px;letter-spacing:.06em;color:#B7A98F;text-transform:none}
+
+/* S3 · persistent day track */
+#s3-track{position:absolute;right:88px;top:96px;width:480px;z-index:9;opacity:0}
+#s3-track .trh{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:#C9A15A;text-transform:uppercase}
+#s3-track .trh b{font-family:var(--zh);font-weight:600;font-size:13px;letter-spacing:.1em;color:#EADFC8;text-transform:none}
+.tr-groups{display:flex;gap:18px;margin-top:9px}
+.trg{display:flex;flex-direction:column;gap:5px}
+.trg .glab{font-family:var(--zh);font-weight:600;font-size:11.5px;letter-spacing:.12em;color:#D9C9AE;text-align:center}
+.trg .pips{display:flex;gap:8px}
+.trp{display:flex;flex-direction:column;align-items:center;gap:3px}
+.trp i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid rgba(244,235,216,.3);font-family:var(--mono);font-style:normal;font-size:12px;color:#B7A98F;background:rgba(12,10,8,.58);transition:none}
+.trp b{font-family:var(--zh);font-weight:500;font-size:9.5px;letter-spacing:.04em;color:#8F8169}
+.trp.is-done i{border-color:rgba(240,180,94,.55);background:rgba(240,180,94,.2);color:#F0B45E}
+.trp.is-on i{border-color:#F0B45E;background:#F0B45E;color:#1A1713;box-shadow:0 0 18px rgba(240,180,94,.72)}
+.trp.is-on b{color:#FFDCA2}
+
+/* ============================================================ S4 · THE LIST */
+#s4{background:radial-gradient(1100px 760px at 68% 48%,rgba(234,217,162,.16),transparent 66%),linear-gradient(180deg,#0C0A09,#0A0807 60%,#070605)}
+#s4-plaque{position:absolute;left:100px;top:130px;width:88px;height:246px;z-index:8;background:linear-gradient(180deg,#B8452F,#9C3425);color:#F8F0DF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:inset 0 0 0 2px rgba(255,240,220,.3),0 16px 34px rgba(0,0,0,.55);opacity:0}
+#s4-plaque .v{writing-mode:vertical-rl;font-family:var(--zh);font-weight:900;font-size:46px;letter-spacing:.14em;line-height:1.05}
+#s4-plaque .e{font-family:var(--mono);font-size:8.5px;letter-spacing:.22em;color:rgba(248,240,223,.82)}
+#s4-kick{position:absolute;left:218px;top:134px;z-index:8;opacity:0}
+#s4-title{position:absolute;left:214px;top:168px;z-index:8;font-family:var(--zh);font-weight:900;font-size:140px;line-height:.96;letter-spacing:.06em;color:#F8F2E3;opacity:0;text-shadow:0 10px 44px rgba(0,0,0,.6)}
+#s4-sub{position:absolute;left:220px;top:326px;z-index:8;opacity:0}
+#s4-sub .zh{display:block;font-family:var(--zh);font-weight:700;font-size:33px;letter-spacing:.1em;color:#EADFC8}
+#s4-sub .en{display:block;font-family:var(--en);font-style:italic;font-size:24px;color:var(--candle);margin-top:1px}
+#s4-sub2{position:absolute;left:222px;top:406px;z-index:8;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#B7A98F;opacity:0;text-transform:uppercase}
+#s4-sub2 b{font-family:var(--zh);font-weight:500;font-size:13px;letter-spacing:.06em;color:#EADFC8;text-transform:none}
+#s4-search{position:absolute;left:100px;top:474px;width:540px;height:62px;z-index:9;display:flex;align-items:center;background:rgba(12,10,8,.86);border:1px solid rgba(216,174,106,.44);opacity:0;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+#s4-search .sl{font-family:var(--zh);font-weight:600;font-size:15px;letter-spacing:.1em;color:#C9A15A;padding:0 14px;border-right:1px solid rgba(216,174,106,.3);white-space:nowrap}
+#s4-search .si{flex:1;padding:0 14px;font-family:var(--zh);font-weight:700;font-size:25px;letter-spacing:.12em;color:#F8F2E3;display:flex;align-items:center;gap:2px;min-height:30px}
+#s4-search .si i{display:inline-block;width:2px;height:26px;background:var(--candle);margin-left:2px;opacity:0}
+#s4-search .sb{font-family:var(--zh);font-weight:700;font-size:16px;letter-spacing:.08em;color:#1A1713;background:var(--candle);padding:11px 16px;margin-right:7px}
+#s4-found{position:absolute;left:100px;top:556px;width:540px;height:210px;z-index:10;opacity:0;background:linear-gradient(160deg,#F7EFDD,#EFE3CA 62%,#E8D8B6);color:var(--ink);border:1px solid rgba(26,23,19,.36);border-left:4px solid var(--red-hi);box-shadow:0 26px 58px rgba(0,0,0,.6);padding:18px 22px 16px 24px}
+#s4-found .fh{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:#7E2A20;text-transform:uppercase}
+#s4-found .fh span{color:#7A6952}
+#s4-found .fn{margin-top:6px;font-family:var(--zh);font-weight:900;font-size:58px;line-height:1.05;letter-spacing:.1em;color:#1A1713;white-space:nowrap}
+#s4-found .fm{margin-top:2px;font-family:var(--zh);font-size:18px;letter-spacing:.06em;color:#4A3D2C}
+#s4-found .fm b{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.1em;color:#7A6952;margin-left:8px}
+#s4-found .fs{position:absolute;right:24px;top:58px;width:76px;height:76px;font-size:25px;line-height:1.12;text-align:center;letter-spacing:.06em;opacity:0}
+#s4-found .fs span{display:block;font-family:var(--zh);font-weight:700}
+#s4-found .fc{position:absolute;left:24px;bottom:16px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:#5C4E3B}
+#s4-found .fc b{font-family:var(--zh);font-weight:600;font-size:14px;letter-spacing:.06em;color:#7E2A20}
+#s4-foot{position:absolute;left:100px;top:796px;width:560px;z-index:9;font-family:var(--zh);font-size:13px;line-height:1.6;letter-spacing:.03em;color:#A9997E;opacity:0}
+#s4-foot em{display:block;font-family:var(--en);font-size:13.5px;color:#8F8169}
+#s4-scrollwrap{position:absolute;left:688px;top:82px;width:1146px;height:834px;z-index:7;opacity:0;filter:drop-shadow(0 30px 60px rgba(0,0,0,.66))}
+#s4-scroll{position:absolute;left:0;top:22px;width:1146px;height:790px;background:linear-gradient(120deg,#F0E2B6 0%,#EAD9A2 46%,#E3CE8F 100%);color:var(--ink);border:1px solid rgba(74,52,24,.65);box-shadow:inset 0 0 0 1px rgba(255,246,220,.6),inset 0 0 70px rgba(120,86,34,.16);overflow:hidden}
+#s4-scroll::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 113px,rgba(120,86,34,.12) 113px 114px);pointer-events:none}
+.roller{position:absolute;left:-14px;width:1174px;height:26px;background:linear-gradient(180deg,#6B5236 0%,#3A2C1B 48%,#5A452B 100%);border-radius:13px;box-shadow:0 8px 18px rgba(0,0,0,.5)}
+.roller.top{top:0}
+.roller.bot{bottom:10px}
+.roller::before,.roller::after{content:"";position:absolute;top:-7px;width:26px;height:40px;background:linear-gradient(180deg,#8A6C44,#4A3722);border-radius:6px}
+.roller::before{left:-12px}
+.roller::after{right:-12px}
+#s4-shead{position:absolute;left:0;right:0;top:34px;height:106px;padding:0 34px;display:flex;align-items:center;gap:20px;border-bottom:1px solid rgba(120,86,34,.34)}
+#s4-shead .gseal{width:60px;height:96px;background:linear-gradient(180deg,#B8452F,#9C3425);color:#F8F0DF;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;box-shadow:inset 0 0 0 2px rgba(255,240,220,.3);flex:none}
+#s4-shead .gseal b{font-family:var(--zh);font-weight:900;font-size:34px;line-height:1;letter-spacing:0}
+#s4-shead .gseal span{font-family:var(--mono);font-size:7px;letter-spacing:.16em;opacity:.84}
+#s4-shead .st{flex:1;min-width:0}
+#s4-shead .st .t1{font-family:var(--zh);font-weight:800;font-size:42px;line-height:1.1;letter-spacing:.08em;color:#1A1713;white-space:nowrap}
+#s4-shead .st .t1 em{font-family:var(--en);font-weight:500;font-size:27px;letter-spacing:.01em;color:#5C4E3B;margin-left:12px}
+#s4-shead .st .t2{font-family:var(--zh);font-weight:500;font-size:14px;letter-spacing:.06em;color:#4A3D2C;margin-top:4px}
+#s4-shead .t3{text-align:right;font-family:var(--mono);font-size:9.5px;line-height:1.7;letter-spacing:.1em;color:#5C4E3B;text-transform:uppercase;flex:none}
+#s4-shead .t3 b{display:block;font-family:var(--zh);font-weight:600;font-size:15px;letter-spacing:.06em;color:#7E2A20;text-transform:none}
+#s4-listbody{position:absolute;left:22px;right:22px;top:148px;height:566px}
+#s4-names{position:absolute;inset:0}
+.ncell{position:absolute;padding:4px 8px 3px 10px;opacity:0}
+.ncell .nr{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:#A63B2A;display:inline-block;width:26px}
+.ncell .nn{font-family:var(--zh);font-weight:700;font-size:25px;letter-spacing:.1em;color:#1A1713;line-height:1.08;white-space:nowrap}
+.ncell .np{font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:#7A6952;margin-top:1px;padding-left:26px}
+#s4-hl{position:absolute;left:0;top:0;width:19%;height:9%;border:2px solid #A63B2A;background:rgba(166,59,42,.12);box-shadow:0 0 0 3px rgba(166,59,42,.14),0 8px 22px rgba(120,40,28,.24);opacity:0;z-index:4;pointer-events:none}
+#s4-ring{position:absolute;left:0;top:0;width:19%;height:9%;z-index:5;opacity:0;pointer-events:none}
+#s4-ring::before{content:"";position:absolute;inset:6% 8%;border:3px solid rgba(166,59,42,.9);border-radius:50% 48% 52% 50%/54% 50% 50% 46%;transform:rotate(-2deg)}
+#s4-sfoot{position:absolute;left:34px;right:34px;bottom:28px;display:flex;justify-content:space-between;align-items:flex-end;font-family:var(--mono);font-size:9px;line-height:1.6;letter-spacing:.1em;color:#6B5A40;text-transform:uppercase}
+#s4-sfoot b{font-family:var(--zh);font-weight:500;font-size:12px;letter-spacing:.04em;color:#4A3D2C;text-transform:none}
+#s4-scrim{position:absolute;inset:0;z-index:14;background:linear-gradient(90deg,rgba(8,7,6,.988) 0%,rgba(8,7,6,.975) 54%,rgba(8,7,6,.93) 100%);opacity:0;pointer-events:none}
+#s4-stat{position:absolute;inset:0;z-index:16;opacity:0;visibility:hidden}
+#s4-skick{position:absolute;left:100px;top:100px}
+#s4-big{position:absolute;left:96px;top:170px;display:flex;align-items:baseline;gap:6px;font-family:var(--en);font-weight:600;line-height:.84;letter-spacing:-.02em;color:#F8F2E3;white-space:nowrap;text-shadow:0 14px 50px rgba(0,0,0,.7)}
+#s4-big .ap{font-family:var(--en);font-weight:400;font-size:92px;color:var(--gold);margin-right:6px}
+#s4-big .num{font-size:258px;color:#F8F2E3;font-variant-numeric:tabular-nums}
+#s4-big .pc{font-family:var(--en);font-weight:500;font-size:112px;color:var(--candle);margin-left:6px}
+#s4-slabel{position:absolute;left:104px;top:462px;opacity:0}
+#s4-slabel .zh{display:block;font-family:var(--zh);font-weight:700;font-size:40px;letter-spacing:.1em;color:#F4EBD8}
+#s4-slabel .en{display:block;font-family:var(--en);font-style:italic;font-size:26px;color:#D8AE6A;margin-top:3px}
+#s4-chips{position:absolute;left:104px;top:580px;display:flex;gap:12px}
+.chip{display:flex;flex-direction:column;gap:3px;opacity:0;border:1px solid rgba(224,138,112,.58);background:rgba(30,14,11,.72);padding:9px 15px 10px;box-shadow:inset 0 0 0 1px rgba(224,138,112,.12)}
+.chip b{font-family:var(--zh);font-weight:700;font-size:20px;letter-spacing:.1em;color:#FFD9C4;white-space:nowrap}
+.chip span{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;color:#E08A70;text-transform:uppercase;white-space:nowrap}
+#s4-foot2{position:absolute;left:104px;top:696px;width:760px;opacity:0;font-family:var(--zh);font-size:17px;line-height:1.6;letter-spacing:.03em;color:#D9C9AE;border-left:2px solid rgba(224,96,63,.7);padding-left:14px}
+#s4-foot2 em{display:block;font-family:var(--en);font-size:16px;color:#B7A98F;margin-top:2px}
+#s4-card{position:absolute;left:1030px;top:112px;width:800px;height:700px;opacity:0;background:rgba(14,12,10,.92);border:1px solid rgba(216,174,106,.4);border-top:3px solid var(--candle);box-shadow:0 26px 60px rgba(0,0,0,.62);padding:20px 26px}
+#s4-card .ch{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:#C9A15A;text-transform:uppercase}
+#s4-card .ch b{font-family:var(--zh);font-weight:600;font-size:15px;letter-spacing:.08em;color:#EADFC8;text-transform:none}
+#cv-stat{display:block;width:560px;height:300px;margin:18px auto 0}
+#s4-card .n9{margin-top:8px;text-align:center}
+#s4-card .n9 b{font-family:var(--zh);font-weight:800;font-size:38px;letter-spacing:.08em;color:#F8F2E3}
+#s4-card .n9 b em{font-family:var(--en);font-style:normal;font-weight:600;font-size:44px;color:var(--candle);letter-spacing:0;margin:0 4px}
+#s4-card .n9 span{display:block;font-family:var(--en);font-style:italic;font-size:22px;color:#D8AE6A;margin-top:2px}
+#s4-card .cav{margin-top:16px;border-left:2px solid var(--red-hi);padding:2px 0 2px 14px;font-family:var(--zh);font-size:21px;line-height:1.5;letter-spacing:.03em;color:#F4EBD8}
+#s4-card .cav em{display:block;font-family:var(--en);font-size:17px;line-height:1.4;color:#D9C9AE;margin-top:3px}
+#s4-card .cav2{margin-top:12px;font-family:var(--zh);font-size:14px;letter-spacing:.04em;color:#B7A98F}
+#s4-card .cav2 em{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:#8F8169;text-transform:uppercase;display:block;margin-top:2px}
+
+/* ============================================================ S5 · THE ENDING */
+#s5{background:radial-gradient(1000px 760px at 26% 42%,rgba(240,180,94,.1),transparent 66%),linear-gradient(180deg,#0C0A09,#0A0807 60%,#070605)}
+#s5-kick{position:absolute;left:100px;top:104px;opacity:0}
+#s5-endtag{position:absolute;left:600px;top:108px;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:#C9A15A;opacity:0;text-transform:uppercase}
+#s5-seal{position:absolute;left:100px;top:158px;width:106px;height:106px;font-size:37px;line-height:1.12;text-align:center;opacity:0}
+#s5-seal span{display:block;font-family:var(--zh);font-weight:700}
+#s5-title{position:absolute;left:230px;top:146px;font-family:var(--zh);font-weight:900;font-size:166px;line-height:1;letter-spacing:.06em;color:#F8F2E3;opacity:0;text-shadow:0 12px 46px rgba(0,0,0,.66);white-space:nowrap}
+#s5-en{position:absolute;left:236px;top:334px;font-family:var(--en);font-style:italic;font-size:46px;color:#D8AE6A;opacity:0;white-space:nowrap}
+#s5-sub{position:absolute;left:100px;top:432px;font-family:var(--zh);font-weight:700;font-size:35px;letter-spacing:.08em;color:#F4EBD8;opacity:0;white-space:nowrap}
+#s5-sub-en{position:absolute;left:102px;top:486px;font-family:var(--en);font-style:italic;font-size:25px;color:#E8C98F;opacity:0;white-space:nowrap}
+#s5-over{position:absolute;left:100px;top:540px;display:flex;align-items:baseline;gap:0;opacity:0;white-space:nowrap}
+#s5-over .pre,#s5-over .post{font-family:var(--zh);font-weight:600;font-size:27px;letter-spacing:.08em;color:#EADFC8}
+#s5-over .num{font-family:var(--en);font-weight:600;font-size:86px;line-height:.9;letter-spacing:-.01em;color:var(--candle);font-variant-numeric:tabular-nums}
+#s5-rank{position:absolute;left:102px;top:654px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:#D9C9AE;opacity:0}
+#s5-rank b{font-family:var(--zh);font-weight:600;font-size:19px;letter-spacing:.06em;color:#F4EBD8;margin-right:6px}
+#s5-rank em{font-style:normal;color:#8F8169;font-size:10px;letter-spacing:.14em;margin-left:10px;text-transform:uppercase}
+#s5-dotlab{position:absolute;left:102px;top:704px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#8F8169;opacity:0;text-transform:uppercase}
+#cv-s5{position:absolute;left:100px;top:728px;width:640px;height:150px;opacity:0}
+#s5-boardwrap{position:absolute;left:900px;top:96px;width:930px;height:800px;z-index:8}
+#s5-score{position:absolute;left:0;top:0;width:930px;height:392px;opacity:0;background:rgba(14,12,10,.9);border:1px solid rgba(216,174,106,.36);border-top:3px solid var(--candle);box-shadow:0 22px 52px rgba(0,0,0,.56);padding:20px 26px}
+#s5-score .sh{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:#C9A15A;text-transform:uppercase}
+#s5-score .sh b{font-family:var(--zh);font-weight:600;font-size:15px;letter-spacing:.08em;color:#EADFC8;text-transform:none}
+#s5-score .sh .smp{color:#E08A70;border:1px solid rgba(224,138,112,.42);padding:3px 7px;letter-spacing:.12em;font-size:9.5px}
+#s5-scorebig{position:absolute;left:26px;top:76px;display:flex;align-items:baseline;gap:7px}
+#s5-scorebig .n{font-family:var(--en);font-weight:600;font-size:116px;line-height:.86;letter-spacing:-.02em;color:#F8F2E3;font-variant-numeric:tabular-nums}
+#s5-scorebig .d{font-family:var(--en);font-size:26px;color:#B7A98F;white-space:nowrap}
+#s5-scorebig2{position:absolute;left:28px;top:206px;width:296px;font-family:var(--zh);font-size:12.5px;line-height:1.6;letter-spacing:.03em;color:#B7A98F}
+#s5-scorebig2 em{display:block;font-family:var(--en);font-style:italic;font-size:12px;line-height:1.45;color:#8F8169;margin-top:3px}
+#s5-bars{position:absolute;left:336px;top:76px;width:540px}
+.s5b{display:flex;align-items:center;gap:10px;height:48px}
+.s5b .k{width:104px;font-family:var(--zh);font-weight:600;font-size:17px;letter-spacing:.06em;color:#EADFC8;white-space:nowrap}
+.s5b .bar{position:relative;flex:1;height:8px;background:rgba(244,235,216,.14)}
+.s5b .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#B98A42,#F0B45E)}
+.s5b.v .k{width:104px}
+.s5b .val{width:104px;text-align:right;font-family:var(--mono);font-size:14px;color:#F4EBD8;font-variant-numeric:tabular-nums}
+.s5b .val em{font-style:normal;color:#8F8169;font-size:11px}
+#s5-board{position:absolute;left:0;top:414px;width:930px;height:386px;opacity:0;background:rgba(14,12,10,.9);border:1px solid rgba(216,174,106,.36);box-shadow:0 22px 52px rgba(0,0,0,.56);padding:18px 26px 16px}
+#s5-board .bh{display:flex;align-items:center;justify-content:space-between}
+#s5-board .bh .l{display:flex;align-items:baseline;gap:12px}
+#s5-board .bh .l b{font-family:var(--zh);font-weight:800;font-size:37px;letter-spacing:.09em;color:#F8F2E3;white-space:nowrap}
+#s5-board .bh .l em{font-family:var(--en);font-style:italic;font-size:21px;color:var(--candle);white-space:nowrap}
+#s5-board .bh .r{text-align:right;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:#C9A15A;line-height:1.6;text-transform:uppercase}
+#s5-board .bh .r b{display:block;font-family:var(--zh);font-weight:500;font-size:12px;letter-spacing:.06em;color:#EADFC8;text-transform:none}
+#s5-rows{margin-top:11px}
+.brow{position:relative;display:flex;align-items:center;gap:12px;height:56px;padding:0 12px;border-bottom:1px solid rgba(244,235,216,.1);opacity:0}
+.brow .rk{width:40px;font-family:var(--mono);font-size:17px;letter-spacing:.04em;color:#C9A15A;font-variant-numeric:tabular-nums}
+.brow .nm{font-family:var(--zh);font-weight:700;font-size:25px;letter-spacing:.1em;color:#F4EBD8;white-space:nowrap;display:flex;align-items:center;gap:9px}
+.brow .nm .you{font-family:var(--zh);font-weight:700;font-size:12px;letter-spacing:.08em;color:#1A1713;background:var(--candle);padding:2px 7px}
+.brow .et{font-family:var(--zh);font-size:12px;letter-spacing:.08em;padding:2px 8px;border:1px solid rgba(216,174,106,.45);color:#EADFC8;white-space:nowrap}
+.brow .et.fail{border-color:rgba(224,138,112,.55);color:#F0B9A4}
+.brow .sc{margin-left:auto;font-family:var(--en);font-weight:600;font-size:30px;color:#F8F2E3;font-variant-numeric:tabular-nums}
+.brow.you{background:linear-gradient(90deg,rgba(240,180,94,.16),rgba(240,180,94,.03));box-shadow:inset 3px 0 0 var(--candle);border-bottom-color:rgba(240,180,94,.32)}
+.brow.you .rk,.brow.you .sc{color:var(--candle-hi)}
+#s5-bfoot{margin-top:10px;display:flex;justify-content:space-between;gap:16px;font-family:var(--zh);font-size:11.5px;letter-spacing:.03em;color:#8F8169;line-height:1.5}
+#s5-bfoot em{font-family:var(--mono);font-style:normal;font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:#6C5E4C;display:block;margin-top:1px}
+
+/* ============================================================ S6 · YOUR TURN */
+#s6{background:radial-gradient(1000px 760px at 74% 46%,rgba(240,180,94,.17),transparent 68%),linear-gradient(180deg,#0C0A09,#0A0807 60%,#070605)}
+#s6-art{position:absolute;left:1226px;top:104px;width:620px;height:689px;z-index:4;opacity:0;border:1px solid rgba(185,138,66,.55);box-shadow:0 30px 70px rgba(0,0,0,.72);background:#0D0B09}
+#s6-art img{width:100%;height:100%}
+#s6-art::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 80px rgba(0,0,0,.5);pointer-events:none}
+#s6-artcap{position:absolute;left:1228px;top:810px;z-index:5;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:#8F8169;opacity:0;text-transform:uppercase}
+#s6-artcap b{font-family:var(--zh);font-weight:400;font-size:11.5px;letter-spacing:.06em;color:#A9997E;text-transform:none}
+.s6-left{position:absolute;left:100px;top:112px;width:1020px;z-index:8}
+#s6-kicker{opacity:0}
+#s6-lock{position:relative;margin-top:28px;display:flex;align-items:flex-start;gap:26px}
+#s6-seal{width:106px;height:106px;font-size:58px;flex:none;margin-top:16px;opacity:0}
+#s6-titwrap{flex:1}
+#s6-title{font-family:var(--zh);font-weight:900;font-size:166px;line-height:1;letter-spacing:.05em;color:#F8F2E3;white-space:nowrap;text-shadow:0 12px 46px rgba(0,0,0,.6)}
+#s6-title span{display:inline-block;opacity:0}
+#s6-en{margin-top:16px;font-family:var(--en);font-weight:500;font-size:46px;letter-spacing:.19em;color:var(--gold);opacity:0;white-space:nowrap}
+#s6-rule{height:1px;background:linear-gradient(90deg,rgba(216,174,106,.74),rgba(216,174,106,0));margin:26px 0 22px;transform-origin:0 50%;transform:scaleX(0)}
+#s6-slogan{font-family:var(--zh);font-weight:700;font-size:42px;letter-spacing:.09em;color:#F4EBD8;opacity:0;white-space:nowrap}
+#s6-slogan-en{margin-top:6px;font-family:var(--en);font-style:italic;font-size:27px;color:var(--candle);opacity:0;white-space:nowrap}
+#s6-thesis{margin-top:16px;font-family:var(--zh);font-size:22px;letter-spacing:.04em;color:#D9C9AE;opacity:0;white-space:nowrap}
+#s6-thesis em{display:block;font-family:var(--en);font-style:italic;font-size:20px;color:#A9997E;margin-top:2px}
+#s6-ctarow{display:flex;align-items:center;gap:20px;margin-top:30px;opacity:0}
+#s6-cta{display:inline-flex;align-items:center;gap:14px;height:88px;padding:0 42px;background:linear-gradient(180deg,#C14730,#A63B2A);color:#F8F0DF;font-family:var(--zh);font-weight:800;font-size:37px;letter-spacing:.1em;box-shadow:inset 0 0 0 1px rgba(255,240,220,.26),0 18px 40px rgba(120,40,28,.42);border:1px solid rgba(255,240,220,.24);white-space:nowrap}
+#s6-cta .arr{font-family:var(--mono);font-size:29px;font-weight:400;letter-spacing:0;color:#FFE2C6}
+#s6-ctanote{font-family:var(--zh);font-size:17px;letter-spacing:.04em;color:#D9C9AE;line-height:1.7}
+#s6-ctanote em{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#8F8169;font-style:normal;text-transform:uppercase;margin-top:2px}
+#s6-links{display:flex;gap:26px;margin-top:26px;opacity:0}
+.s6l{border-left:2px solid rgba(216,174,106,.6);padding-left:13px}
+.s6l b{display:block;font-family:var(--zh);font-weight:600;font-size:20px;letter-spacing:.08em;color:#F4EBD8;white-space:nowrap}
+.s6l b i{font-style:normal;font-family:var(--mono);font-size:14px;color:var(--candle);margin-left:5px}
+.s6l span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:#8F8169;margin-top:2px;text-transform:uppercase;white-space:nowrap}
+#s6-disc{margin-top:26px;font-family:var(--zh);font-size:14.5px;line-height:1.7;letter-spacing:.02em;color:#A9997E;opacity:0;max-width:960px}
+#s6-disc em{font-family:var(--en);font-size:13.5px;color:#8F8169;display:block;margin-top:3px}
+#s6-credit{position:absolute;left:100px;top:980px;z-index:8;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:#B7A98F;opacity:0;text-transform:uppercase}
+#s6-credit b{font-family:var(--zh);font-weight:500;font-size:13px;letter-spacing:.08em;color:#D9C9AE;text-transform:none}
+
+/* ---------- preview-only chrome (hidden in capture) ---------- */
+#hint{position:fixed;left:18px;bottom:16px;z-index:100;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:rgba(244,235,216,.72);background:rgba(8,7,6,.72);border:1px solid rgba(216,174,106,.28);padding:7px 12px;pointer-events:none;transition:opacity .4s ease}
+#hint b{color:#FFDCA2;font-weight:400}
+body.capture #hint{display:none}
+#noscript{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#0B0908;color:#F4EBD8;font-family:var(--zh);font-size:22px;text-align:center;padding:40px}
+</style>
+</head>
+<body>
+<noscript><div id="noscript">本页使用 JavaScript 驱动确定性时间轴（<code>window.setTime(t)</code>），用于逐帧渲染预告片。<br>成片见 <a href="assets/video/game-trailer.mp4" style="color:#F0B45E">assets/video/game-trailer.mp4</a>。</div></noscript>
+<div id="stage"><div id="film">
+
+<!-- ===================================================== S1 · BRAND -->
+<section class="scene" id="s1">
+  <div id="s1-glow"></div>
+  <div id="s1-art"><img src="assets/media/trailer/art/landing-keyart.svg" alt="科举模拟主视觉：1,000 个考生点、一个红点、雨夜号舍与金榜长卷（原创游戏美术，非历史图像）"></div>
+  <div class="s1-left">
+    <div class="kick" id="s1-kicker"><i></i>2D 历史模拟游戏 <span style="color:#8F8169">·</span> A 2D HISTORICAL SIMULATION</div>
+    <div id="s1-title"><span>科</span><span>举</span><span>模</span><span>拟</span></div>
+    <div class="seal" id="s1-seal">考</div>
+    <div id="s1-en">KEJU SIMULATOR</div>
+    <div id="s1-rule"></div>
+    <div id="s1-slogan">一千人入场，一张榜定终身</div>
+    <div id="s1-slogan-en">One thousand candidates. One list.</div>
+    <div id="s1-meta"><b>5–15 分钟</b> <span class="sep">/</span> <b>4 个历史剧本</b> <span class="sep">/</span> <b>11 种结局</b> <span class="sep">/</span> 免费网页游戏</div>
+    <div id="s1-note">CURATED / DIRECTED BY EVAN · 2026 · 原创游戏美术，非历史图像</div>
+  </div>
+</section>
+
+<!-- ===================================================== S2 · THE DRAW -->
+<section class="scene" id="s2">
+  <canvas id="cv-dots" width="1640" height="690"></canvas>
+  <div id="s2-shade"></div>
+  <div class="s2-left">
+    <div class="kick" id="s2-kicker"><i></i>序章 · 抽身 <span style="color:#8F8169">·</span> PROLOGUE · THE DRAW</div>
+    <div id="s2-count-wrap">
+      <div id="s2-count">0</div>
+      <div id="s2-count-label"><span class="zh">名考生入场</span><span class="en">candidates enter</span></div>
+    </div>
+  </div>
+  <div id="s2-you">
+    <div class="l1"><span class="red-dot"></span>红点 = 你</div>
+    <div class="l2">1 / 1,000 · 示意单位</div>
+  </div>
+  <div id="s2-cardA">
+    <div class="ck"><span>抽考区 · DRAW YOUR REGION</span><em>签 · 01</em></div>
+    <div class="big">清道光 · 浙江</div>
+    <div class="sub">Daoguang-era Zhejiang</div>
+    <div class="foot"><b>乡试 · 解额 94 名</b> 秋雨 · 文风盛 · 竞争烈</div>
+    <div class="seal stamp" id="s2-stampA">抽</div>
+  </div>
+  <div id="s2-cardB">
+    <div class="ck"><span>抽家世 · DRAW YOUR FAMILY</span><em>签 · 02</em></div>
+    <div class="big">平民</div>
+    <div class="sub">Commoner</div>
+    <div class="foot"><b>初始银两 6 两</b> 无师友 · 无门路 · 只改资源，不改中举线</div>
+    <div class="seal stamp" id="s2-stampB" style="background:#7A5A22;box-shadow:inset 0 0 0 2.5px rgba(255,240,220,.34),0 0 0 2px #7A5A22,0 0 0 4px rgba(122,90,34,.26),0 14px 30px rgba(60,40,10,.42)">签</div>
+  </div>
+  <div id="s2-mapcard">
+    <img id="s2-mapimg" src="assets/media/trailer/art/map-daoguang.svg" alt="明清乡试分卷与案例舆图（示意重构，非历史疆界复原）：浙江约 0.94%（估算）">
+    <div id="s2-pin"><i></i><b>你的考区 · 浙江</b></div>
+    <div id="s2-maprib"><span><b>明清乡试舆图</b> · 示意重构，非历史疆界复原</span><span>Zhejiang · 约 0.94%（估算）</span></div>
+  </div>
+  <div id="s2-startline"><span class="bar"></span><div><span class="zh">起点，并不相同。</span><span class="en">The starting line was never level.</span></div></div>
+</section>
+
+<!-- ===================================================== S3 · NINE DAYS -->
+<section class="scene" id="s3">
+
+  <!-- 6.00–7.10 · Day 1 -->
+  <div class="sub" id="s3a">
+    <img class="cellimg" src="assets/media/trailer/art/cell-day.svg" alt="号舍 · 日（原创场景示意，非历史图像）">
+    <div class="cellscrim"></div>
+    <div class="s3-left">
+      <div class="kick s3-kick"><i></i>第二幕 · 号舍九天 <span style="color:#8F8169">·</span> ACT II · NINE DAYS</div>
+      <div class="s3-day">日<span class="en">DAY</span></div>
+      <div class="s3-daytitle">第 1 天 · 八月初八 · 入场日</div>
+      <div class="s3-dayen">Day 1 · Morning light on paper</div>
+      <div class="s3-tags"><span class="tagpill"><b>第一场</b> · 入场</span><span class="tagpill"><b>初八甚热</b> · 更漏 15:00</span></div>
+      <div class="s3-hud">
+        <div class="hrow"><span class="hk">体力</span><span class="hbar"><i style="width:80%"></i></span><span class="hv">80</span></div>
+        <div class="hrow"><span class="hk">心神</span><span class="hbar"><i style="width:78%"></i></span><span class="hv">78</span></div>
+        <div class="hrow"><span class="hk">卷面</span><span class="hbar"><i style="width:12%"></i><span class="tick"></span></span><span class="hv">12</span></div>
+        <div class="hrow"><span class="hk">银两</span><span class="hbar"><i style="width:40%"></i></span><span class="hv">4<small>两</small></span></div>
+      </div>
+      <div class="s3-note">晨光斜入，砚台半干，纸是暖的。<em>油布卷起；还能撑住，也还看得清字。</em></div>
+    </div>
+    <div class="ecard" id="s3a-card">
+      <div class="ec-head"><span>行动 · ACTION</span><span class="tag">昼 · 写卷</span></div>
+      <div class="ec-title">写卷<em>Write the paper</em></div>
+      <div class="ec-text">三场之首。先破题，再落笔。</div>
+      <div class="ec-opt sel"><b>写卷</b><span>卷面 +12 · 卷质 +18 · 体力 −10 · 心神 −7</span></div>
+      <div class="ec-opt"><b>歇息</b><span>体力 +13 · 心神 +6</span></div>
+      <div class="ec-opt"><b>饮食</b><span>银两 −2 · 体力 +9 · 心神 +4</span></div>
+    </div>
+  </div>
+
+  <!-- 7.10–8.20 · Write (Day 5) -->
+  <div class="sub" id="s3b">
+    <img class="cellimg" src="assets/media/trailer/art/cell-write.svg" alt="号舍 · 写卷（原创场景示意，非历史图像）">
+    <div class="cellscrim"></div>
+    <div class="s3-left">
+      <div class="kick s3-kick"><i></i>第二幕 · 号舍九天 <span style="color:#8F8169">·</span> ACT II · NINE DAYS</div>
+      <div class="s3-day" style="font-size:128px">写卷<span class="en">WRITE</span></div>
+      <div class="s3-daytitle">第 8 天 · 八月十五 · 正场日</div>
+      <div class="s3-dayen">Day 8 · The brush finds its rhythm</div>
+      <div class="s3-tags"><span class="tagpill"><b>第三场</b> · 正场</span><span class="tagpill"><b>运笔</b> 工笔 4 拍</span></div>
+      <div class="s3-hud">
+        <div class="hrow"><span class="hk">体力</span><span class="hbar"><i style="width:38%"></i></span><span class="hv">38</span></div>
+        <div class="hrow"><span class="hk">心神</span><span class="hbar"><i style="width:36%"></i></span><span class="hv">36</span></div>
+        <div class="hrow"><span class="hk">卷面</span><span class="hbar"><i style="width:48%"></i><span class="tick"></span></span><span class="hv">48</span></div>
+        <div class="hrow"><span class="hk">银两</span><span class="hbar"><i style="width:20%"></i></span><span class="hv">2<small>两</small></span></div>
+      </div>
+      <div class="s3-note">一列一列写下去；稳，比快更值钱。<em>Every steady beat buys a better paper.</em></div>
+    </div>
+    <div id="s3w-panel">
+      <div class="ph"><span>朱卷 · 写卷 / VERMILION COPY</span><b>示例题目 · SPECIMEN PROMPT</b></div>
+      <div id="s3w-prompt"><small>四书题 · 示例</small>君子喻于义，小人喻于利。</div>
+      <div id="s3w-paper">
+        <div id="s3w-cols"></div>
+        <div id="s3w-brush"></div>
+        <div id="s3w-ok">稳</div>
+      </div>
+      <div id="s3w-barwrap">
+        <div id="s3w-barlab"><b>运笔 · 工笔 4 拍</b><span>落笔 · STRIKE</span></div>
+        <div id="s3w-track"><div id="s3w-zone"><span>稳</span></div><div id="s3w-marker"></div></div>
+      </div>
+    </div>
+    <div id="s3w-pop">卷面 <b>+12</b> · 卷质 <b>+28</b> · 稳 3 / 4</div>
+  </div>
+
+  <!-- 8.20–9.30 · Night (night of Day 5) -->
+  <div class="sub" id="s3c">
+    <img class="cellimg" src="assets/media/trailer/art/cell-night.svg" alt="号舍 · 夜（原创场景示意，非历史图像）">
+    <div class="cellscrim"></div>
+    <div class="s3-left">
+      <div class="kick s3-kick"><i></i>第二幕 · 号舍九天 <span style="color:#8F8169">·</span> ACT II · NINE DAYS</div>
+      <div class="s3-day">夜<span class="en">NIGHT</span></div>
+      <div class="s3-daytitle">第 5 天 · 十二夜 · 夜凉</div>
+      <div class="s3-dayen">Night 5 · A cold night in the cell</div>
+      <div class="s3-tags"><span class="tagpill"><b>第二场</b> · 正场夜</span><span class="tagpill"><b>一烛</b> 光池之外是冷的砖</span></div>
+      <div class="s3-hud">
+        <div class="hrow"><span class="hk">体力</span><span class="hbar"><i style="width:58%"></i></span><span class="hv">58</span></div>
+        <div class="hrow"><span class="hk">心神</span><span class="hbar"><i style="width:56%"></i></span><span class="hv">56</span></div>
+        <div class="hrow"><span class="hk">卷面</span><span class="hbar"><i style="width:34%"></i><span class="tick"></span></span><span class="hv">34</span></div>
+        <div class="hrow"><span class="hk">银两</span><span class="hbar"><i style="width:40%"></i></span><span class="hv">4<small>两</small></span></div>
+      </div>
+      <div class="s3-note">烛短一寸，能决定的事就少一分。<em>The candle burns down; so do you.</em></div>
+    </div>
+    <div class="ecard" id="s3c-card">
+      <div class="ec-head"><span>事件 · EVENT</span><span class="tag">夜 · 十二夜甚凉</span></div>
+      <div class="ec-title">夜凉<em>The cold night</em></div>
+      <div class="ec-text">号舍夜寒，邻号有人咳嗽。<br>添衣，还是硬撑到天亮？</div>
+      <div class="ec-opt sel"><b>添衣</b><span>银两 −2 · 体力 +4 <span class="ok">稳</span></span></div>
+      <div class="ec-opt"><b>硬撑</b><span>体力 −6 · 心神 −3</span></div>
+    </div>
+    <div class="s3-pop" id="s3c-pop" style="right:112px;top:640px">银两 <b>−2</b> · 体力 <b>+4</b></div>
+  </div>
+
+  <!-- 9.30–10.40 · Emergency / patrol (Day 8 night) -->
+  <div class="sub" id="s3d">
+    <img class="cellimg" src="assets/media/trailer/art/cell-night-low.svg" alt="号舍 · 夜巡（原创场景示意，非历史图像）">
+    <div class="cellscrim"></div>
+    <div id="s3d-light"></div>
+    <div class="s3-left">
+      <div class="kick s3-kick"><i></i>第二幕 · 号舍九天 <span style="color:#8F8169">·</span> ACT II · NINE DAYS</div>
+      <div class="s3-day" style="font-size:120px">应急<span class="en">EMERGENCY</span></div>
+      <div class="s3-daytitle">第 8 天 · 十五夜 · 巡场</div>
+      <div class="s3-dayen">Night 8 · The patrol walks past</div>
+      <div class="s3-tags"><span class="tagpill"><b>第三场</b> · 正场夜</span><span class="tagpill"><b>号舍应急</b> 可挽回，不做手速地狱</span></div>
+      <div class="s3-hud">
+        <div class="hrow"><span class="hk">体力</span><span class="hbar"><i style="width:36%"></i></span><span class="hv">36</span></div>
+        <div class="hrow"><span class="hk">心神</span><span class="hbar"><i style="width:33%"></i></span><span class="hv">33</span></div>
+        <div class="hrow"><span class="hk">卷面</span><span class="hbar"><i style="width:60%"></i><span class="tick"></span></span><span class="hv">60</span></div>
+        <div class="hrow"><span class="hk">银两</span><span class="hbar"><i style="width:20%"></i></span><span class="hv">2<small>两</small></span></div>
+      </div>
+      <div class="s3-note">提灯走近；邻舍忽然咳嗽。<em>Keep your head down. Keep writing.</em></div>
+    </div>
+    <div class="ecard" id="s3d-card" style="top:258px">
+      <div class="ec-head"><span>号舍应急 · EMERGENCY</span><span class="tag">巡场</span></div>
+      <div class="ec-title">巡场<em>The patrol</em></div>
+      <div class="ec-text">提灯停在隔号；邻舍咳了一声。<br>抬头，还是端坐不动？</div>
+      <div class="ec-bar"><i id="s3d-timer" style="width:100%"></i></div>
+      <div class="ec-barlab"><span>反应窗 · REACTION</span><span id="s3d-timerlab">端坐勿动 · 保持笔势</span></div>
+      <div class="ec-opt sel"><b>端坐勿动</b><span>临场 +6 <span class="ok">稳</span></span></div>
+      <div class="ec-opt"><b>抬头张望</b><span>心神 −5 · 临场 −4</span></div>
+    </div>
+    <div class="s3-pop" id="s3d-pop" style="right:112px;top:640px">临场 <b>+6</b> · 心神 <b>−2</b></div>
+  </div>
+
+  <!-- 10.40–11.50 · Rain (Day 9) -->
+  <div class="sub" id="s3e">
+    <img class="cellimg" src="assets/media/trailer/art/cell-rain.svg" alt="号舍 · 雨（原创场景示意，非历史图像）">
+    <div class="cellscrim"></div>
+    <div id="s3e-rain"></div>
+    <div id="s3e-flash"></div>
+    <div class="s3-left">
+      <div class="kick s3-kick"><i></i>第二幕 · 号舍九天 <span style="color:#8F8169">·</span> ACT II · NINE DAYS</div>
+      <div class="s3-day">雨<span class="en">RAIN</span></div>
+      <div class="s3-daytitle">第 6 天 · 八月十三 · 出场日</div>
+      <div class="s3-dayen">Day 6 · Rain through the roof</div>
+      <div class="s3-tags"><span class="tagpill"><b>第二场</b> · 出场日</span><span class="tagpill"><b>雨漏</b> 游戏化事件</span></div>
+      <div class="s3-hud">
+        <div class="hrow"><span class="hk">体力</span><span class="hbar"><i style="width:50%"></i></span><span class="hv">50</span></div>
+        <div class="hrow"><span class="hk">心神</span><span class="hbar"><i style="width:48%"></i></span><span class="hv">48</span></div>
+        <div class="hrow"><span class="hk">卷面</span><span class="hbar"><i style="width:46%"></i><span class="tick"></span></span><span class="hv">46</span></div>
+        <div class="hrow"><span class="hk">银两</span><span class="hbar"><i style="width:20%"></i></span><span class="hv">2<small>两</small></span></div>
+      </div>
+      <div class="s3-note">纸角发潮，墨易洇开；雨是九天里最不讲理的考官。<em>Move the paper. Shield the flame. Hold the oilcloth.</em></div>
+    </div>
+    <div class="ecard" id="s3e-card" style="top:248px">
+      <div class="ec-head"><span>号舍应急 · EMERGENCY</span><span class="tag">雨漏</span></div>
+      <div class="ec-title">雨漏！<em>Rain through the roof</em></div>
+      <div class="ec-text">檐水成线，正滴在卷角。<br>先护哪一样？</div>
+      <div class="ec-bar"><i id="s3e-timer" style="width:100%"></i></div>
+      <div class="ec-barlab"><span>反应窗 · REACTION</span><span id="s3e-timerlab">先移卷 · 再护烛</span></div>
+      <div class="ec-opt sel"><b>移卷</b><span>卷面保住 · 卷质 −4 <span class="ok">稳</span></span></div>
+      <div class="ec-opt"><b>护烛</b><span>烛火 +1 · 卷面 −3</span></div>
+      <div class="ec-opt"><b>压油布</b><span>体力 −3 · 雨水暂止</span></div>
+    </div>
+    <div class="s3-pop" id="s3e-pop" style="right:112px;top:700px">卷面 <b>保住</b> · 卷质 <b>−4</b> · 移卷成功</div>
+  </div>
+
+  <!-- 11.50–13.00 · Nine-day grid -->
+  <div class="sub" id="s3f">
+    <div class="s3f-kick"><div class="kick"><i></i>第二幕 · 号舍九天 <span style="color:#8F8169">·</span> ACT II · NINE DAYS</div></div>
+    <div class="s3f-title">三场 · 九天六夜</div>
+    <div class="s3f-en">Three sessions. Nine days. Six nights.</div>
+    <div id="s3f-grid"></div>
+    <div id="s3f-sum">
+      <div class="sh">九天之后 · AFTER NINE DAYS</div>
+      <div class="sline"><span>写卷 · 护烛 · 避雨 · 巡场</span><b>取舍已定</b></div>
+      <div class="sline"><span>体力 36 · 心神 33 · 卷面 60</span><b class="ok">完卷线 60 ✓</b></div>
+      <div class="sline"><span>三场 × 三天 · 初八 → 十六</span><b>九天六夜</b></div>
+      <div class="flow"><span>交卷</span><i>→</i><span>弥封</span><i>→</i><span>放榜</span><em>the list</em></div>
+    </div>
+    <div id="s3f-foot"><b>日期与天气据道光二年壬午科《壬午日记》释读（初七/初八甚热、十二夜甚凉、十六雨）；雨漏、巡场、事件与 HUD 数值为游戏化示意。</b><br>Dates &amp; weather after the 1822 Renwu diary; rain-leak, patrol, events and HUD values are gamified.</div>
+  </div>
+
+  <div id="s3-track">
+    <div class="trh"><span>九天六夜 · 3 场 × 3 天</span><b>DAY COUNTER</b></div>
+    <div class="tr-groups" id="s3-track-groups"></div>
+  </div>
+</section>
+
+<!-- ===================================================== S4 · THE LIST + 0.94% -->
+<section class="scene" id="s4">
+  <div id="s4-left">
+    <div id="s4-plaque"><span class="v">放榜</span><span class="e">THE LIST</span></div>
+    <div class="kick" id="s4-kick"><i></i>第三幕 · 放榜 <span style="color:#8F8169">·</span> ACT III · THE LIST</div>
+    <div id="s4-title">桂榜</div>
+    <div id="s4-sub"><span class="zh">浙江乡试榜</span><span class="en">Zhejiang Provincial List</span></div>
+    <div id="s4-sub2"><b>取中 94 名</b> · 榜上 50 名示意 · 九月桂花开时放榜（本作压缩至考后）</div>
+    <div id="s4-search"><span class="sl">找名字</span><span class="si"><span id="s4-typed"></span><i id="s4-caret"></i></span><span class="sb">找名字</span></div>
+    <div id="s4-found">
+      <div class="fh"><span>FOUND · 第 47 名</span><span>示例 · SAMPLE</span></div>
+      <div class="fn">陈砚秋</div>
+      <div class="fm">绍兴府 · 民籍 <b>科举分 742</b></div>
+      <div class="fc"><b>中举</b> · 桂榜第 47 名 · 拟名，非真实历史人物</div>
+      <div class="seal fs" id="s4-foundseal"><span>中举</span></div>
+    </div>
+    <div id="s4-foot">榜上人名均为游戏化拟名；乡试榜称桂榜／乙榜，不叫金榜。<em>All names are fictional; the provincial list was called the Gui List, not the Golden List.</em></div>
+    <div id="s4-scrollwrap">
+      <div class="roller top"></div>
+      <div id="s4-scroll">
+        <div id="s4-shead">
+          <div class="gseal"><b>桂</b><b>榜</b><span>THE LIST</span></div>
+          <div class="st"><div class="t1">浙江乡试榜<em>Zhejiang Provincial List</em></div><div class="t2">乡试中举者称举人；第一名称解元 · 榜面为游戏内示意</div></div>
+          <div class="t3"><b>取中 94 名</b>50 listed · sample<br>道光 · 浙江</div>
+        </div>
+        <div id="s4-listbody"><div id="s4-names"></div><div id="s4-hl"></div><div id="s4-ring"></div></div>
+        <div id="s4-sfoot"><span><b>共 50 名 · 游戏内示意图，非完整榜单</b><br>Not a real Golden List; names are fictional.</span><span>YEAR OF DAOGUANG · ZHEJIANG<br>FICTIONAL NAMES · SAMPLE</span></div>
+      </div>
+      <div class="roller bot"></div>
+    </div>
+  </div>
+
+  <div id="s4-scrim"></div>
+  <div id="s4-stat">
+    <div class="kick" id="s4-skick"><i></i>历史参照 <span style="color:#8F8169">·</span> HISTORICAL REFERENCE</div>
+    <div id="s4-big"><span class="ap">≈</span><span class="num">0.94</span><span class="pc">%</span></div>
+    <div id="s4-slabel"><span class="zh">道光 · 浙江乡试 · 估算录取率</span><span class="en">Daoguang-era Zhejiang provincial exam · estimated pass rate</span></div>
+    <div id="s4-chips">
+      <div class="chip"><b>估算</b><span>ESTIMATE</span></div>
+      <div class="chip"><b>非全国平均</b><span>NOT A NATIONAL AVERAGE</span></div>
+      <div class="chip"><b>非个人概率</b><span>NOT PERSONAL ODDS</span></div>
+    </div>
+    <div id="s4-foot2">解额 94 名，按约一万人估算 —— 伍跃 2016。仅作历史参照与 1,000 点换算，不用于抽签，也不是本局中举率。<em>94 juren quota, estimated against c. 10,000 candidates (Wu Yue 2016). A historical reference only — not a lottery, not this run's pass rate.</em></div>
+    <div id="s4-card">
+      <div class="ch"><b>1,000 点里的历史参照</b><span>0.94% IN 1,000 DOTS</span></div>
+      <canvas id="cv-stat" width="560" height="300"></canvas>
+      <div class="n9"><b>1,000 人里约 <em>9</em> 人</b><span>≈ 9 in 1,000 · estimate</span></div>
+      <div class="cav">历史参照，不是本局中举率。能否中举，由表现分与中举线决定。<em>A historical reference, not this run's pass rate. Promotion is decided by your performance score.</em></div>
+      <div class="cav2">0.94% 不用于抽签 · 不是全国平均 · 不是清代平均<em>No lottery. Not a national or dynasty-wide average.</em></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== S5 · THE ENDING -->
+<section class="scene" id="s5">
+  <div class="kick" id="s5-kick"><i></i>第三幕 · 结局 <span style="color:#8F8169">·</span> ACT III · THE ENDING</div>
+  <div id="s5-endtag">Ending 06 / 11 · 榜外 · 清道光浙江</div>
+  <div class="seal" id="s5-seal"><span>落</span><span>第</span></div>
+  <div id="s5-title">榜外</div>
+  <div id="s5-en">Outside the List</div>
+  <div id="s5-sub">榜上无名，不等于没有名字。</div>
+  <div id="s5-sub-en">Not on the list ≠ no name.</div>
+  <div id="s5-over"><span class="pre">超过了</span><span class="num" id="s5-pct">0</span><span class="post">% 的考生</span></div>
+  <div id="s5-rank"><b>第 128 位 / 1,000</b> 个点里的你 <em>本局玩家 · 示例成绩，非历史</em></div>
+  <div id="s5-dotlab">1,000 个点里的你 · YOUR DOT AMONG 1,000</div>
+  <canvas id="cv-s5" width="640" height="150"></canvas>
+  <div id="s5-boardwrap">
+    <div id="s5-score">
+      <div class="sh"><b>科举分 · KEJU SCORE</b><span class="smp">示例成绩 · SAMPLE RUN</span></div>
+      <div id="s5-scorebig"><span class="n" id="s5-scorenum">0</span><span class="d">/ 1000</span></div>
+      <div id="s5-scorebig2">表现分 P 590 ＜ 中举线 730 → 榜外；结局 +40。卷面尚可，身心与策略拖了后腿。<em>P 590 &lt; promotion line 730; the ending adds 40.</em></div>
+      <div id="s5-bars"></div>
+    </div>
+    <div id="s5-board">
+      <div class="bh"><div class="l"><b>金榜 · 同年榜</b><em>The Golden List · Same Year</em></div><div class="r"><b>玩家榜 · 借游戏之名</b>FICTIONAL PLAYER BOARD · SAMPLE</div></div>
+      <div id="s5-rows"></div>
+      <div id="s5-bfoot"><span>玩家榜，借游戏之名；历史金榜为殿试榜，乡试榜称桂榜。名次、分数与结局均为示例。<em>Player board only; the historical Golden List was the palace-exam list.</em></span><span>同分按完成时间 · 昵称或匿名</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== S6 · YOUR TURN -->
+<section class="scene" id="s6">
+  <div id="s6-art"><img src="assets/media/trailer/art/landing-keyart.svg" alt="科举模拟主视觉：1,000 个考生点、一个红点、雨夜号舍与金榜长卷（原创游戏美术，非历史图像）"></div>
+  <div id="s6-artcap"><b>原创游戏主视觉</b> · 非历史图像 / ORIGINAL GAME KEY ART — NOT A HISTORICAL IMAGE</div>
+  <div class="s6-left">
+    <div class="kick" id="s6-kicker"><i></i>轮到你入场了 <span style="color:#8F8169">·</span> YOUR TURN TO STEP IN</div>
+    <div id="s6-lock">
+      <div class="seal" id="s6-seal">考</div>
+      <div id="s6-titwrap">
+        <div id="s6-title"><span>科</span><span>举</span><span>模</span><span>拟</span></div>
+        <div id="s6-en">KEJU SIMULATOR</div>
+      </div>
+    </div>
+    <div id="s6-rule"></div>
+    <div id="s6-slogan">一千人入场，一张榜定终身。</div>
+    <div id="s6-slogan-en">One thousand candidates. One list.</div>
+    <div id="s6-thesis">它许诺人人可考，却注定绝大多数人落榜。<em>It promised anyone could sit — and was designed so that most would fail.</em></div>
+    <div id="s6-ctarow">
+      <div id="s6-cta">开始科举模拟 <span class="arr" aria-hidden="true">→</span></div>
+      <div id="s6-ctanote">约 5–15 分钟 · 无需登录 · 可跳过教程 · 免费网页游戏<em>play/ · auto language · skip the tutorial</em></div>
+    </div>
+    <div id="s6-links">
+      <div class="s6l"><b>深读 · 金榜六章<i>↗</i></b><span>/zh/exhibition/ · SIX CHAPTERS</span></div>
+      <div class="s6l"><b>来源与方法<i>↗</i></b><span>/zh/sources/ · SOURCES &amp; METHOD</span></div>
+      <div class="s6l"><b>完整宣传片 · 54 秒<i>↗</i></b><span>/promo/ · THE FULL FILM</span></div>
+    </div>
+    <div id="s6-disc">由 Evan 发起并主导，AI 协作者在其指导下参与制作；历史图像为公有领域或开放许可素材，非 AI 生成；配乐与音效为原创／衍生合成；0.94% 为历史估算，非个人概率、非全国平均；名次、分数与结局为示例。<em>Initiated and directed by Evan, with AI collaborators contributing under his direction. No AI-generated historical imagery; original/derived sound; 0.94% is a historical estimate, not personal odds or a national average.</em></div>
+  </div>
+  <div id="s6-credit"><b>科举模拟 / KEJU SIMULATOR</b> · 开场预告 0:23 · CURATED / DIRECTED BY EVAN · 2026</div>
+</section>
+
+<!-- ===================================================== persistent chrome -->
+<div id="rainbg"></div>
+<div id="frame"></div>
+<div id="grain"></div>
+<div id="topbar">
+  <div class="tb-l"><span class="tb-seal" aria-hidden="true">考</span><span class="tb-zh">科举模拟</span><span class="tb-en">KEJU SIMULATOR</span></div>
+  <div class="tb-r"><span class="tb-tag">开场预告 · OPENING TRAILER</span><span id="scene-label">01 / 06 · 开场 · BRAND</span></div>
+</div>
+<div id="caption"><div class="en"></div><div class="zh"></div></div>
+<div id="progress"><i id="progress-fill"></i></div>
+<div id="fade"></div>
+</div></div>
+
+<div id="hint"><b>SPACE</b> 播放/暂停 · <b>← →</b> 跳转 1s · <b>R</b> 重播 · <b>M</b> 静音 · 点击画面切换 · <span id="hint-t">0:00 / 0:23</span></div>
+<audio id="cue" src="assets/media/trailer/audio/game-trailer-cue.mp3" preload="auto"></audio>
+
+<script>
+/* =====================================================================
+   科举模拟 / KEJU SIMULATOR — opening trailer timeline (23.0 s)
+   Deterministic: window.setTime(t) sets every pixel for time t (seconds).
+   No CSS transitions/animations, no Math.random, no time-dependent state.
+   ===================================================================== */
+(function(){
+'use strict';
+const DUR = 23.0;
+const $ = id => document.getElementById(id);
+const clamp = (x, a, b) => Math.max(a === undefined ? 0 : a, Math.min(b === undefined ? 1 : b, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const mix = (a, b, p) => a + (b - a) * p;
+const ease = {
+  outCubic: p => 1 - Math.pow(1 - p, 3),
+  inCubic: p => p * p * p,
+  inQuad: p => p * p,
+  outQuart: p => 1 - Math.pow(1 - p, 4),
+  inOutCubic: p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2,
+  outBack: (p, s) => { s = s === undefined ? 1.5 : s; return 1 + (s + 1) * Math.pow(p - 1, 3) + s * Math.pow(p - 1, 2); }
+};
+const hash = i => { const x = Math.sin(i * 12.9898 + 4.1414) * 43758.5453; return x - Math.floor(x); };
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const set = (el, o, x, y, sc) => {
+  if (o !== undefined) el.style.opacity = o;
+  let tr = '';
+  if (x !== undefined && x !== 0) tr += ' translateX(' + x + 'px)';
+  if (y !== undefined && y !== 0) tr += ' translateY(' + y + 'px)';
+  if (sc !== undefined) tr += ' scale(' + sc + ')';
+  el.style.transform = tr.trim();
+};
+const inUp = (el, t, a, d, dist) => {
+  d = d === undefined ? 0.26 : d; dist = dist === undefined ? 20 : dist;
+  const p = ease.outCubic(seg(t, a, a + d));
+  el.style.opacity = p;
+  el.style.transform = 'translateY(' + ((1 - p) * dist) + 'px)';
+  return p;
+};
+const inLeft = (el, t, a, d, dist) => {
+  d = d === undefined ? 0.26 : d; dist = dist === undefined ? 20 : dist;
+  const p = ease.outCubic(seg(t, a, a + d));
+  el.style.opacity = p;
+  el.style.transform = 'translateX(' + ((1 - p) * dist) + 'px)';
+  return p;
+};
+
+/* ------------------------------------------------------------------ cues */
+const CUES = [
+  { i: 1, start: 0.42, end: 1.94, en: 'One thousand candidates. One list.', zh: '一千人入场，一张榜定终身。' },
+  { i: 2, start: 2.12, end: 3.62, en: 'One thousand candidates enter. You are one red dot.', zh: '一千人入场。你，是其中一个红点。' },
+  { i: 3, start: 3.82, end: 5.82, en: 'Draw your region. Draw your family. The starting line was never level.', zh: '抽考区，抽家世——起点，从来并不相同。' },
+  { i: 4, start: 6.18, end: 8.02, en: 'Nine days, six nights, three sessions — all in one cell.', zh: '九天六夜，三场考试——都在这一格。' },
+  { i: 5, start: 8.22, end: 10.72, en: 'Write, shield the candle, keep out the rain, face the patrol.', zh: '写卷、护烛、避雨、应对巡场——每一刻都要取舍。' },
+  { i: 6, start: 11.02, end: 12.88, en: 'After nine days, one list.', zh: '九天之后，只有一张榜。' },
+  { i: 7, start: 13.15, end: 14.90, en: 'The list goes up. Find your name on it.', zh: '放榜。在长榜上，找你的名字。' },
+  { i: 8, start: 15.15, end: 16.90, en: 'An estimated 0.94% in Daoguang-era Zhejiang — a historical reference, not your personal odds.', zh: '道光浙江乡试，估算录取率 0.94%——历史参照，不是你的个人概率。' },
+  { i: 9, start: 17.12, end: 18.38, en: 'Your ending is earned.', zh: '结局，由你的表现决定。' },
+  { i: 10, start: 18.48, end: 19.92, en: 'Score. Leaderboard. How many did you outrank?', zh: '科举分、金榜·同年榜——你超过了多少人？' }
+];
+
+/* ------------------------------------------------------------------ data */
+const NAMES = [
+  ['宋知远','湖州府'],['何立言','温州府'],['于立言','金华府'],['陆慕云','湖州府'],['顾望之','台州府'],['梁复礼','绍兴府'],['吴敬之','台州府'],['胡清和','湖州府'],['彭砚舟','严州府'],['沈明远','绍兴府'],
+  ['胡棠溪','嘉兴府'],['周鹤汀','宁波府'],['蔡棠溪','金华府'],['范枕流','绍兴府'],['王怀安','杭州府'],['李听雨','温州府'],['范松涧','湖州府'],['高敬之','衢州府'],['沈望之','严州府'],['宋子衡','绍兴府'],
+  ['张书白','湖州府'],['唐知非','嘉兴府'],['梁棠溪','金华府'],['吴问渠','金华府'],['陈竹西','金华府'],['于书白','衢州府'],['董见山','宁波府'],['张星回','衢州府'],['顾复礼','绍兴府'],['许子衡','台州府'],
+  ['高鹤汀','湖州府'],['胡允中','湖州府'],['蔡知非','金华府'],['韩望之','台州府'],['徐子衡','衢州府'],['郑梅屿','湖州府'],['梁允中','台州府'],['范承志','温州府'],['陆菊庄','绍兴府'],['朱慎行','衢州府'],
+  ['潘清和','金华府'],['董柳塘','严州府'],['高清和','处州府'],['林见山','温州府'],['许望之','台州府'],['冯明远','处州府'],['陈砚秋','绍兴府'],['程见山','衢州府'],['顾行简','杭州府'],['程行简','金华府']
+];
+const BOARD = [
+  { rk: '01', nm: '沈砚舟', et: '中举', sc: 921 },
+  { rk: '02', nm: '周慕云', et: '中举', sc: 868 },
+  { rk: '47', nm: '陈砚秋', et: '中举', sc: 742 },
+  { rk: '128', nm: '你', et: '榜外', sc: 630, you: true, fail: true }
+];
+const BARS = [
+  { k: '卷面', v: 178, m: 250 },
+  { k: '卷质', v: 236, m: 350 },
+  { k: '临场', v: 124, m: 200 },
+  { k: '身心与策略', v: 52, m: 100 },
+  { k: '结局', v: 40, m: 100 }
+];
+const DAYS = [
+  { d: 'D1', date: '八月初八', type: '入场日', wx: '热', cls: 'hot', sess: 0 },
+  { d: 'D2', date: '八月初九', type: '正场日', wx: '', cls: '', sess: 0 },
+  { d: 'D3', date: '八月初十', type: '出场日', wx: '', cls: '', sess: 0 },
+  { d: 'D4', date: '八月十一', type: '入场日', wx: '', cls: '', sess: 1 },
+  { d: 'D5', date: '八月十二', type: '正场日', wx: '夜凉', cls: 'cold', sess: 1 },
+  { d: 'D6', date: '八月十三', type: '出场日', wx: '', cls: '', sess: 1 },
+  { d: 'D7', date: '八月十四', type: '入场日', wx: '', cls: '', sess: 2 },
+  { d: 'D8', date: '八月十五', type: '正场日', wx: '', cls: '', sess: 2 },
+  { d: 'D9', date: '八月十六', type: '出场日', wx: '雨', cls: 'wet', sess: 2 }
+];
+const SESS = [
+  { label: '第一场', sub: '初八 · 初九 · 初十' },
+  { label: '第二场', sub: '十一 · 十二 · 十三' },
+  { label: '第三场', sub: '十四 · 十五 · 十六' }
+];
+const GOLD9 = [47, 123, 208, 311, 426, 537, 648, 791, 902];
+
+/* ------------------------------------------------------------------ build DOM */
+const namesEl = $('s4-names');
+const nameCells = [];
+NAMES.forEach(([nm, pf], i) => {
+  const num = i + 1, colIdx = Math.floor(i / 10), row = i % 10;
+  const el = document.createElement('div');
+  el.className = 'ncell';
+  el.style.left = ((4 - colIdx) * 20 + 0.5) + '%';
+  el.style.top = (row * 10 + 0.5) + '%';
+  el.style.width = '19%';
+  el.style.height = '9%';
+  el.innerHTML = '<span class="nr">' + String(num).padStart(2, '0') + '</span><span class="nn">' + nm + '</span><div class="np">' + pf + '</div>';
+  namesEl.appendChild(el);
+  nameCells.push({ el, colIdx, row, order: (4 - colIdx) * 0.07 + row * 0.018 });
+});
+function cellPercent(num) {
+  const i = num - 1, colIdx = Math.floor(i / 10), row = i % 10;
+  return { left: (4 - colIdx) * 20 + 0.5, top: row * 10 + 0.5 };
+}
+
+const trackPips = [];
+const trackGroups = $('s3-track-groups');
+if (trackGroups) {
+  [{ label: '第一场', days: [[1, '入'], [2, '正'], [3, '出']] },
+   { label: '第二场', days: [[4, '入'], [5, '正'], [6, '出']] },
+   { label: '第三场', days: [[7, '入'], [8, '正'], [9, '出']] }].forEach(g => {
+    const gEl = document.createElement('div'); gEl.className = 'trg';
+    gEl.innerHTML = '<div class="glab">' + g.label + '</div>';
+    const pips = document.createElement('div'); pips.className = 'pips';
+    g.days.forEach(([n, ty]) => {
+      const p = document.createElement('span'); p.className = 'trp';
+      p.innerHTML = '<i>' + n + '</i><b>' + ty + '</b>';
+      pips.appendChild(p); trackPips[n] = p;
+    });
+    gEl.appendChild(pips); trackGroups.appendChild(gEl);
+  });
+}
+
+const wchars = [];
+const WCOLS = ['君子喻于义', '小人喻于利'];
+const wcolsEl = $('s3w-cols');
+if (wcolsEl) {
+  WCOLS.forEach(str => {
+    const col = document.createElement('div'); col.className = 'wcol';
+    Array.from(str).forEach(ch => {
+      const s = document.createElement('div'); s.className = 'wchar'; s.textContent = ch;
+      col.appendChild(s); wchars.push(s);
+    });
+    wcolsEl.appendChild(col);
+  });
+}
+function wpos(idx) {
+  const ci = Math.floor(idx / 5), r = idx % 5;
+  return { x: ci === 0 ? 462 : 398, y: 36 + r * 42 };
+}
+
+const gridEl = $('s3f-grid');
+const gridTiles = [];
+if (gridEl) {
+  SESS.forEach((s, si) => {
+    const row = document.createElement('div'); row.className = 's3f-row';
+    let h = '<div class="s3f-rowlab"><b>' + s.label + '</b><span>' + s.sub + '</span></div>';
+    DAYS.filter(d => d.sess === si).forEach(d => {
+      h += '<div class="dtile ' + d.cls + '"><div class="dn"><b>' + d.d + '</b><span>' + d.type + '</span></div>' +
+        '<div class="dd">' + d.date + '</div>' +
+        '<div class="dm"><span class="d1"></span>昼 <span class="d2"></span>夜' + (d.wx ? '<span class="wx">' + d.wx + '</span>' : '') + '</div></div>';
+    });
+    row.innerHTML = h; gridEl.appendChild(row);
+    Array.from(row.querySelectorAll('.dtile')).forEach(t => gridTiles.push(t));
+  });
+}
+
+const rowsEl = $('s5-rows');
+const boardRows = [];
+if (rowsEl) {
+  BOARD.forEach((b, i) => {
+    const el = document.createElement('div');
+    el.className = 'brow' + (b.you ? ' you' : '');
+    el.innerHTML = '<span class="rk">' + b.rk + '</span><span class="nm">' + b.nm +
+      (b.you ? ' <span class="you">YOU</span>' : '') +
+      '<span class="et' + (b.fail ? ' fail' : '') + '">' + b.et + '</span></span><span class="sc">' + b.sc + '</span>';
+    rowsEl.appendChild(el); boardRows.push(el);
+  });
+}
+
+const barsEl = $('s5-bars');
+const barFills = [];
+if (barsEl) {
+  BARS.forEach(b => {
+    const el = document.createElement('div'); el.className = 's5b';
+    el.innerHTML = '<span class="k">' + b.k + '</span><span class="bar"><i></i></span><span class="val">' + b.v + '<em>/' + b.m + '</em></span>';
+    barsEl.appendChild(el); barFills.push({ el: el.querySelector('i'), p: b.v / b.m });
+  });
+}
+
+/* ------------------------------------------------------------------ canvases */
+const cvDots = $('cv-dots'), ctxDots = cvDots ? cvDots.getContext('2d') : null;
+const cvStat = $('cv-stat'), ctxStat = cvStat ? cvStat.getContext('2d') : null;
+const cvS5 = $('cv-s5'), ctxS5 = cvS5 ? cvS5.getContext('2d') : null;
+const DOTS = { cols: 40, rows: 25, x0: 20, y0: 20, dx: (1640 - 40) / 39, dy: (690 - 40) / 24, red: 12 * 40 + 16 };
+function dotXY(cfg, col, row) {
+  return { x: cfg.x0 + col * cfg.dx + (hash(col * 31 + row * 17 + 3) - 0.5) * 7, y: cfg.y0 + row * cfg.dy + (hash(col * 13 + row * 41 + 7) - 0.5) * 5 };
+}
+function drawDotsS2(t) {
+  if (!ctxDots) return;
+  const W = cvDots.width, H = cvDots.height;
+  ctxDots.clearRect(0, 0, W, H);
+  if (t < 1.9) return;
+  const dim = t < 3.3 ? 1 : mix(1, 0.24, ease.inOutCubic(seg(t, 3.3, 3.78))) * mix(1, 0.62, ease.inOutCubic(seg(t, 5.1, 5.7)));
+  for (let i = 0; i < 1000; i++) {
+    if (i === DOTS.red) continue;
+    const col = i % 40, row = Math.floor(i / 40);
+    const p = dotXY(DOTS, col, row);
+    const delay = (col / 39) * 0.46 + hash(i * 3 + 1) * 0.16;
+    const rv = ease.outCubic(seg(t, 2.02 + delay, 2.02 + delay + 0.28));
+    if (rv <= 0) continue;
+    const h2 = hash(i * 7 + 5);
+    const base = 0.44 + h2 * 0.38;
+    const cool = h2 > 0.84;
+    ctxDots.beginPath();
+    ctxDots.arc(p.x, p.y, (2.4 + hash(i * 11 + 2) * 1.1) * (0.5 + 0.5 * rv), 0, Math.PI * 2);
+    ctxDots.fillStyle = cool ? 'rgba(176,198,200,' + (base * rv * dim).toFixed(3) + ')' : 'rgba(232,198,144,' + (base * rv * dim).toFixed(3) + ')';
+    ctxDots.fill();
+  }
+  // the red dot: "you"
+  const red = DOTS.red, rc = red % 40, rr = Math.floor(red / 40);
+  const rp = dotXY(DOTS, rc, rr);
+  const ig = ease.outBack(seg(t, 2.82, 3.08), 2.4);
+  const ra = seg(t, 2.8, 2.94);
+  if (ra > 0) {
+    // glow
+    const g = ctxDots.createRadialGradient(rp.x, rp.y, 0, rp.x, rp.y, 64);
+    g.addColorStop(0, 'rgba(255,120,80,' + (0.5 * ra).toFixed(3) + ')');
+    g.addColorStop(1, 'rgba(255,120,80,0)');
+    ctxDots.fillStyle = g;
+    ctxDots.beginPath(); ctxDots.arc(rp.x, rp.y, 64, 0, Math.PI * 2); ctxDots.fill();
+    // rings
+    for (let k = 0; k < 3; k++) {
+      let f;
+      if (t < 3.6) f = (t - 2.86) / 0.72 - k * 0.24;
+      else f = ((t - 3.6) / 1.5 + k * 0.33) % 1;
+      if (f > 0 && f < 1) {
+        ctxDots.beginPath(); ctxDots.arc(rp.x, rp.y, 13 + f * 42, 0, Math.PI * 2);
+        ctxDots.strokeStyle = 'rgba(224,96,63,' + ((1 - f) * (t < 3.6 ? 0.62 : 0.32)).toFixed(3) + ')';
+        ctxDots.lineWidth = 1.6; ctxDots.stroke();
+      }
+    }
+    ctxDots.beginPath(); ctxDots.arc(rp.x, rp.y, 8.2 * ig, 0, Math.PI * 2);
+    ctxDots.fillStyle = '#E0603F'; ctxDots.fill();
+    ctxDots.beginPath(); ctxDots.arc(rp.x, rp.y, 3.2 * ig, 0, Math.PI * 2);
+    ctxDots.fillStyle = '#FFE2C6'; ctxDots.fill();
+  }
+}
+function drawStatDots(t) {
+  if (!ctxStat) return;
+  const W = cvStat.width, H = cvStat.height, cfg = { x0: 16, y0: 16, dx: (W - 32) / 39, dy: (H - 32) / 24 };
+  ctxStat.clearRect(0, 0, W, H);
+  const goldSet = new Set(GOLD9);
+  for (let i = 0; i < 1000; i++) {
+    const col = i % 40, row = Math.floor(i / 40);
+    const x = cfg.x0 + col * cfg.dx + (hash(i * 3 + 2) - 0.5) * 2.4;
+    const y = cfg.y0 + row * cfg.dy + (hash(i * 5 + 4) - 0.5) * 2.0;
+    const delay = (col / 39) * 0.36 + hash(i + 9) * 0.12;
+    const rv = ease.outCubic(seg(t, 15.16 + delay, 15.16 + delay + 0.26));
+    if (rv <= 0) continue;
+    if (goldSet.has(i)) continue;
+    ctxStat.beginPath(); ctxStat.arc(x, y, 1.9 * (0.5 + 0.5 * rv), 0, Math.PI * 2);
+    ctxStat.fillStyle = 'rgba(232,198,144,' + (0.3 * rv).toFixed(3) + ')';
+    ctxStat.fill();
+  }
+  let gi = 0;
+  goldSet.forEach(i => {
+    const col = i % 40, row = Math.floor(i / 40);
+    const x = cfg.x0 + col * cfg.dx + (hash(i * 3 + 2) - 0.5) * 2.4;
+    const y = cfg.y0 + row * cfg.dy + (hash(i * 5 + 4) - 0.5) * 2.0;
+    const gp = ease.outBack(seg(t, 15.50 + gi * 0.045, 15.72 + gi * 0.045), 2.4);
+    if (gp > 0) {
+      const g = ctxStat.createRadialGradient(x, y, 0, x, y, 26);
+      g.addColorStop(0, 'rgba(240,180,94,.62)'); g.addColorStop(1, 'rgba(240,180,94,0)');
+      ctxStat.fillStyle = g; ctxStat.beginPath(); ctxStat.arc(x, y, 26, 0, Math.PI * 2); ctxStat.fill();
+      ctxStat.beginPath(); ctxStat.arc(x, y, 5.4 * gp, 0, Math.PI * 2);
+      ctxStat.fillStyle = '#FFDCA2'; ctxStat.fill();
+      ctxStat.beginPath(); ctxStat.arc(x, y, 8.8 * gp, 0, Math.PI * 2);
+      ctxStat.strokeStyle = 'rgba(240,180,94,.9)'; ctxStat.lineWidth = 1.4; ctxStat.stroke();
+    }
+    gi++;
+  });
+}
+function drawS5Dots(t) {
+  if (!ctxS5) return;
+  const W = cvS5.width, H = cvS5.height, cfg = { x0: 10, y0: 10, dx: (W - 20) / 49, dy: (H - 20) / 19 };
+  ctxS5.clearRect(0, 0, W, H);
+  const gold = new Set([47, 123, 208, 311, 426, 537, 648, 791, 902]);
+  const red = 12 * 50 + 31;
+  for (let i = 0; i < 1000; i++) {
+    if (i === red || gold.has(i)) continue;
+    const col = i % 50, row = Math.floor(i / 50);
+    const x = cfg.x0 + col * cfg.dx + (hash(i * 3 + 5) - 0.5) * 2.2;
+    const y = cfg.y0 + row * cfg.dy + (hash(i * 7 + 3) - 0.5) * 1.6;
+    const rv = ease.outCubic(seg(t, 17.42 + (col / 49) * 0.32 + hash(i + 2) * 0.1, 17.42 + (col / 49) * 0.32 + hash(i + 2) * 0.1 + 0.28));
+    if (rv <= 0) continue;
+    ctxS5.beginPath(); ctxS5.arc(x, y, 1.75 * (0.5 + 0.5 * rv), 0, Math.PI * 2);
+    ctxS5.fillStyle = 'rgba(232,198,144,' + (0.44 * rv).toFixed(3) + ')'; ctxS5.fill();
+  }
+  gold.forEach(i => {
+    const col = i % 50, row = Math.floor(i / 50);
+    const x = cfg.x0 + col * cfg.dx, y = cfg.y0 + row * cfg.dy;
+    const g = ctxS5.createRadialGradient(x, y, 0, x, y, 12);
+    g.addColorStop(0, 'rgba(240,180,94,.55)'); g.addColorStop(1, 'rgba(240,180,94,0)');
+    ctxS5.fillStyle = g; ctxS5.beginPath(); ctxS5.arc(x, y, 12, 0, Math.PI * 2); ctxS5.fill();
+    ctxS5.beginPath(); ctxS5.arc(x, y, 2.7, 0, Math.PI * 2); ctxS5.fillStyle = '#FFDCA2'; ctxS5.fill();
+  });
+  // red dot = you
+  const rc = red % 50, rr = Math.floor(red / 50);
+  const rx = cfg.x0 + rc * cfg.dx, ry = cfg.y0 + rr * cfg.dy;
+  const rp = ease.outBack(seg(t, 17.58, 17.84), 2.2);
+  if (rp > 0) {
+    const g = ctxS5.createRadialGradient(rx, ry, 0, rx, ry, 30);
+    g.addColorStop(0, 'rgba(255,120,80,.66)'); g.addColorStop(1, 'rgba(255,120,80,0)');
+    ctxS5.fillStyle = g; ctxS5.beginPath(); ctxS5.arc(rx, ry, 30, 0, Math.PI * 2); ctxS5.fill();
+    for (let k = 0; k < 2; k++) {
+      const f = ((t - 17.7) / 1.2 + k * 0.5) % 1;
+      if (f > 0 && f < 1) { ctxS5.beginPath(); ctxS5.arc(rx, ry, 7 + f * 18, 0, Math.PI * 2); ctxS5.strokeStyle = 'rgba(224,96,63,' + ((1 - f) * 0.6).toFixed(3) + ')'; ctxS5.lineWidth = 1.3; ctxS5.stroke(); }
+    }
+    ctxS5.beginPath(); ctxS5.arc(rx, ry, 5.4 * rp, 0, Math.PI * 2); ctxS5.fillStyle = '#E0603F'; ctxS5.fill();
+    ctxS5.beginPath(); ctxS5.arc(rx, ry, 2.2 * rp, 0, Math.PI * 2); ctxS5.fillStyle = '#FFE2C6'; ctxS5.fill();
+  }
+}
+
+/* ------------------------------------------------------------------ refs */
+const film = $('film'), stage = $('stage'), labelEl = $('scene-label'), capEl = $('caption'),
+  capEn = capEl.querySelector('.en'), capZh = capEl.querySelector('.zh'), progEl = $('progress-fill'), fadeEl = $('fade'), rainbg = $('rainbg');
+const SCENES = ['s1', 's2', 's3', 's4', 's5', 's6'].map($);
+const WINS = [
+  [0.00, 0.30, 1.80, 2.04],
+  [1.86, 2.10, 5.84, 6.04],
+  [5.86, 6.06, 12.86, 13.06],
+  [12.88, 13.08, 16.86, 17.06],
+  [16.88, 17.08, 19.86, 20.06],
+  [19.88, 20.10, 99, 99]
+];
+const LABELS = [
+  '01 / 06 · 开场 · BRAND',
+  '02 / 06 · 抽身 · THE DRAW',
+  '03 / 06 · 九天 · NINE DAYS',
+  '04 / 06 · 放榜 · THE LIST',
+  '05 / 06 · 结局 · THE ENDING',
+  '06 / 06 · 入场 · YOUR TURN'
+];
+
+/* ================================================================== S1 */
+const s1TitleSpans = Array.from($('s1-title').children);
+const s1Els = { art: $('s1-art'), kicker: $('s1-kicker'), seal: $('s1-seal'), en: $('s1-en'), rule: $('s1-rule'), slogan: $('s1-slogan'), sloganEn: $('s1-slogan-en'), meta: $('s1-meta'), note: $('s1-note'), title: $('s1-title') };
+function renderS1(t) {
+  const ap = ease.outCubic(seg(t, 0.00, 0.66));
+  s1Els.art.style.opacity = ap;
+  s1Els.art.style.transform = 'translateX(' + ((1 - ap) * 46) + 'px) scale(' + mix(1.055, 1.0, ease.outCubic(seg(t, 0, 2.0))) + ')';
+  inLeft(s1Els.kicker, t, 0.14, 0.28, 16);
+  for (let i = 0; i < s1TitleSpans.length; i++) {
+    const p = ease.outCubic(seg(t, 0.24 + i * 0.10, 0.68 + i * 0.10));
+    s1TitleSpans[i].style.opacity = p;
+    s1TitleSpans[i].style.transform = 'translateY(' + ((1 - p) * 66) + 'px)';
+  }
+  const nudge = Math.max(0, 1 - Math.abs(t - 0.64) / 0.14);
+  s1Els.title.style.transform = 'translateY(' + (nudge * 3) + 'px)';
+  const sp = seg(t, 0.55, 0.78), se = ease.outCubic(sp);
+  s1Els.seal.style.opacity = clamp(sp * 2.4);
+  s1Els.seal.style.transform = 'rotate(' + mix(7, 2.4, se) + 'deg) scale(' + mix(1.75, 1, se) + ')';
+  inUp(s1Els.en, t, 0.74, 0.38, 22);
+  s1Els.rule.style.transform = 'scaleX(' + ease.outCubic(seg(t, 0.86, 1.18)) + ')';
+  inUp(s1Els.slogan, t, 0.98, 0.32, 22);
+  inUp(s1Els.sloganEn, t, 1.12, 0.30, 16);
+  inUp(s1Els.meta, t, 1.28, 0.28, 12);
+  inUp(s1Els.note, t, 1.42, 0.26, 10);
+}
+
+/* ================================================================== S2 */
+const s2 = { kicker: $('s2-kicker'), wrap: $('s2-count-wrap'), count: $('s2-count'), you: $('s2-you'), cardA: $('s2-cardA'), cardB: $('s2-cardB'), stampA: $('s2-stampA'), stampB: $('s2-stampB'), map: $('s2-mapcard'), mapimg: $('s2-mapimg'), pin: $('s2-pin'), startline: $('s2-startline') };
+const pinLabel = s2.pin ? s2.pin.querySelector('b') : null;
+function renderS2(t) {
+  drawDotsS2(t);
+  inLeft(s2.kicker, t, 2.04, 0.28, 16);
+  const cp = ease.outCubic(seg(t, 2.06, 2.36)), cout = 1 - ease.inOutCubic(seg(t, 3.20, 3.46));
+  s2.wrap.style.opacity = Math.min(cp, cout);
+  s2.wrap.style.transform = 'translateY(' + ((1 - cp) * 16 - (1 - cout) * 12) + 'px)';
+  s2.count.textContent = fmt(Math.round(1000 * ease.outCubic(seg(t, 2.08, 2.62))));
+  // red dot tag
+  const yp = ease.outCubic(seg(t, 2.92, 3.16));
+  s2.you.style.opacity = yp;
+  s2.you.style.transform = 'translateY(' + ((1 - yp) * 12) + 'px)';
+  // card A (region)
+  const pa = ease.outCubic(seg(t, 3.28, 3.58));
+  s2.cardA.style.opacity = pa;
+  s2.cardA.style.transform = 'translateX(' + ((1 - pa) * -30) + 'px)';
+  const sa = seg(t, 3.44, 3.66), sae = ease.outBack(sa, 2.0);
+  s2.stampA.style.opacity = clamp(sa * 2.2);
+  s2.stampA.style.transform = 'rotate(-5deg) scale(' + mix(1.55, 1, sae) + ')';
+  // map
+  const pm = ease.outCubic(seg(t, 3.36, 3.70));
+  s2.map.style.opacity = pm;
+  s2.map.style.transform = 'translateY(' + ((1 - pm) * 34) + 'px)';
+  const zoom = mix(1.0, 1.32, ease.inOutCubic(seg(t, 3.48, 4.88)));
+  s2.mapimg.style.transform = 'scale(' + zoom + ')';
+  const pp = ease.outBack(seg(t, 3.84, 4.08), 2.2);
+  s2.pin.style.opacity = clamp(seg(t, 3.82, 3.96) * 1.5);
+  s2.pin.style.transform = 'translate(-50%,-50%) scale(' + mix(1.5, 1, pp) + ')';
+  if (pinLabel) pinLabel.style.opacity = ease.outCubic(seg(t, 4.06, 4.28));
+  // card B (family)
+  const pb = ease.outCubic(seg(t, 4.08, 4.38));
+  s2.cardB.style.opacity = pb;
+  s2.cardB.style.transform = 'translateX(' + ((1 - pb) * -30) + 'px)';
+  const sb = seg(t, 4.34, 4.56), sbe = ease.outBack(sb, 2.0);
+  s2.stampB.style.opacity = clamp(sb * 2.2);
+  s2.stampB.style.transform = 'rotate(5deg) scale(' + mix(1.55, 1, sbe) + ')';
+  // startline
+  const ps = ease.outCubic(seg(t, 5.12, 5.42));
+  s2.startline.style.opacity = ps;
+  s2.startline.style.transform = 'translateX(' + ((1 - ps) * -20) + 'px)';
+}
+
+/* ================================================================== S3 */
+/* Time order (matches the audio cue sheet): Day 6.00 · Night 7.10 · Rain 8.20 · Write 9.30 · Emergency 10.40 · Grid 11.50
+   DOM ids are stable; the map below assigns each block its window. */
+const S3MAP = {
+  s3a: [6.00, 7.10],   // 第 1 天 · 日 · 入场日
+  s3c: [7.10, 8.20],   // 第 5 天 · 十二夜 · 夜凉
+  s3e: [8.20, 9.30],   // 第 6 天 · 出场日 · 雨漏（游戏化事件）
+  s3b: [9.30, 10.40],  // 第 8 天 · 正场日 · 写卷
+  s3d: [10.40, 11.50], // 第 8 天 · 十五夜 · 巡场应急
+  s3f: [11.50, 13.00]  // 三场 · 九天六夜
+};
+const s3subs = {};
+Object.keys(S3MAP).forEach(id => {
+  const el = $(id);
+  s3subs[id] = { el, a: S3MAP[id][0], b: S3MAP[id][1], img: el.querySelector('.cellimg'), left: el.querySelector('.s3-left'), card: el.querySelector('.ecard') };
+});
+const s3el = {
+  track: $('s3-track'),
+  s3cPop: $('s3c-pop'), s3dPop: $('s3d-pop'), s3ePop: $('s3e-pop'),
+  dLight: $('s3d-light'), dTimer: $('s3d-timer'), dTimerLab: $('s3d-timerlab'),
+  eRain: $('s3e-rain'), eFlash: $('s3e-flash'), eTimer: $('s3e-timer'), eTimerLab: $('s3e-timerlab'),
+  wPanel: $('s3w-panel'), wBrush: $('s3w-brush'), wOk: $('s3w-ok'), wMarker: $('s3w-marker'), wPop: $('s3w-pop'),
+  fKick: document.querySelector('#s3f .s3f-kick'), fTitle: document.querySelector('#s3f .s3f-title'),
+  fEn: document.querySelector('#s3f .s3f-en'), fSum: $('s3f-sum'), fFoot: $('s3f-foot')
+};
+function renderS3(t) {
+  // sub-scene visibility (0.075 s crossfade; no black frames)
+  Object.keys(s3subs).forEach(id => {
+    const s = s3subs[id];
+    const pin = ease.outCubic(seg(t, s.a - 0.075, s.a + 0.008));
+    let pout;
+    if (id === 's3f') pout = 1 - ease.inOutCubic(seg(t, s.b - 0.02, s.b + 0.10));
+    else pout = 1 - ease.inOutCubic(seg(t, s.b - 0.078, s.b - 0.004));
+    const op = Math.min(pin, pout);
+    s.el.style.opacity = op;
+    s.el.style.visibility = op > 0.004 ? 'visible' : 'hidden';
+  });
+  // day counter track
+  const trOp = Math.min(ease.outCubic(seg(t, 6.06, 6.28)), 1 - ease.inOutCubic(seg(t, 11.38, 11.52)));
+  s3el.track.style.opacity = trOp;
+  let active = 1;
+  if (t >= 7.1) active = 5;
+  if (t >= 8.2) active = 6;
+  if (t >= 9.3) active = 8;
+  if (t >= 10.4) active = 8;
+  for (let n = 1; n <= 9; n++) {
+    const p = trackPips[n]; if (!p) continue;
+    p.classList.toggle('is-on', n === active);
+    p.classList.toggle('is-done', n < active);
+  }
+
+  /* ---- 6.00–7.10 · s3a · Day 1 ---- */
+  if (t >= 5.95 && t < 7.25) {
+    const s = s3subs.s3a;
+    s.img.style.transform = 'scale(' + mix(1.0, 1.055, ease.inOutCubic(seg(t, 6.0, 7.1))) + ')';
+    inLeft(s.left, t, 6.04, 0.30, 18);
+    inUp(s.card, t, 6.10, 0.32, 22);
+  }
+
+  /* ---- 7.10–8.20 · s3c · Night 5 (十二夜 · 夜凉) ---- */
+  if (t >= 7.0 && t < 8.35) {
+    const s = s3subs.s3c;
+    s.img.style.transform = 'scale(' + mix(1.0, 1.055, ease.inOutCubic(seg(t, 7.1, 8.2))) + ')';
+    inLeft(s.left, t, 7.14, 0.28, 18);
+    inUp(s.card, t, 7.16, 0.32, 22);
+    const pop = ease.outCubic(seg(t, 7.56, 7.72)), popout = 1 - ease.inOutCubic(seg(t, 8.02, 8.16));
+    s3el.s3cPop.style.opacity = Math.min(pop, popout);
+    s3el.s3cPop.style.transform = 'translateY(' + ((1 - pop) * 12) + 'px)';
+  }
+
+  /* ---- 8.20–9.30 · s3e · Rain 6 (雨漏 · 游戏化事件) ---- */
+  if (t >= 8.1 && t < 9.45) {
+    const s = s3subs.s3e;
+    s.img.style.transform = 'scale(' + mix(1.03, 1.08, ease.inOutCubic(seg(t, 8.2, 9.3))) + ')';
+    inLeft(s.left, t, 8.24, 0.28, 18);
+    inUp(s.card, t, 8.26, 0.30, 22);
+    s3el.eRain.style.backgroundPosition = '0 ' + ((t * 560) % 300).toFixed(1) + 'px, 0 ' + ((t * 380) % 460).toFixed(1) + 'px';
+    const fl = Math.max(0, 1 - Math.abs(t - 8.26) / 0.085) * 0.58 + Math.max(0, 1 - Math.abs(t - 8.78) / 0.07) * 0.36;
+    s3el.eFlash.style.opacity = fl.toFixed(3);
+    const tp = ease.inOutCubic(seg(t, 8.30, 8.96));
+    s3el.eTimer.style.width = mix(100, 18, tp) + '%';
+    s3el.eTimerLab.textContent = t < 8.78 ? '先移卷 · 再护烛' : '压油布 · 稳住卷角';
+    const pop = ease.outCubic(seg(t, 8.70, 8.84)), popout = 1 - ease.inOutCubic(seg(t, 9.00, 9.14));
+    s3el.s3ePop.style.opacity = Math.min(pop, popout);
+    s3el.s3ePop.style.transform = 'translateY(' + ((1 - pop) * 12) + 'px)';
+  }
+
+  /* ---- 9.30–10.40 · s3b · Write 8 (正场日 · 写卷/运笔) ---- */
+  if (t >= 9.2 && t < 10.55) {
+    const s = s3subs.s3b;
+    s.img.style.transform = 'scale(' + mix(1.0, 1.055, ease.inOutCubic(seg(t, 9.3, 10.4))) + ')';
+    inLeft(s.left, t, 9.34, 0.28, 18);
+    inUp(s3el.wPanel, t, 9.34, 0.32, 26);
+    const f = clamp((t - 9.42) / 0.065, 0, 9);
+    for (let k = 0; k < wchars.length; k++) {
+      const w = wchars[k];
+      const p = ease.outCubic(seg(t, 9.42 + k * 0.065, 9.42 + k * 0.065 + 0.11));
+      w.style.opacity = p;
+      w.style.transform = 'translateY(' + ((1 - p) * 10) + 'px) scale(' + mix(1.18, 1, p) + ')';
+      w.classList.toggle('cur', k === Math.floor(f) && t < 10.18);
+    }
+    const bp = t >= 9.36 && t < 10.2 ? 1 : 0;
+    s3el.wBrush.style.opacity = bp;
+    if (bp) {
+      const idx = Math.floor(clamp(f, 0, 9));
+      const pos = wpos(idx);
+      s3el.wBrush.style.left = (pos.x - 7 + (f - idx) * 8) + 'px';
+      s3el.wBrush.style.top = (pos.y - 7 + (f - idx) * 10) + 'px';
+    }
+    const mp = seg(t, 9.40, 10.06);
+    s3el.wMarker.style.left = (mix(3, 73, mp)) + '%';
+    s3el.wMarker.style.opacity = t < 10.2 ? 1 : 0.55;
+    const okp = seg(t, 10.0, 10.12), oke = ease.outBack(okp, 2.2);
+    s3el.wOk.style.opacity = clamp(okp * 2);
+    s3el.wOk.style.transform = 'rotate(-4deg) scale(' + mix(1.6, 1, oke) + ')';
+    inUp(s3el.wPop, t, 10.14, 0.16, 12);
+  }
+
+  /* ---- 10.40–11.50 · s3d · Emergency 8 (十五夜 · 巡场) ---- */
+  if (t >= 10.3 && t < 11.65) {
+    const s = s3subs.s3d;
+    const shake = Math.max(0, 1 - Math.abs(t - 10.48) / 0.3) * 5;
+    s.img.style.transform = 'translateX(' + (Math.sin((t - 10.48) * 62) * shake) + 'px) scale(' + mix(1.02, 1.07, ease.inOutCubic(seg(t, 10.4, 11.5))) + ')';
+    inLeft(s.left, t, 10.44, 0.26, 18);
+    inUp(s.card, t, 10.46, 0.28, 22);
+    const lp = ease.inOutCubic(seg(t, 10.42, 11.42));
+    s3el.dLight.style.left = mix(650, 1400, lp) + 'px';
+    s3el.dLight.style.opacity = Math.min(seg(t, 10.42, 10.6), 1 - seg(t, 11.36, 11.48));
+    const tp = ease.inOutCubic(seg(t, 10.52, 11.22));
+    s3el.dTimer.style.width = mix(100, 16, tp) + '%';
+    s3el.dTimerLab.textContent = t < 11.18 ? '端坐勿动 · 保持笔势' : '稳住 · 巡场走过';
+    const pop = ease.outCubic(seg(t, 11.12, 11.26)), popout = 1 - ease.inOutCubic(seg(t, 11.38, 11.50));
+    s3el.s3dPop.style.opacity = Math.min(pop, popout);
+    s3el.s3dPop.style.transform = 'translateY(' + ((1 - pop) * 12) + 'px)';
+  }
+
+  /* ---- 11.50–13.00 · s3f · Nine-day grid ---- */
+  if (t >= 11.4) {
+    inLeft(s3el.fKick, t, 11.54, 0.26, 16);
+    inUp(s3el.fTitle, t, 11.56, 0.32, 26);
+    inUp(s3el.fEn, t, 11.66, 0.30, 16);
+    for (let i = 0; i < gridTiles.length; i++) {
+      const p = ease.outCubic(seg(t, 11.60 + i * 0.055, 11.84 + i * 0.055));
+      gridTiles[i].style.opacity = p;
+      gridTiles[i].style.transform = 'translateY(' + ((1 - p) * 18) + 'px)';
+    }
+    inUp(s3el.fSum, t, 12.14, 0.30, 22);
+    inUp(s3el.fFoot, t, 12.26, 0.28, 12);
+  }
+}
+
+/* ================================================================== S4 */
+const s4 = {
+  scrollwrap: $('s4-scrollwrap'), plaque: $('s4-plaque'), kick: $('s4-kick'), title: $('s4-title'),
+  sub: $('s4-sub'), sub2: $('s4-sub2'), search: $('s4-search'), typed: $('s4-typed'), caret: $('s4-caret'),
+  found: $('s4-found'), foundseal: $('s4-foundseal'), foot: $('s4-foot'), hl: $('s4-hl'), ring: $('s4-ring'),
+  scrim: $('s4-scrim'), stat: $('s4-stat'), skick: $('s4-skick'), big: $('s4-big'), bignum: document.querySelector('#s4-big .num'),
+  slabel: $('s4-slabel'), chips: $('s4-chips'), foot2: $('s4-foot2'), card: $('s4-card'),
+  n9: document.querySelector('#s4-card .n9'), cav: document.querySelector('#s4-card .cav'), cav2: document.querySelector('#s4-card .cav2')
+};
+const chipEls = Array.from(s4.chips.children);
+const SCAN = [8, 22, 36, 47];
+function renderS4(t) {
+  // list layer
+  const ps = ease.outCubic(seg(t, 13.02, 13.42));
+  s4.scrollwrap.style.opacity = ps;
+  s4.scrollwrap.style.transform = 'translateY(' + ((1 - ps) * 40) + 'px)';
+  const pp = ease.outCubic(seg(t, 13.04, 13.30));
+  s4.plaque.style.opacity = pp;
+  s4.plaque.style.transform = 'rotate(' + mix(-3, 0, pp) + 'deg) scale(' + mix(1.16, 1, pp) + ')';
+  inLeft(s4.kick, t, 13.08, 0.26, 16);
+  inUp(s4.title, t, 13.10, 0.32, 28);
+  inUp(s4.sub, t, 13.24, 0.28, 16);
+  inUp(s4.sub2, t, 13.34, 0.28, 12);
+  inUp(s4.search, t, 13.26, 0.28, 16);
+  for (let i = 0; i < nameCells.length; i++) {
+    const c = nameCells[i];
+    const p = ease.outCubic(seg(t, 13.07 + c.order, 13.37 + c.order));
+    c.el.style.opacity = p;
+    c.el.style.transform = 'translateY(' + ((1 - p) * 12) + 'px)';
+  }
+  // typing
+  const n = t < 13.34 ? 0 : t < 13.46 ? 1 : t < 13.58 ? 2 : 3;
+  s4.typed.textContent = '陈砚秋'.slice(0, n);
+  s4.caret.style.opacity = (t < 14.2 && ((t * 2.2) % 1) < 0.58) ? 1 : 0;
+  // highlight scan
+  let num = 47, hlop = 0;
+  if (t >= 13.70) {
+    hlop = 1;
+    if (t < 13.82) num = SCAN[0];
+    else if (t < 13.94) num = SCAN[1];
+    else if (t < 14.06) num = SCAN[2];
+    else num = 47;
+  }
+  const cp = cellPercent(num);
+  s4.hl.style.left = cp.left + '%'; s4.hl.style.top = cp.top + '%';
+  s4.hl.style.opacity = hlop;
+  const rp = ease.outBack(seg(t, 14.22, 14.40), 2.2);
+  const r47 = cellPercent(47);
+  s4.ring.style.left = r47.left + '%'; s4.ring.style.top = r47.top + '%';
+  s4.ring.style.opacity = clamp(seg(t, 14.22, 14.32) * 1.6);
+  s4.ring.style.transform = 'scale(' + mix(1.35, 1, rp) + ')';
+  // found card
+  const fp = ease.outCubic(seg(t, 14.24, 14.50));
+  s4.found.style.opacity = fp;
+  s4.found.style.transform = 'translateY(' + ((1 - fp) * 22) + 'px)';
+  const fsp = seg(t, 14.36, 14.58), fse = ease.outBack(fsp, 2.1);
+  s4.foundseal.style.opacity = clamp(fsp * 2.2);
+  s4.foundseal.style.transform = 'rotate(4deg) scale(' + mix(1.6, 1, fse) + ')';
+  inUp(s4.foot, t, 14.32, 0.3, 10);
+
+  // 0.94% overlay
+  const sc = ease.inOutCubic(seg(t, 14.80, 15.06));
+  s4.scrim.style.opacity = sc;
+  const statVisible = t >= 14.78;
+  s4.stat.style.visibility = statVisible ? 'visible' : 'hidden';
+  s4.stat.style.opacity = seg(t, 14.82, 14.98);
+  if (statVisible) {
+    inLeft(s4.skick, t, 14.90, 0.26, 16);
+    const bp = ease.outCubic(seg(t, 14.90, 15.30));
+    s4.big.style.opacity = bp;
+    s4.big.style.transform = 'translateY(' + ((1 - bp) * 26) + 'px) scale(' + mix(1.06, 1, bp) + ')';
+    s4.bignum.textContent = (0.94 * ease.outCubic(seg(t, 14.92, 15.34))).toFixed(2);
+    inUp(s4.slabel, t, 15.06, 0.28, 16);
+    for (let i = 0; i < chipEls.length; i++) inUp(chipEls[i], t, 15.26 + i * 0.09, 0.24, 12);
+    inUp(s4.foot2, t, 15.50, 0.28, 12);
+    const cp2 = ease.outCubic(seg(t, 15.16, 15.50));
+    s4.card.style.opacity = cp2;
+    s4.card.style.transform = 'translateY(' + ((1 - cp2) * 28) + 'px)';
+    drawStatDots(t);
+    inUp(s4.n9, t, 15.54, 0.28, 12);
+    inUp(s4.cav, t, 15.72, 0.28, 10);
+    inUp(s4.cav2, t, 15.86, 0.26, 8);
+  }
+}
+
+/* ================================================================== S5 */
+const s5 = {
+  kick: $('s5-kick'), endtag: $('s5-endtag'), seal: $('s5-seal'), title: $('s5-title'), en: $('s5-en'),
+  sub: $('s5-sub'), suben: $('s5-sub-en'), over: $('s5-over'), pct: $('s5-pct'), rank: $('s5-rank'),
+  dotlab: $('s5-dotlab'), score: $('s5-score'), scorenum: $('s5-scorenum'), scorebig2: $('s5-scorebig2'),
+  board: $('s5-board'), bfoot: $('s5-bfoot')
+};
+function renderS5(t) {
+  drawS5Dots(t);
+  inLeft(s5.kick, t, 17.04, 0.26, 16);
+  inUp(s5.endtag, t, 17.12, 0.26, 10);
+  const sp = seg(t, 17.06, 17.32), se = ease.outCubic(sp);
+  s5.seal.style.opacity = clamp(sp * 2.4);
+  s5.seal.style.transform = 'rotate(' + mix(6, 2.5, se) + 'deg) scale(' + mix(1.6, 1, se) + ')';
+  inUp(s5.title, t, 17.08, 0.34, 34);
+  inUp(s5.en, t, 17.24, 0.30, 20);
+  inUp(s5.sub, t, 17.36, 0.28, 18);
+  inUp(s5.suben, t, 17.44, 0.28, 14);
+  const op = ease.outCubic(seg(t, 17.56, 17.86));
+  s5.over.style.opacity = op;
+  s5.over.style.transform = 'translateY(' + ((1 - op) * 16) + 'px)';
+  s5.pct.textContent = Math.round(63 * ease.outCubic(seg(t, 17.64, 18.28)));
+  inUp(s5.rank, t, 17.90, 0.28, 12);
+  inUp(s5.dotlab, t, 17.54, 0.26, 8);
+  const cvp = ease.outCubic(seg(t, 17.46, 17.72));
+  cvS5.style.opacity = cvp;
+  cvS5.style.transform = 'translateY(' + ((1 - cvp) * 12) + 'px)';
+
+  // score card
+  const scp = ease.outCubic(seg(t, 17.56, 17.86));
+  s5.score.style.opacity = scp;
+  s5.score.style.transform = 'translateY(' + ((1 - scp) * 24) + 'px)';
+  s5.scorenum.textContent = Math.round(630 * ease.outCubic(seg(t, 18.10, 18.72)));
+  inUp(s5.scorebig2, t, 17.88, 0.28, 10);
+  for (let i = 0; i < barFills.length; i++) {
+    const f = ease.outCubic(seg(t, 18.12 + i * 0.06, 18.66 + i * 0.06));
+    barFills[i].el.style.width = (barFills[i].p * f * 100).toFixed(1) + '%';
+  }
+  // board
+  const bp = ease.outCubic(seg(t, 18.88, 19.08));
+  s5.board.style.opacity = bp;
+  s5.board.style.transform = 'translateY(' + ((1 - bp) * 24) + 'px)';
+  for (let i = 0; i < boardRows.length; i++) {
+    const a0 = i === 3 ? 19.46 : 19.04 + i * 0.08;
+    const p = ease.outCubic(seg(t, a0, a0 + 0.24));
+    boardRows[i].style.opacity = p;
+    boardRows[i].style.transform = 'translateY(' + ((1 - p) * 14) + 'px)';
+  }
+  // "you" row ping at 19.55
+  const yg = Math.max(0, 1 - Math.abs(t - 19.60) / 0.32);
+  if (boardRows[3]) boardRows[3].style.boxShadow = 'inset 3px 0 0 #F0B45E, 0 0 ' + (yg * 34).toFixed(1) + 'px rgba(240,180,94,' + (yg * 0.55).toFixed(3) + ')';
+  inUp(s5.bfoot, t, 19.72, 0.26, 8);
+}
+
+/* ================================================================== S6 */
+const s6 = {
+  art: $('s6-art'), artcap: $('s6-artcap'), kicker: $('s6-kicker'), seal: $('s6-seal'), title: $('s6-title'),
+  en: $('s6-en'), rule: $('s6-rule'), slogan: $('s6-slogan'), sloganEn: $('s6-slogan-en'), thesis: $('s6-thesis'),
+  ctarow: $('s6-ctarow'), cta: $('s6-cta'), ctanote: $('s6-ctanote'), links: $('s6-links'), disc: $('s6-disc'), credit: $('s6-credit')
+};
+const s6TitleSpans = Array.from(s6.title.children);
+function renderS6(t) {
+  const ap = ease.outCubic(seg(t, 20.02, 20.52));
+  s6.art.style.opacity = ap;
+  s6.art.style.transform = 'translateX(' + ((1 - ap) * 42) + 'px) scale(' + mix(1.03, 1, ap) + ')';
+  inUp(s6.artcap, t, 20.48, 0.28, 10);
+  inLeft(s6.kicker, t, 20.08, 0.28, 16);
+  for (let i = 0; i < s6TitleSpans.length; i++) {
+    const p = ease.outCubic(seg(t, 20.12 + i * 0.08, 20.44 + i * 0.08));
+    s6TitleSpans[i].style.opacity = p;
+    s6TitleSpans[i].style.transform = 'translateY(' + ((1 - p) * 56) + 'px)';
+  }
+  const sp = seg(t, 20.26, 20.48), se = ease.outCubic(sp);
+  s6.seal.style.opacity = clamp(sp * 2.4);
+  s6.seal.style.transform = 'rotate(' + mix(7, 2.4, se) + 'deg) scale(' + mix(1.7, 1, se) + ')';
+  inUp(s6.en, t, 20.40, 0.30, 20);
+  s6.rule.style.transform = 'scaleX(' + ease.outCubic(seg(t, 20.46, 20.74)) + ')';
+  inUp(s6.slogan, t, 20.50, 0.30, 18);
+  inUp(s6.sloganEn, t, 20.58, 0.28, 14);
+  inUp(s6.thesis, t, 20.68, 0.28, 12);
+  const cp = ease.outCubic(seg(t, 20.52, 20.84));
+  s6.ctarow.style.opacity = cp;
+  s6.ctarow.style.transform = 'translateY(' + ((1 - cp) * 22) + 'px)';
+  s6.cta.style.transform = 'scale(' + mix(1.06, 1, cp) + ')';
+  inUp(s6.links, t, 20.84, 0.28, 14);
+  inUp(s6.disc, t, 21.00, 0.30, 12);
+  inUp(s6.credit, t, 21.14, 0.26, 8);
+}
+
+/* ================================================================== master */
+function applyScenes(t) {
+  for (let i = 0; i < SCENES.length; i++) {
+    const w = WINS[i];
+    const pin = ease.outCubic(seg(t, w[0], w[1]));
+    const pout = 1 - ease.inOutCubic(seg(t, w[2], w[3]));
+    const op = Math.min(pin, pout);
+    const el = SCENES[i];
+    el.style.opacity = op;
+    el.style.visibility = op > 0.003 ? 'visible' : 'hidden';
+  }
+}
+function applyChrome(t) {
+  const tbo = Math.min(ease.outCubic(seg(t, 0.10, 0.42)), 1 - ease.inOutCubic(seg(t, 22.36, 22.76)));
+  $('topbar').style.opacity = tbo;
+  let li = 0;
+  if (t >= 2.0) li = 1;
+  if (t >= 6.0) li = 2;
+  if (t >= 13.0) li = 3;
+  if (t >= 17.0) li = 4;
+  if (t >= 20.0) li = 5;
+  if (labelEl.dataset.i !== String(li)) { labelEl.dataset.i = String(li); labelEl.textContent = LABELS[li]; }
+  progEl.style.width = (clamp(t / DUR) * 100) + '%';
+  // caption
+  let active = -1;
+  for (let i = 0; i < CUES.length; i++) { if (t >= CUES[i].start && t <= CUES[i].end) { active = i; break; } }
+  if (active < 0) {
+    capEl.style.opacity = 0;
+  } else {
+    const c = CUES[active];
+    if (capEl.dataset.i !== String(c.i)) { capEl.dataset.i = String(c.i); capEn.textContent = c.en; capZh.textContent = c.zh; }
+    const pin = ease.outCubic(seg(t, c.start, c.start + 0.22));
+    const pout = 1 - ease.inOutCubic(seg(t, c.end - 0.2, c.end));
+    capEl.style.opacity = Math.min(pin, pout);
+    capEl.style.transform = 'translateX(-50%) translateY(' + ((1 - pin) * 12) + 'px)';
+  }
+  // fade in/out
+  const fin = 1 - ease.outCubic(seg(t, 0.0, 0.42));
+  const fout = ease.inOutCubic(seg(t, 22.42, 23.0));
+  fadeEl.style.opacity = Math.max(fin, fout);
+  // ambient rain background
+  let rw = 0.13;
+  if (t >= 5.9 && t < 13.0) rw = 0.0;
+  else if (t >= 13.0 && t < 17.0) rw = 0.04;
+  else if (t >= 17.0 && t < 20.0) rw = 0.10;
+  else if (t >= 20.0) rw = 0.14;
+  rainbg.style.opacity = rw * Math.min(ease.outCubic(seg(t, 0.15, 0.6)), 1 - ease.inOutCubic(seg(t, 22.38, 22.78)));
+  rainbg.style.transform = 'translateY(' + (((t * 58) % 140) - 140) + 'px)';
+}
+function setTime(t) {
+  t = clamp(t, 0, DUR);
+  applyScenes(t);
+  applyChrome(t);
+  if (t < 2.4) renderS1(t);
+  if (t > 1.7 && t < 6.2) renderS2(t);
+  if (t > 5.85 && t < 13.25) renderS3(t);
+  if (t > 12.8 && t < 17.3) renderS4(t);
+  if (t > 16.8 && t < 20.3) renderS5(t);
+  if (t > 19.8) renderS6(t);
+}
+window.setTime = setTime;
+window.DURATION = DUR;
+window.CUES = CUES;
+
+/* ================================================================== preview / capture */
+const params = new URLSearchParams(location.search);
+const capture = params.has('capture');
+if (capture) document.body.classList.add('capture');
+let playing = false, raf = null, playStart = 0, playFrom = 0, curT = 0, muted = false, audioBlocked = false;
+const audio = $('cue'), hint = $('hint');
+function fit() {
+  const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+  const x = (window.innerWidth - 1920 * s) / 2, y = (window.innerHeight - 1080 * s) / 2;
+  stage.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+}
+window.addEventListener('resize', fit);
+fit();
+function fmtT(t) { const m = Math.floor(t / 60), s = Math.floor(t % 60); return m + ':' + (s < 10 ? '0' : '') + s; }
+function updHint() { const el = document.getElementById('hint-t'); if (el) el.textContent = fmtT(curT) + ' / ' + fmtT(DUR); }
+function tryAudioStart() {
+  if (!audio || capture || muted) return;
+  try {
+    audio.currentTime = Math.max(0, Math.min(DUR - 0.05, playFrom));
+    const p = audio.play();
+    if (p && p.catch) p.catch(() => { audioBlocked = true; });
+  } catch (e) { audioBlocked = true; }
+}
+if (audio) audio.addEventListener('playing', () => { try { if (playing && !muted) audio.currentTime = Math.max(0, Math.min(DUR - 0.05, curT)); } catch (e) {} });
+function tick(now) {
+  if (!playing) return;
+  let t = playFrom + (now - playStart) / 1000;
+  if (t >= DUR) {
+    t = DUR; curT = DUR; setTime(DUR); updHint();
+    playing = false;
+    if (audio) { try { audio.pause(); } catch (e) {} }
+    if (hint) hint.innerHTML = '<b>SPACE / 点击</b> 重播 · <b>←</b> 回到开头 · <b>R</b> 重播';
+    return;
+  }
+  curT = t; setTime(t); updHint();
+  if (audio && !audio.paused && !muted && Math.abs(audio.currentTime - t) > 0.16) { try { audio.currentTime = t; } catch (e) {} }
+  raf = requestAnimationFrame(tick);
+}
+function startPlay(from) {
+  if (from !== undefined) { playFrom = from; curT = from; setTime(from); }
+  else { playFrom = curT; }
+  if (playFrom >= DUR - 0.02) { playFrom = 0; curT = 0; setTime(0); }
+  playing = true;
+  playStart = performance.now() - playFrom * 1000;
+  if (hint) hint.innerHTML = '<b>SPACE</b> 播放/暂停 · <b>← →</b> 跳转 1s · <b>R</b> 重播 · <b>M</b> 静音 · 点击画面切换 · <span id="hint-t"></span>';
+  updHint();
+  tryAudioStart();
+  if (raf) cancelAnimationFrame(raf);
+  raf = requestAnimationFrame(tick);
+}
+function pause() {
+  playing = false;
+  if (raf) cancelAnimationFrame(raf);
+  if (audio) { try { audio.pause(); } catch (e) {} }
+  if (hint) { hint.innerHTML = '<b>SPACE</b> 继续播放 · <b>← →</b> 跳转 1s · <b>R</b> 重播 · <b>M</b> 静音 · 点击画面切换 · <span id="hint-t"></span>'; updHint(); }
+}
+function toggle() { if (playing) pause(); else startPlay(); }
+function seekTo(t) {
+  curT = clamp(t, 0, DUR);
+  if (playing) { playFrom = curT; playStart = performance.now() - curT * 1000; if (audio && !audio.paused) { try { audio.currentTime = curT; } catch (e) {} } }
+  setTime(curT); updHint();
+}
+function onFirstGesture() {
+  if (audioBlocked && playing && audio && !muted) {
+    audioBlocked = false;
+    try { audio.currentTime = curT; const p = audio.play(); if (p && p.catch) p.catch(() => { audioBlocked = true; }); } catch (e) {}
+  }
+}
+window.addEventListener('click', () => { if (capture) return; onFirstGesture(); toggle(); });
+window.addEventListener('keydown', e => {
+  if (capture) return;
+  if (e.code === 'Space') { e.preventDefault(); onFirstGesture(); toggle(); }
+  else if (e.code === 'ArrowRight') { e.preventDefault(); seekTo(curT + 1); }
+  else if (e.code === 'ArrowLeft') { e.preventDefault(); seekTo(curT - 1); }
+  else if (e.code === 'KeyR') { e.preventDefault(); seekTo(0); if (!playing) startPlay(0); }
+  else if (e.code === 'KeyM') { e.preventDefault(); muted = !muted; if (audio) audio.muted = muted; }
+});
+window.playFilm = () => { if (!capture) startPlay(); };
+window.pauseFilm = () => { if (!capture && playing) pause(); };
+
+if (params.has('t')) {
+  curT = clamp(parseFloat(params.get('t')) || 0, 0, DUR);
+  setTime(curT); updHint();
+} else if (!capture) {
+  setTime(0); updHint();
+  startPlay(0);
+} else {
+  setTime(0);
+}
+if (!capture) {
+  setTimeout(() => { if (hint && playing) hint.style.opacity = '0.35'; }, 7000);
+}
+
+/* ---------- ready gate ---------- */
+async function ready() {
+  try { await Promise.all([document.fonts.load('900 100px TrailerSerif'), document.fonts.load('500 40px Newsreader'), document.fonts.load('italic 500 40px Newsreader'), document.fonts.load('400 14px PlexMono')]); } catch (e) {}
+  try { await document.fonts.ready; } catch (e) {}
+  const imgs = Array.from(document.images);
+  await Promise.all(imgs.map(im => (im.decode ? im.decode().catch(() => {}) : Promise.resolve())));
+  for (let tt = 0; tt <= DUR; tt += 0.5) setTime(tt);
+  const initial = params.has('t') ? clamp(parseFloat(params.get('t')) || 0, 0, DUR) : (capture ? 0 : curT);
+  setTime(initial);
+  window.__FILM_READY__ = true;
+  document.documentElement.dataset.ready = '1';
+}
+ready();
+})();
+
+</script>
+</body>
+</html>

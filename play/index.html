@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>科举模拟 · KEJU SIMULATOR — 灯下铸卷｜一千人入场，一张榜定终身</title>
+<meta name="description" content="《科举模拟 / KEJU SIMULATOR》V3「灯下铸卷」：抽一个无法选择的出身，在号舍九天里落笔、添烛、收笔、压卷、交卷。朱批签袋、卷阶卷值、文思泉涌反应条、文房构筑与场额博弈；没有语文题，历史参照 0.94% 只作背景。5–15 分钟，无需登录，可静音。">
+<meta name="author" content="Curated by Evan · AI 协作制作">
+<meta name="theme-color" content="#0B0F10">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="./">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="科举模拟 · KEJU SIMULATOR">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="科举模拟 · KEJU SIMULATOR — 灯下铸卷">
+<meta property="og:description" content="一千人入场，一张榜定终身。抽一个无法选择的出身，在号舍九天里铸一张卷：朱批签袋、卷阶卷值、文思泉涌反应条、文房构筑、压卷与场额。没有语文题。">
+<meta property="og:image" content="../assets/og/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="科举模拟 · KEJU SIMULATOR — 灯下铸卷">
+<meta name="twitter:description" content="一千人入场，一张榜定终身。5–15 分钟的历史模拟：签袋、卷阶、文思反应条、文房构筑与场额博弈；没有语文题。">
+<meta name="twitter:image" content="../assets/og/og-home.png">
+<link rel="stylesheet" href="css/v3.css">
+<link rel="stylesheet" href="css/reaction.css">
+</head>
+<body>
+<a class="kj3-skip" href="#app">跳到游戏 / Skip to the game</a>
+
+<div id="app" class="kj3-app" aria-busy="true">
+  <div class="kj3-boot" role="status" aria-live="polite">
+    <div class="kj3-boot-inner">
+      <span class="kj3-boot-seal" aria-hidden="true">考</span>
+      <h1>科举模拟</h1>
+      <p class="kj3-boot-en">KEJU SIMULATOR · 灯下铸卷</p>
+      <p class="kj3-boot-note">研墨中… <span lang="en">Grinding ink…</span></p>
+    </div>
+  </div>
+</div>
+
+<div id="kj3-modal-root"></div>
+<!-- Reaction overlay host: direct child of body, no transform/filter/contain ancestor (KJ3Reactions renders a fixed layer into it). -->
+<div id="kj3-reaction-host"></div>
+<div id="kj3-toast" class="kj3-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="kj3-live" class="sr-only" role="status" aria-live="assertive" aria-atomic="true"></div>
+
+<noscript>
+  <div class="kj3-noscript">
+    <p class="kj3-noscript-title"><strong>《科举模拟》需要 JavaScript</strong></p>
+    <p>本游戏是纯静态的交互模拟，请开启 JavaScript 后刷新页面。也可以先读深读六章：<a href="../zh/exhibition/">金榜六章</a> · <a href="../en/exhibition/">The Golden List</a>。</p>
+  </div>
+</noscript>
+
+<!-- Loading order fixed by design/12-v3-implementation-plan.md §2.1 (classic scripts, no bundler, no external requests) -->
+<script src="data/config.js"></script>
+<script src="data/world.js"></script>
+<script src="data/relics.js"></script>
+<script src="data/reviews.js"></script>
+<script src="data/events.js"></script>
+<script src="data/strings.js"></script>
+<script src="data/en.js"></script>
+<script src="js/v3-reactions.js"></script>
+<script src="js/v3-engine.js"></script>
+<script src="js/v3-audio.js"></script>
+<script src="js/v3-ui.js"></script>
+<script src="js/v3-main.js"></script>
+</body>
+</html>

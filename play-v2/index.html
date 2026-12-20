@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>科举模拟 · KEJU SIMULATOR —— 一千人入场，一张榜定终身</title>
+<meta name="description" content="《科举模拟 / KEJU SIMULATOR》：一个 5–15 分钟的 2D 科举历史模拟游戏。抽一个无法选择的出身，在号舍里度过九天六夜，写卷、破题、避讳、应变，最后回到 1,000 个点里看你的红点落在哪。历史参照 0.94% 只作背景；中举由表现分与中举线决定。">
+<meta name="theme-color" content="#101517">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:title" content="科举模拟 · KEJU SIMULATOR">
+<meta property="og:description" content="一千人入场，一张榜定终身。用九天六夜，把一张卷子写进一千个人的命运里。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='4' fill='%23A63B2A'/%3E%3Crect x='6' y='6' width='52' height='52' rx='2' fill='none' stroke='%23F8F2E3' stroke-opacity='.6' stroke-width='2'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Songti SC, STSong, serif' font-size='38' font-weight='900' fill='%23F8F2E3'%3E考%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/minigames.css">
+</head>
+<body>
+<a class="kj-skip" href="#app">跳到游戏 / Skip to the game</a>
+<div id="app" class="kj-app">
+  <div class="kj-boot paper-surface">
+    <div class="kj-boot-inner"><span class="kj-boot-seal" aria-hidden="true">考</span><h1>科举模拟</h1><p>KEJU SIMULATOR · 研墨中…</p></div>
+  </div>
+</div>
+<div id="kj-modal-root"></div>
+<div id="kj-toast" class="kj-toast" role="status" aria-live="polite"></div>
+<noscript>
+  <div class="kj-noscript"><p class="kj-noscript-title"><strong>《科举模拟》需要 JavaScript</strong></p><p>本游戏是纯静态的交互模拟，请开启 JavaScript 后刷新页面；或阅读深读展览：<a href="../zh/exhibition/">金榜六章</a>。</p></div>
+</noscript>
+<script src="data/game-data.js"></script>
+<script src="data/content.js"></script>
+<script src="js/state.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/audio.js"></script>
+<script src="assets/art/map/map-data.js"></script>
+<script src="js/minigames.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

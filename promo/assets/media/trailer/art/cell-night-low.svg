@@ -1,0 +1,623 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kj-cell state-night candle-low" viewBox="0 0 900 600" width="900" height="600" role="img" aria-labelledby="cellTitle cellDesc">
+<title id="cellTitle">号舍 · night（科举模拟 · 原创场景示意）</title>
+<desc id="cellDesc">号舍内景（原创示意，非历史图像）：三面青砖墙、两道砖槽、两块活动木板、油布门帘；考生伏案写卷，案头一烛；约 1.3–1.4 平方米，九天六夜。画面为类型化示意，非具体贡院测绘。</desc>
+<style>
+.kj-cell{background:#0B0F10;display:block;font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif}
+.kj-cell text{font-family:"IBM Plex Mono","SFMono-Regular","Menlo",monospace;letter-spacing:1px}
+.kj-cell .fig{display:none}
+.kj-cell .l-desk{display:none}
+.kj-cell .l-bed{display:none}
+.kj-cell .l-curtain{display:none}
+.kj-cell .l-glow{display:none}
+.kj-cell .l-shaft{display:none}
+.kj-cell .l-ember{display:none}
+.kj-cell .l-moon{display:none}
+.kj-cell .l-drips{display:none}
+.kj-cell .l-rain-in{display:none}
+.kj-cell .l-medicine{display:none}
+.kj-cell .l-paper-open{display:none}
+.kj-cell .l-paper-roll{display:none}
+.kj-cell .l-dust{display:none}
+.kj-cell .l-ink-extra{display:none}
+.kj-cell .l-blanket{display:none}
+.kj-cell .l-neighbor{display:none}
+.kj-cell .l-outside-rain{display:none}
+.kj-cell .l-moon-shaft{display:none}
+.kj-cell .l-rain-veil{display:none}
+.kj-cell .l-desat{display:none}
+.kj-cell .l-lantern{display:none}
+/* default (interactive base starts as state-day) */
+.kj-cell.state-day .l-desk,.kj-cell.state-dusk .l-desk,.kj-cell.state-night .l-desk,.kj-cell.state-rain .l-desk,
+.kj-cell.state-write .l-desk,.kj-cell.state-sick .l-desk,.kj-cell.state-collect .l-desk{display:inline}
+.kj-cell.state-sleep .l-bed{display:inline}
+.kj-cell.state-day .fig-write,.kj-cell.state-dusk .fig-write,.kj-cell.state-night .fig-write,.kj-cell.state-write .fig-write{display:inline}
+.kj-cell.state-rain .fig-rain{display:inline}
+.kj-cell.state-sick .fig-sick{display:inline}
+.kj-cell.state-sleep .fig-sleep{display:inline}
+.kj-cell.state-collect .fig-collect{display:inline}
+.kj-cell.state-day .l-curtain-rolled,.kj-cell.state-write .l-curtain-rolled,.kj-cell.state-collect .l-curtain-rolled{display:inline}
+.kj-cell.state-dusk .l-curtain-half,.kj-cell.state-night .l-curtain-half,.kj-cell.state-sleep .l-curtain-half,.kj-cell.state-sick .l-curtain-half{display:inline}
+.kj-cell.state-rain .l-curtain-full{display:inline}
+.kj-cell.state-day .l-shaft,.kj-cell.state-dusk .l-shaft,.kj-cell.state-sleep .l-moon-shaft{display:inline}
+.kj-cell.state-dusk .l-glow,.kj-cell.state-night .l-glow,.kj-cell.state-rain .l-glow,.kj-cell.state-write .l-glow,
+.kj-cell.state-sick .l-glow,.kj-cell.state-collect .l-glow{display:inline}
+.kj-cell.state-sleep .l-ember{display:inline}
+.kj-cell.state-sleep .l-moon{display:inline}
+.kj-cell.state-rain .l-drips,.kj-cell.state-sick .l-drips{display:inline}
+.kj-cell.state-rain .l-rain-in{display:inline}
+.kj-cell.state-day .l-paper-open,.kj-cell.state-dusk .l-paper-open,.kj-cell.state-night .l-paper-open,
+.kj-cell.state-rain .l-paper-open,.kj-cell.state-write .l-paper-open,.kj-cell.state-sick .l-paper-open{display:inline}
+.kj-cell.state-collect .l-paper-roll{display:inline}
+.kj-cell.state-write .l-ink-extra{display:inline}
+.kj-cell.state-sick .l-medicine{display:inline}
+.kj-cell.state-sick .l-blanket{display:inline}
+.kj-cell.state-day .l-dust{display:inline}
+.kj-cell.state-day .l-outside-rain,.kj-cell.state-dusk .l-outside-rain,.kj-cell.state-night .l-outside-rain,
+.kj-cell.state-rain .l-outside-rain,.kj-cell.state-write .l-outside-rain,.kj-cell.state-sick .l-outside-rain,.kj-cell.state-sleep .l-outside-rain{display:inline}
+.kj-cell.state-dusk .l-neighbor,.kj-cell.state-night .l-neighbor,.kj-cell.state-rain .l-neighbor,.kj-cell.state-write .l-neighbor,
+.kj-cell.state-sick .l-neighbor,.kj-cell.state-sleep .l-neighbor,.kj-cell.state-collect .l-neighbor{display:inline;opacity:var(--c-neighborop)}
+.kj-cell.state-rain .l-rain-veil,.kj-cell.state-sick .l-rain-veil{display:inline}
+.kj-cell.state-sick .l-desat{display:inline}
+.kj-cell.state-day .l-lantern,.kj-cell.state-dusk .l-lantern,.kj-cell.state-night .l-lantern,.kj-cell.state-rain .l-lantern,
+.kj-cell.state-write .l-lantern,.kj-cell.state-sick .l-lantern,.kj-cell.state-sleep .l-lantern,.kj-cell.state-collect .l-lantern{display:inline}
+.kj-cell .l-rain-veil{opacity:var(--c-rainop)}
+.kj-cell .l-desat{opacity:var(--c-desat)}
+.kj-cell .l-glow{opacity:var(--c-glowop)}
+.kj-cell .l-shaft{opacity:var(--c-shaftop)}
+.kj-cell .l-moon-shaft{opacity:var(--c-shaftop)}
+.kj-cell .l-outside-rain{opacity:var(--c-rainop)}
+.kj-cell.state-day .candle-flame,.kj-cell.state-sleep .candle-flame{display:none}
+.kj-cell.state-day .lantern-glow{opacity:.1}
+.kj-cell.state-sleep .l-lantern{display:none}
+.kj-cell.state-sleep .l-outside-rain{opacity:.28}
+.kj-cell.state-sleep .ember-glow{opacity:.6}
+.kj-cell.state-sick .candle-flame{transform:scale(.72);transform-origin:672px 282px}
+.kj-cell.state-sick .l-glow{opacity:.55}
+.kj-cell.candle-low .candle-flame{transform:scale(.68);transform-origin:672px 282px}
+.kj-cell.candle-low .l-glow{opacity:.5}
+.kj-cell.candle-low .candle-body{transform:scaleY(.72);transform-origin:672px 340px}
+.kj-cell.candle-low .glow-core{opacity:.35}
+.kj-cell .flame-a{animation:flickA 2.6s ease-in-out infinite;transform-origin:672px 292px}
+.kj-cell .flame-b{animation:flickB 3.7s ease-in-out infinite;transform-origin:672px 292px}
+.kj-cell .flame-c{animation:flickC 1.9s ease-in-out infinite;transform-origin:672px 286px}
+.kj-cell .rain-a{animation:rainFall 1.1s linear infinite}
+.kj-cell .rain-b{animation:rainFall 1.7s linear infinite}
+.kj-cell .drip-a{animation:dripDrop 2.8s ease-in infinite}
+.kj-cell .drip-b{animation:dripDrop 3.6s ease-in infinite .9s}
+.kj-cell .drip-c{animation:dripDrop 2.2s ease-in infinite .4s}
+.kj-cell .dust-a{animation:dustFloat 7s ease-in-out infinite}
+.kj-cell .dust-b{animation:dustFloat 9s ease-in-out infinite 1.4s}
+.kj-cell .glow-breathe{animation:glowBreathe 4.2s ease-in-out infinite;transform-origin:672px 290px}
+.kj-cell .ember-glow{animation:emberPulse 3s ease-in-out infinite}
+.kj-cell .lantern-glow{animation:emberPulse 3.4s ease-in-out infinite}
+@keyframes flickA{0%,100%{transform:scale(1) translateY(0)}25%{transform:scale(.965,1.04) translateY(-.4px)}55%{transform:scale(1.03,.97) translateY(.3px)}80%{transform:scale(.98,1.02)}}
+@keyframes flickB{0%,100%{transform:rotate(0deg) scale(1)}33%{transform:rotate(1.1deg) scale(.98,1.02)}66%{transform:rotate(-.9deg) scale(1.02,.98)}}
+@keyframes flickC{0%,100%{opacity:.9}40%{opacity:1}70%{opacity:.82}}
+@keyframes rainFall{0%{transform:translate(0,-24px)}100%{transform:translate(-22px,44px)}}
+@keyframes dripDrop{0%{transform:translateY(-6px);opacity:0}12%{opacity:.9}78%{opacity:.85}100%{transform:translateY(78px);opacity:0}}
+@keyframes dustFloat{0%,100%{transform:translate(0,0);opacity:.25}50%{transform:translate(10px,-12px);opacity:.7}}
+@keyframes glowBreathe{0%,100%{opacity:1}50%{opacity:.9}}
+@keyframes emberPulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.kj-cell *{animation:none!important;transition:none!important}}
+
+.kj-cell.state-day{--c-sky:#F4E6C6;--c-sky2:#E9D3A8;--c-roof:#5C4831;--c-roof2:#4A3826;--c-roofline:#2E2419;--c-eave:#1E1812;--c-brick:#C9AE86;--c-brick2:#C0A278;--c-side:#A68A64;--c-mortar:#8B7353;--c-damp:#8A7556;--c-moss:#7D7A55;--c-slot:#5B4630;--c-floor:#A88D66;--c-floor2:#967C58;--c-floorline:#7C6242;--c-wood:#B99A6C;--c-wood2:#CFB184;--c-woodd:#7C6242;--c-woodline:#8E7450;--c-paper:#FBF3DF;--c-paper2:#EFE2C4;--c-ink:#2A2118;--c-red:#A63B2A;--c-red2:#7E2A20;--c-metal:#6B5A44;--c-metal2:#8C7758;--c-water:#9FB3B6;--c-wax:#EFE1C0;--c-wax2:#D9C8A2;--c-flame:#F0B45E;--c-flamehi:#FFE7BC;--c-glowhi:#FFE9C2;--c-glow:#F0B45E;--c-robe:#3E4B4D;--c-robe2:#334043;--c-robeline:#2A3537;--c-cap:#242A2B;--c-hair:#2A2118;--c-skin:#C9A982;--c-skind:#8A6B4C;--c-rim:#FFE9C2;--c-cloth:#8A6A45;--c-cloth2:#A07F54;--c-rain:#9FB3B6;--c-puddle:#C9B58C;--c-shaft:#FFE7BC;--c-shaftop:.42;--c-glowop:.0;--c-vignette:rgba(40,30,18,.42);--c-grain:.34;--c-shadow:#4A3B2C;--c-gold:#B98A42;--c-quilt:#8C7B63;--c-quilt2:#6F6350;--c-moon:#8FA3A8;--c-outshine:#FBEFD4;--c-desat:0;--c-rainop:0;--c-neighborop:0;--c-moonop:0}
+.kj-cell.state-dusk{--c-sky:#D9A066;--c-sky2:#B97C48;--c-roof:#4A3624;--c-roof2:#3A2A1B;--c-roofline:#241A10;--c-eave:#18110A;--c-brick:#B08A60;--c-brick2:#A47E54;--c-side:#8A6844;--c-mortar:#74573A;--c-damp:#6E5538;--c-moss:#6A6342;--c-slot:#3E2D1C;--c-floor:#8E6E48;--c-floor2:#7C5E3C;--c-floorline:#61482C;--c-wood:#A9814F;--c-wood2:#C09A62;--c-woodd:#6B4A2C;--c-woodline:#7C5A38;--c-paper:#F9EAC6;--c-paper2:#EAD6AC;--c-ink:#2A2118;--c-red:#A63B2A;--c-red2:#7E2A20;--c-metal:#7A6448;--c-metal2:#9A8058;--c-water:#B7A98F;--c-wax:#F0DDB4;--c-wax2:#DEC89A;--c-flame:#F0B45E;--c-flamehi:#FFE7BC;--c-glowhi:#FFD79A;--c-glow:#E9A25A;--c-robe:#36403E;--c-robe2:#2C3533;--c-robeline:#232B29;--c-cap:#221F1B;--c-hair:#221B15;--c-skin:#C9A07A;--c-skind:#8A6444;--c-rim:#FFCB8A;--c-cloth:#7E5F3C;--c-cloth2:#96744A;--c-rain:#9FB3B6;--c-puddle:#8A6A46;--c-shaft:#FFC27A;--c-shaftop:.4;--c-glowop:.85;--c-vignette:rgba(30,20,10,.5);--c-grain:.36;--c-shadow:#3A2B1A;--c-gold:#B98A42;--c-quilt:#8C7B63;--c-quilt2:#6F6350;--c-moon:#8FA3A8;--c-outshine:#F5C98A;--c-desat:0;--c-rainop:0;--c-neighborop:.55;--c-moonop:0}
+.kj-cell.state-night{--c-sky:#0C1315;--c-sky2:#131E20;--c-roof:#0B0F10;--c-roof2:#080B0C;--c-roofline:#050708;--c-eave:#050708;--c-brick:#3A3B33;--c-brick2:#33352E;--c-side:#272A26;--c-mortar:#20221E;--c-damp:#2C2E28;--c-moss:#2F3529;--c-slot:#121513;--c-floor:#2A2822;--c-floor2:#22211C;--c-floorline:#14130F;--c-wood:#7A5A3A;--c-wood2:#8C6A46;--c-woodd:#35281C;--c-woodline:#5A412A;--c-paper:#F4DDAE;--c-paper2:#E2C992;--c-ink:#241B12;--c-red:#C24A34;--c-red2:#8E3324;--c-metal:#6B5A44;--c-metal2:#8A7450;--c-water:#6F8588;--c-wax:#EAD9B4;--c-wax2:#CFBB92;--c-flame:#F0B45E;--c-flamehi:#FFE7BC;--c-glowhi:#FFE0A8;--c-glow:#E8A24C;--c-robe:#1B2224;--c-robe2:#141A1B;--c-robeline:#0C1112;--c-cap:#0C1011;--c-hair:#0C0F10;--c-skin:#8A6446;--c-skind:#6B4E36;--c-rim:#F0B45E;--c-cloth:#6E543A;--c-cloth2:#846644;--c-rain:#8FA3A6;--c-puddle:#1B2526;--c-shaft:#F0B45E;--c-shaftop:0;--c-glowop:1;--c-vignette:rgba(4,7,8,.62);--c-grain:.4;--c-shadow:#080909;--c-gold:#D8B26B;--c-quilt:#7C6E58;--c-quilt2:#5F5444;--c-moon:#8FA3A8;--c-outshine:#F0B45E;--c-desat:0;--c-rainop:0;--c-neighborop:1;--c-moonop:0}
+.kj-cell.state-rain{--c-sky:#5E7478;--c-sky2:#465A5E;--c-roof:#0C1213;--c-roof2:#090F10;--c-roofline:#050909;--c-eave:#060A0B;--c-brick:#3E4F50;--c-brick2:#364647;--c-side:#2A3839;--c-mortar:#243234;--c-damp:#2E3C3C;--c-moss:#35443C;--c-slot:#142021;--c-floor:#30403F;--c-floor2:#283635;--c-floorline:#182425;--c-wood:#6E5A42;--c-wood2:#806A4E;--c-woodd:#2E2A22;--c-woodline:#51402D;--c-paper:#DDE0CC;--c-paper2:#C9CFBC;--c-ink:#241F18;--c-red:#C24A34;--c-red2:#8E3324;--c-metal:#62625A;--c-metal2:#7E7E72;--c-water:#8FA3A6;--c-wax:#D9CCAC;--c-wax2:#BEB290;--c-flame:#F0B45E;--c-flamehi:#FFE7BC;--c-glowhi:#FFE0A8;--c-glow:#E8A24C;--c-robe:#1C2628;--c-robe2:#151D1F;--c-robeline:#0D1415;--c-cap:#0E1415;--c-hair:#0E1415;--c-skin:#8A6A52;--c-skind:#6B5440;--c-rim:#F0C078;--c-cloth:#6E543A;--c-cloth2:#5E4A34;--c-rain:#9FB3B6;--c-puddle:#26383A;--c-shaft:#F0B45E;--c-shaftop:0;--c-glowop:.9;--c-vignette:rgba(5,10,11,.6);--c-grain:.42;--c-shadow:#070D0E;--c-gold:#D8B26B;--c-quilt:#746B5A;--c-quilt2:#584F42;--c-moon:#8FA3A8;--c-outshine:#DCE4DC;--c-desat:0;--c-rainop:1;--c-neighborop:.65;--c-moonop:0}
+.kj-cell.state-write{--c-sky:#101A1D;--c-sky2:#182528;--c-roof:#0C1112;--c-roof2:#090D0E;--c-roofline:#050809;--c-eave:#050809;--c-brick:#3F423A;--c-brick2:#373A33;--c-side:#2A2E2A;--c-mortar:#222520;--c-damp:#2E302A;--c-moss:#31372C;--c-slot:#131614;--c-floor:#2E2C26;--c-floor2:#25241F;--c-floorline:#15140F;--c-wood:#86643F;--c-wood2:#9A7650;--c-woodd:#3A2C1E;--c-woodline:#614830;--c-paper:#FFF2D0;--c-paper2:#F0DDAE;--c-ink:#241B12;--c-red:#C24A34;--c-red2:#8E3324;--c-metal:#6B5A44;--c-metal2:#8E7852;--c-water:#7A8E90;--c-wax:#F2E0B8;--c-wax2:#D6C298;--c-flame:#F0B45E;--c-flamehi:#FFEFC8;--c-glowhi:#FFEAC0;--c-glow:#F4B860;--c-robe:#1E2628;--c-robe2:#171E1F;--c-robeline:#0E1415;--c-cap:#0D1112;--c-hair:#0D1011;--c-skin:#96704E;--c-skind:#74563A;--c-rim:#FFD08A;--c-cloth:#6E543A;--c-cloth2:#846644;--c-rain:#8FA3A6;--c-puddle:#1E2A2B;--c-shaft:#F0B45E;--c-shaftop:0;--c-glowop:1;--c-vignette:rgba(5,7,8,.5);--c-grain:.38;--c-shadow:#080909;--c-gold:#D8B26B;--c-quilt:#7C6E58;--c-quilt2:#5F5444;--c-moon:#8FA3A8;--c-outshine:#F0B45E;--c-desat:0;--c-rainop:0;--c-neighborop:.25;--c-moonop:0}
+.kj-cell.state-sick{--c-sky:#6C7A70;--c-sky2:#58665E;--c-roof:#1A1E1A;--c-roof2:#141814;--c-roofline:#0C0F0C;--c-eave:#0A0C0A;--c-brick:#4E5A52;--c-brick2:#46524B;--c-side:#3A443E;--c-mortar:#323B36;--c-damp:#39443C;--c-moss:#3F4A40;--c-slot:#1D2320;--c-floor:#3A423B;--c-floor2:#323A34;--c-floorline:#1F2621;--c-wood:#6A5E48;--c-wood2:#7A6E54;--c-woodd:#37301F;--c-woodline:#4E442F;--c-paper:#D8D2BC;--c-paper2:#C4BEA8;--c-ink:#2A261E;--c-red:#9E4A38;--c-red2:#7A362A;--c-metal:#5E5C50;--c-metal2:#78766A;--c-water:#8A9A96;--c-wax:#D4C7A6;--c-wax2:#B8AC8C;--c-flame:#E3A45F;--c-flamehi:#F5DDB0;--c-glowhi:#E8D2A8;--c-glow:#C98B4C;--c-robe:#2A3331;--c-robe2:#222A28;--c-robeline:#171D1C;--c-cap:#171C1B;--c-hair:#171A19;--c-skin:#A08262;--c-skind:#765E44;--c-rim:#C9A878;--c-cloth:#5E5642;--c-cloth2:#6E644E;--c-rain:#9FB3B6;--c-puddle:#2C3838;--c-shaft:#C9A878;--c-shaftop:0;--c-glowop:.55;--c-vignette:rgba(6,9,8,.62);--c-grain:.44;--c-shadow:#0A0D0B;--c-gold:#B99A5E;--c-quilt:#6C6555;--c-quilt2:#524C40;--c-moon:#8FA3A8;--c-outshine:#C9CEC2;--c-desat:.24;--c-rainop:.75;--c-neighborop:.35;--c-moonop:0}
+.kj-cell.state-sleep{--c-sky:#0D1418;--c-sky2:#121E24;--c-roof:#0A0E0F;--c-roof2:#080B0C;--c-roofline:#040607;--c-eave:#040607;--c-brick:#2E3330;--c-brick2:#282D2A;--c-side:#1E2321;--c-mortar:#191D1B;--c-damp:#23251F;--c-moss:#262B22;--c-slot:#101312;--c-floor:#232522;--c-floor2:#1D1F1C;--c-floorline:#121311;--c-wood:#6A5036;--c-wood2:#7C5E40;--c-woodd:#2C2218;--c-woodline:#4A3826;--c-paper:#C9C8B8;--c-paper2:#B5B4A6;--c-ink:#242019;--c-red:#B04936;--c-red2:#823225;--c-metal:#5C5342;--c-metal2:#776A52;--c-water:#5E7274;--c-wax:#C9BFA4;--c-wax2:#A89F86;--c-flame:#C9833B;--c-flamehi:#E8B070;--c-glowhi:#FFDCA2;--c-glow:#C9833B;--c-robe:#232B2D;--c-robe2:#1B2224;--c-robeline:#111617;--c-cap:#0D1112;--c-hair:#0D0F10;--c-skin:#8A7058;--c-skind:#655040;--c-rim:#8FA3A8;--c-cloth:#8C7B63;--c-cloth2:#6F6350;--c-rain:#8FA3A6;--c-puddle:#1B2526;--c-shaft:#8FA3A8;--c-shaftop:.26;--c-glowop:.32;--c-vignette:rgba(4,6,8,.66);--c-grain:.42;--c-shadow:#070909;--c-gold:#B99A5E;--c-quilt:#8C7B63;--c-quilt2:#6F6350;--c-moon:#8FA3A8;--c-outshine:#A9BCC0;--c-desat:0;--c-rainop:.35;--c-neighborop:.8;--c-moonop:1}
+.kj-cell.state-collect{--c-sky:#1E1F1B;--c-sky2:#2A2A22;--c-roof:#101211;--c-roof2:#0C0E0D;--c-roofline:#070808;--c-eave:#060707;--c-brick:#46443A;--c-brick2:#3E3C33;--c-side:#2E2D26;--c-mortar:#26251F;--c-damp:#32302A;--c-moss:#33362A;--c-slot:#151512;--c-floor:#302E27;--c-floor2:#282620;--c-floorline:#171612;--c-wood:#86623E;--c-wood2:#9A7650;--c-woodd:#3A2C1E;--c-woodline:#614830;--c-paper:#F6E9C8;--c-paper2:#E6D5AC;--c-ink:#241B12;--c-red:#C24A34;--c-red2:#8E3324;--c-metal:#6B5A44;--c-metal2:#8E7852;--c-water:#7A8E90;--c-wax:#F0DDB4;--c-wax2:#D4C096;--c-flame:#F0B45E;--c-flamehi:#FFE7BC;--c-glowhi:#FFE4B0;--c-glow:#E8A24C;--c-robe:#28302E;--c-robe2:#1F2624;--c-robeline:#151A19;--c-cap:#121615;--c-hair:#121413;--c-skin:#9C7450;--c-skind:#77583A;--c-rim:#FFD08A;--c-cloth:#6E543A;--c-cloth2:#846644;--c-rain:#8FA3A6;--c-puddle:#1E2626;--c-shaft:#F0B45E;--c-shaftop:0;--c-glowop:.95;--c-vignette:rgba(6,7,6,.54);--c-grain:.4;--c-shadow:#090A08;--c-gold:#D8B26B;--c-quilt:#7C6E58;--c-quilt2:#5F5444;--c-moon:#8FA3A8;--c-outshine:#F0B45E;--c-desat:0;--c-rainop:0;--c-neighborop:.35;--c-moonop:0}</style>
+
+<defs>
+  <radialGradient id="cellGlow" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="var(--c-glowhi)" stop-opacity=".9"/>
+    <stop offset=".16" stop-color="var(--c-glow)" stop-opacity=".58"/>
+    <stop offset=".42" stop-color="var(--c-glow)" stop-opacity=".24"/>
+    <stop offset=".72" stop-color="var(--c-glow)" stop-opacity=".07"/>
+    <stop offset="1" stop-color="var(--c-glow)" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="wallShade" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="var(--c-shadow)" stop-opacity="0"/>
+    <stop offset=".6" stop-color="var(--c-shadow)" stop-opacity=".22"/>
+    <stop offset="1" stop-color="var(--c-shadow)" stop-opacity=".62"/>
+  </linearGradient>
+  <linearGradient id="wallShadeL" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="var(--c-shadow)" stop-opacity=".65"/>
+    <stop offset="1" stop-color="var(--c-shadow)" stop-opacity=".12"/>
+  </linearGradient>
+  <linearGradient id="wallShadeR" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="var(--c-shadow)" stop-opacity=".1"/>
+    <stop offset="1" stop-color="var(--c-shadow)" stop-opacity=".6"/>
+  </linearGradient>
+  <linearGradient id="floorShade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="var(--c-shadow)" stop-opacity=".55"/>
+    <stop offset=".5" stop-color="var(--c-shadow)" stop-opacity=".08"/>
+    <stop offset="1" stop-color="var(--c-shadow)" stop-opacity=".5"/>
+  </linearGradient>
+  <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="var(--c-sky)"/>
+    <stop offset=".7" stop-color="var(--c-sky2)"/>
+    <stop offset="1" stop-color="var(--c-sky)"/>
+  </linearGradient>
+  <radialGradient id="cellVig" cx=".5" cy=".46" r=".72">
+    <stop offset=".55" stop-color="#000" stop-opacity="0"/>
+    <stop offset="1" stop-color="#000" stop-opacity=".62"/>
+  </radialGradient>
+  <pattern id="cellGrain" width="90" height="90" patternUnits="userSpaceOnUse">
+    <circle cx="12" cy="18" r=".8" fill="#000" opacity=".5"/><circle cx="44" cy="8" r=".6" fill="#000" opacity=".4"/>
+    <circle cx="72" cy="30" r=".9" fill="#000" opacity=".45"/><circle cx="26" cy="52" r=".7" fill="#000" opacity=".4"/>
+    <circle cx="62" cy="64" r=".8" fill="#000" opacity=".42"/><circle cx="84" cy="78" r=".6" fill="#000" opacity=".35"/>
+    <path d="M8 68 q8 -3 18 1" stroke="#000" stroke-width=".7" fill="none" opacity=".3"/>
+    <path d="M50 40 q7 3 14 -1" stroke="#000" stroke-width=".6" fill="none" opacity=".28"/>
+  </pattern>
+  <pattern id="cellBrick" width="46" height="44" patternUnits="userSpaceOnUse">
+    <rect width="46" height="44" fill="var(--c-brick)"/>
+    <path d="M0 0H46 M0 22H46 M23 0V22 M0 22V44" fill="none" stroke="var(--c-mortar)" stroke-width="1.25" opacity=".85"/>
+  </pattern>
+  <clipPath id="cellClip"><rect x="0" y="0" width="900" height="600"/></clipPath>
+</defs>
+<g clip-path="url(#cellClip)">
+
+<rect x="0" y="0" width="900" height="600" fill="var(--c-sky)"/>
+<rect x="0" y="0" width="900" height="86" fill="var(--c-roof)"/>
+
+
+<g>
+  <rect x="770" y="0" width="130" height="600" fill="var(--c-sky)"/>
+  <rect x="770" y="0" width="130" height="600" fill="url(#skyGrad)"/>
+  <!-- distant neighbor eave + wall -->
+  <path d="M770 214 Q838 190 900 206 L900 240 Q838 226 770 246 Z" fill="var(--c-roof)"/>
+  <path d="M770 240 Q838 226 900 240 L900 470 L770 470 Z" fill="var(--c-side)"/>
+  <path d="M804 260 V470 M848 254 V470 M878 258 V470" stroke="var(--c-mortar)" stroke-width="1.2" opacity=".5"/>
+  <path d="M770 372 H900 M770 420 H900" stroke="var(--c-mortar)" stroke-width="1.2" opacity=".45"/>
+  <path d="M770 244 Q838 230 900 244" stroke="var(--c-eave)" stroke-width="9" fill="none" opacity=".8"/>
+  <!-- eave bracket + hanging lantern (one warm accent) -->
+  <path d="M866 78 Q872 112 866 140" stroke="var(--c-roofline)" stroke-width="2.2" fill="none"/>
+  <g class="l-lantern">
+    <path d="M866 140 V150" stroke="var(--c-woodd)" stroke-width="2"/>
+    <ellipse class="lantern-glow" cx="866" cy="170" rx="26" ry="30" fill="var(--c-glow)" opacity=".32"/>
+    <path d="M855 154 Q866 146 877 154 L881 178 Q866 188 851 178 Z" fill="var(--c-red)" opacity=".92"/>
+    <path d="M856 161 H876 M854 169 H878" stroke="var(--c-woodd)" stroke-width="1.4" opacity=".65"/>
+    <path d="M866 188 V200" stroke="var(--c-woodd)" stroke-width="2"/>
+  </g>
+</g>
+<g class="l-outside-rain"><g class="rain-a"><line x1="881" y1="236" x2="875" y2="258" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.63"/><line x1="842" y1="92" x2="836" y2="114" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.43"/><line x1="801" y1="366" x2="795" y2="383" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.61"/><line x1="826" y1="314" x2="820" y2="332" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.48"/><line x1="900" y1="118" x2="894" y2="132" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.42"/><line x1="805" y1="367" x2="799" y2="390" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.53"/><line x1="828" y1="248" x2="822" y2="274" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.53"/><line x1="887" y1="434" x2="881" y2="451" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.68"/><line x1="872" y1="462" x2="866" y2="481" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.38"/><line x1="851" y1="225" x2="845" y2="245" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.36"/><line x1="809" y1="428" x2="803" y2="452" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.36"/><line x1="856" y1="163" x2="850" y2="185" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.45"/><line x1="773" y1="306" x2="767" y2="321" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.35"/><line x1="810" y1="280" x2="804" y2="297" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.35"/><line x1="848" y1="199" x2="842" y2="214" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.41"/><line x1="891" y1="213" x2="885" y2="237" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.38"/><line x1="840" y1="469" x2="834" y2="486" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.57"/><line x1="811" y1="213" x2="805" y2="237" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.58"/><line x1="859" y1="227" x2="853" y2="243" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.60"/><line x1="881" y1="84" x2="875" y2="107" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.69"/><line x1="893" y1="352" x2="887" y2="376" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.61"/><line x1="847" y1="202" x2="841" y2="225" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.42"/></g></g>
+
+<g class="l-moon">
+  <circle cx="846" cy="136" r="42" fill="var(--c-moon)" opacity=".13"/>
+  <circle cx="846" cy="136" r="20" fill="var(--c-moon)" opacity=".86"/>
+  <path d="M834 122 A20 20 0 0 0 834 150 A16 16 0 0 1 834 122 Z" fill="var(--c-sky)" opacity=".35"/>
+</g>
+
+<g class="l-neighbor">
+  <circle cx="846" cy="318" r="17" fill="var(--c-glow)" opacity=".3"/>
+  <circle cx="846" cy="318" r="3.4" fill="var(--c-glowhi)" opacity=".9"/>
+  <circle cx="888" cy="286" r="13" fill="var(--c-glow)" opacity=".26"/>
+  <circle cx="888" cy="286" r="2.8" fill="var(--c-glowhi)" opacity=".85"/>
+  <circle cx="836" cy="432" r="11" fill="var(--c-glow)" opacity=".22"/>
+  <circle cx="836" cy="432" r="2.6" fill="var(--c-glowhi)" opacity=".75"/>
+  <circle cx="884" cy="392" r="9" fill="var(--c-glow)" opacity=".2"/>
+  <circle cx="884" cy="392" r="2.2" fill="var(--c-glowhi)" opacity=".7"/>
+</g>
+
+<g>
+  <!-- left cut wall -->
+  <polygon points="0,78 60,88 60,472 0,512" fill="var(--c-side)"/>
+  <polygon points="0,78 60,88 60,472 0,512" fill="url(#wallShadeL)"/>
+  <polygon points="46,86 60,88 60,472 46,478" fill="var(--c-brick2)" opacity=".8"/>
+  <!-- back brick wall (brick pattern in <defs>) -->
+  <rect x="60" y="86" width="710" height="386" fill="url(#cellBrick)"/>
+  <rect x="620" y="419" width="42" height="19" fill="var(--c-brick2)" opacity="0.36"/><rect x="298" y="397" width="42" height="19" fill="var(--c-brick2)" opacity="0.54"/><rect x="298" y="397" width="42" height="19" fill="var(--c-brick2)" opacity="0.26"/><rect x="390" y="309" width="42" height="19" fill="var(--c-brick2)" opacity="0.31"/><rect x="206" y="375" width="42" height="19" fill="var(--c-brick2)" opacity="0.41"/><rect x="620" y="419" width="42" height="19" fill="var(--c-brick2)" opacity="0.47"/><rect x="252" y="441" width="42" height="19" fill="var(--c-brick2)" opacity="0.37"/><rect x="68" y="221" width="42" height="19" fill="var(--c-brick2)" opacity="0.46"/><rect x="206" y="133" width="42" height="19" fill="var(--c-brick2)" opacity="0.40"/><rect x="436" y="441" width="42" height="19" fill="var(--c-brick2)" opacity="0.53"/><rect x="620" y="265" width="42" height="19" fill="var(--c-brick2)" opacity="0.33"/><rect x="574" y="133" width="42" height="19" fill="var(--c-brick2)" opacity="0.39"/><rect x="298" y="243" width="42" height="19" fill="var(--c-brick2)" opacity="0.48"/><rect x="298" y="287" width="42" height="19" fill="var(--c-brick2)" opacity="0.39"/>
+  <rect x="60" y="86" width="710" height="386" fill="url(#wallShade)"/>
+  <!-- damp & moss -->
+  <ellipse cx="160" cy="438" rx="96" ry="40" fill="var(--c-damp)" opacity=".42"/>
+  <ellipse cx="680" cy="448" rx="88" ry="32" fill="var(--c-damp)" opacity=".38"/>
+  <ellipse cx="380" cy="120" rx="120" ry="26" fill="var(--c-damp)" opacity=".22"/>
+  <path d="M62 462 Q100 430 142 456 Q176 436 206 464 L206 472 H62 Z" fill="var(--c-moss)" opacity=".55"/>
+  <path d="M620 470 Q660 440 700 462 Q738 442 768 468 L768 472 H620 Z" fill="var(--c-moss)" opacity=".45"/>
+  <!-- brick slots for the two boards -->
+  <rect x="60" y="380" width="18" height="12" fill="var(--c-slot)"/>
+  <rect x="752" y="380" width="18" height="12" fill="var(--c-slot)"/>
+  <rect x="60" y="466" width="18" height="12" fill="var(--c-slot)"/>
+  <rect x="752" y="466" width="18" height="12" fill="var(--c-slot)"/>
+  <!-- small peg + hanging cloth strip on wall -->
+  <path d="M118 190 H150" stroke="var(--c-woodd)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M134 192 Q128 226 136 250 Q146 246 146 226 Q142 208 146 192 Z" fill="var(--c-cloth)" opacity=".9"/>
+  <!-- right edge post of the cutaway -->
+  <rect x="766" y="84" width="10" height="392" fill="var(--c-woodd)"/>
+  <rect x="766" y="84" width="4" height="392" fill="var(--c-wood)" opacity=".7"/>
+</g>
+<g>
+  <!-- floor -->
+  <rect x="0" y="470" width="900" height="130" fill="var(--c-floor)"/>
+  <rect x="0" y="470" width="900" height="130" fill="url(#floorShade)"/>
+  <path d="M60 472 L0 600" stroke="var(--c-floorline)" stroke-width="1.1" opacity=".4"/><path d="M180 472 L140 600" stroke="var(--c-floorline)" stroke-width="1.1" opacity=".4"/><path d="M300 472 L280 600" stroke="var(--c-floorline)" stroke-width="1.1" opacity=".4"/><path d="M420 472 L420 600" stroke="var(--c-floorline)" stroke-width="1.1" opacity=".4"/><path d="M540 472 L560 600" stroke="var(--c-floorline)" stroke-width="1.1" opacity=".4"/><path d="M660 472 L700 600" stroke="var(--c-floorline)" stroke-width="1.1" opacity=".4"/><path d="M780 472 L840 600" stroke="var(--c-floorline)" stroke-width="1.1" opacity=".4"/><path d="M0 498 H900" stroke="var(--c-floorline)" stroke-width="1" opacity=".3"/><path d="M0 526 H900" stroke="var(--c-floorline)" stroke-width="1" opacity=".3"/><path d="M0 558 H900" stroke="var(--c-floorline)" stroke-width="1" opacity=".3"/><path d="M0 588 H900" stroke="var(--c-floorline)" stroke-width="1" opacity=".3"/>
+  <rect x="0" y="470" width="900" height="14" fill="#000" opacity=".32"/>
+  <path d="M60 470 H770" stroke="var(--c-woodd)" stroke-width="3" opacity=".75"/>
+</g>
+
+<g class="l-shaft">
+  <polygon points="760,90 900,90 900,520 500,572 620,280" fill="var(--c-shaft)" opacity=".38"/>
+  <polygon points="740,120 880,140 700,470 560,500" fill="var(--c-shaft)" opacity=".22"/>
+  <rect x="70" y="86" width="700" height="384" fill="var(--c-shaft)" opacity=".08"/>
+</g>
+
+<g class="l-moon-shaft">
+  <polygon points="770,120 900,120 900,520 470,560 560,300 700,250" fill="var(--c-shaft)" opacity=".22"/>
+  <polygon points="770,150 880,160 700,470 520,480" fill="var(--c-shaft)" opacity=".16"/>
+</g>
+
+<g class="l-bed">
+  <!-- two boards joined as bed (四尺长, 腿难伸直) -->
+  <rect x="250" y="452" width="360" height="16" rx="2" fill="var(--c-woodd)"/>
+  <rect x="250" y="444" width="360" height="11" rx="2" fill="var(--c-wood)"/>
+  <path d="M360 446 V460 M480 446 V460 M596 446 V460" stroke="var(--c-woodline)" stroke-width="1.2" opacity=".55"/>
+  <rect x="246" y="444" width="9" height="34" fill="var(--c-woodd)"/>
+  <rect x="606" y="444" width="9" height="34" fill="var(--c-woodd)"/>
+  <rect x="256" y="474" width="348" height="10" fill="#000" opacity=".32"/>
+  <!-- scroll bag as pillow -->
+  <rect x="288" y="424" width="72" height="24" rx="9" fill="var(--c-cloth)"/>
+  <path d="M300 430 H348 M300 438 H344" stroke="var(--c-cloth2)" stroke-width="1.6" opacity=".8"/>
+  <!-- small stool with dying ember (candle is out) -->
+  <rect x="644" y="444" width="50" height="24" rx="2" fill="var(--c-woodd)"/>
+  <rect x="644" y="440" width="50" height="8" rx="2" fill="var(--c-wood)"/>
+  <rect x="648" y="448" width="42" height="18" fill="#000" opacity=".22"/>
+</g>
+<g class="fig fig-sleep">
+  <!-- body under quilt: head left, feet right -->
+  <path d="M342 428 Q360 410 396 410 L584 412 Q616 414 630 430 Q634 444 620 450 L370 452 Q340 452 336 440 Q334 434 342 428 Z" fill="var(--c-quilt)"/>
+  <path d="M372 430 Q420 420 470 430 T566 434" stroke="var(--c-quilt2)" stroke-width="2.4" fill="none" opacity=".8"/>
+  <path d="M388 444 Q440 436 492 442 T600 442" stroke="var(--c-quilt2)" stroke-width="2" fill="none" opacity=".6"/>
+  <path d="M520 414 Q560 410 620 420" stroke="var(--c-rim)" stroke-width="2.4" fill="none" opacity=".5" stroke-linecap="round"/>
+  <!-- head on scroll bag -->
+  <ellipse cx="328" cy="426" rx="27" ry="23" fill="var(--c-skind)"/>
+  <path d="M302 426 Q302 448 320 453 L346 448 Q358 438 352 422 Z" fill="var(--c-hair)"/>
+  <path d="M299 417 Q302 392 328 390 Q354 392 356 417 L347 423 Q328 408 308 423 Z" fill="var(--c-cap)"/>
+  <path d="M304 419 Q299 438 308 454 Q315 450 316 441 Q311 430 315 419 Z" fill="var(--c-cap)"/>
+  <path d="M317 426 q9 4 16 0" stroke="var(--c-hair)" stroke-width="1.6" fill="none" opacity=".7"/>
+  <!-- one hand resting on the quilt -->
+  <ellipse cx="374" cy="426" rx="11" ry="7.5" fill="var(--c-skin)" transform="rotate(14 374 426)"/>
+  <path d="M368 424 q7 3 13 1" stroke="var(--c-skind)" stroke-width="1.3" fill="none" opacity=".7"/>
+  <!-- toes / feet hint at right -->
+  <path d="M620 426 Q640 420 652 430 Q658 440 648 448 L616 450 Z" fill="var(--c-cloth)"/>
+  <path d="M632 430 Q646 432 650 440" stroke="var(--c-quilt2)" stroke-width="2" fill="none" opacity=".8"/>
+</g>
+
+<g class="l-desk">
+  <rect x="91" y="378" width="600" height="12" fill="#000" opacity=".28"/>
+  <rect x="88" y="360" width="606" height="17" rx="2" fill="var(--c-woodd)"/>
+  <rect x="88" y="352" width="606" height="11" rx="2" fill="var(--c-wood)"/>
+  <path d="M104 356 H676" stroke="var(--c-woodline)" stroke-width="1" opacity=".6"/>
+  <path d="M130 359 Q240 353 360 357 T652 357" stroke="var(--c-woodline)" stroke-width="1" fill="none" opacity=".42"/>
+  <rect x="84" y="356" width="9" height="32" fill="var(--c-woodd)"/>
+  <rect x="690" y="356" width="9" height="32" fill="var(--c-woodd)"/>
+</g>
+<g class="l-desk">
+  <rect x="91" y="473" width="600" height="13" rx="2" fill="var(--c-woodd)"/>
+  <rect x="91" y="466" width="600" height="8" rx="2" fill="var(--c-wood)"/>
+  <rect x="91" y="480" width="600" height="11" fill="#000" opacity=".3"/>
+  <rect x="86" y="466" width="9" height="28" fill="var(--c-woodd)"/>
+  <rect x="694" y="466" width="9" height="28" fill="var(--c-woodd)"/>
+</g>
+
+<g class="l-desk">
+  <!-- food box (食盒) + water pot + scroll bag, left of desk -->
+  <g>
+    <rect x="120" y="334" width="58" height="18" rx="3" fill="var(--c-woodd)"/>
+    <rect x="121" y="322" width="56" height="14" rx="3" fill="var(--c-wood)"/>
+    <rect x="122" y="312" width="54" height="12" rx="3" fill="var(--c-wood2)"/>
+    <path d="M126 312 Q149 300 172 312" stroke="var(--c-woodd)" stroke-width="3" fill="none"/>
+    <path d="M128 331 H170 M128 341 H170" stroke="var(--c-woodline)" stroke-width="1" opacity=".7"/>
+    <rect x="143" y="304" width="12" height="10" rx="2" fill="var(--c-cloth)"/>
+  </g>
+  <g>
+    <ellipse cx="208" cy="351" rx="15" ry="5" fill="var(--c-metal)"/>
+    <path d="M193 338 Q193 350 208 350 Q223 350 223 338 Z" fill="var(--c-metal2)"/>
+    <rect x="200" y="329" width="16" height="9" rx="2" fill="var(--c-metal)"/>
+    <path d="M200 329 Q208 320 216 329" fill="none" stroke="var(--c-metal)" stroke-width="2.4"/>
+  </g>
+  <g>
+    <rect x="246" y="338" width="52" height="14" rx="4" fill="var(--c-cloth)"/>
+    <path d="M252 341 H292 M252 346 H290" stroke="var(--c-cloth2)" stroke-width="1.6" opacity=".8"/>
+    <rect x="256" y="332" width="34" height="7" rx="3" fill="var(--c-woodd)" opacity=".8"/>
+  </g>
+  <!-- inkstone + ink stick + brush rest -->
+  <g>
+    <ellipse cx="452" cy="351" rx="22" ry="6" fill="var(--c-metal)"/>
+    <ellipse cx="452" cy="349" rx="17" ry="4.2" fill="var(--c-ink)" opacity=".92"/>
+    <rect x="462" y="343" width="20" height="6" rx="1.5" fill="var(--c-metal2)" transform="rotate(-8 472 346)"/>
+    <rect x="497" y="345" width="26" height="5" rx="2.4" fill="var(--c-woodd)"/>
+    <path d="M501 344 L520 338" stroke="var(--c-wood)" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <!-- candle holder + candle (lit layer drawn separately as glow) -->
+  <g>
+    <ellipse cx="672" cy="351" rx="21" ry="5.6" fill="var(--c-metal)"/>
+    <path d="M664 351 Q664 340 672 340 Q680 340 680 351 Z" fill="var(--c-metal2)"/>
+    <rect x="668" y="330" width="8" height="11" fill="var(--c-metal)"/>
+    <g class="candle-body">
+      <rect x="665" y="300" width="14" height="31" rx="2" fill="var(--c-wax)"/>
+      <path d="M665 306 Q660 314 663 324 L666 324 Q664 314 668 306 Z" fill="var(--c-wax)" opacity=".8"/>
+      <ellipse cx="672" cy="300" rx="8" ry="2.6" fill="var(--c-wax2)"/>
+      <rect x="671" y="294" width="2" height="7" fill="var(--c-ink)"/>
+    </g>
+  </g>
+</g>
+
+<g class="l-paper-open">
+  <polygon points="512,338 632,334 634,352 514,356" fill="var(--c-paper)" stroke="var(--c-paper2)" stroke-width="1"/>
+  <path d="M526 339 L626 336" stroke="var(--c-red)" stroke-width="1.1" opacity=".7"/>
+  <path d="M527 344 L627 341" stroke="var(--c-red)" stroke-width=".9" opacity=".5"/>
+  <path d="M528 349 L628 346" stroke="var(--c-red)" stroke-width=".9" opacity=".5"/>
+  <!-- written columns (ink marks) -->
+  <g fill="var(--c-ink)" opacity=".92">
+    <rect x="538" y="340" width="2.2" height="9"/><rect x="543" y="340" width="2.2" height="10"/><rect x="548" y="340" width="2.2" height="8"/>
+    <rect x="556" y="339" width="2.2" height="10"/><rect x="561" y="339" width="2.2" height="9"/><rect x="566" y="339" width="2.2" height="10"/>
+    <rect x="574" y="339" width="2.2" height="9"/><rect x="579" y="339" width="2.2" height="10"/>
+  </g>
+  <g class="l-ink-extra" fill="var(--c-ink)" opacity=".92">
+    <rect x="590" y="338" width="2.2" height="9"/><rect x="595" y="338" width="2.2" height="10"/><rect x="600" y="338" width="2.2" height="8"/>
+    <rect x="608" y="337" width="2.2" height="10"/><rect x="613" y="337" width="2.2" height="9"/>
+  </g>
+  <!-- damp corner hint when rain: subtle wet sheen -->
+  <path d="M512 338 L530 337 L518 354 L514 356 Z" fill="var(--c-rain)" opacity=".18"/>
+</g>
+<g class="l-paper-roll">
+  <rect x="536" y="341" width="66" height="8" rx="1.5" fill="var(--c-paper2)" stroke="var(--c-woodd)" stroke-width=".8" opacity=".9"/>
+  <rect x="540" y="337" width="66" height="8" rx="1.5" fill="var(--c-paper)" stroke="var(--c-paper2)" stroke-width="1"/>
+  <path d="M552 338 V344 M558 338 V344 M564 338 V344 M570 338 V344 M576 338 V344 M582 338 V344 M588 338 V344" stroke="var(--c-red)" stroke-width=".9" opacity=".55"/>
+  <path d="M566 335 V348" stroke="var(--c-red)" stroke-width="2.2" opacity=".85"/>
+  <path d="M566 348 q8 5 14 1 q6 -4 10 0" stroke="var(--c-red)" stroke-width="1.6" fill="none" opacity=".8"/>
+</g>
+
+<g class="l-medicine">
+  <ellipse cx="484" cy="345" rx="18" ry="5" fill="var(--c-metal)"/>
+  <path d="M466 331 Q466 345 484 345 Q502 345 502 331 Z" fill="var(--c-cloth2)" stroke="var(--c-woodd)" stroke-width="1.2"/>
+  <ellipse cx="484" cy="331" rx="18" ry="5" fill="var(--c-water)" opacity=".7"/>
+  <ellipse cx="484" cy="331" rx="13" ry="3.2" fill="var(--c-ink)" opacity=".55"/>
+  <path d="M478 325 Q482 318 488 324" stroke="var(--c-rain)" stroke-width="1.4" fill="none" opacity=".5"/>
+</g>
+
+<g>
+  <!-- chamber pot (便器) -->
+  <ellipse cx="718" cy="530" rx="23" ry="6" fill="#000" opacity=".3"/>
+  <path d="M696 510 Q696 532 718 532 Q740 532 740 510 Z" fill="var(--c-metal2)"/>
+  <path d="M696 512 Q696 532 718 532" fill="none" stroke="var(--c-woodd)" stroke-width="1.6" opacity=".55"/>
+  <ellipse cx="718" cy="509" rx="22" ry="6" fill="var(--c-metal)"/>
+  <ellipse cx="718" cy="508" rx="16" ry="4" fill="var(--c-woodd)" opacity=".7"/>
+  <path d="M708 505 Q718 492 728 505" fill="none" stroke="var(--c-metal)" stroke-width="3.4"/>
+  <circle cx="718" cy="497" r="3.2" fill="var(--c-metal)"/>
+  <!-- shoes by bench -->
+  <g opacity=".82">
+    <path d="M236 521 q7 -9 21 -5 q8 2 11 5 q3 4 -3 6 l-26 1 q-6 -2 -3 -7Z" fill="var(--c-ink)"/>
+    <path d="M238 526 l27 -1" stroke="var(--c-woodline)" stroke-width="1.4" opacity=".55"/>
+    <path d="M264 522 q7 -9 21 -5 q8 2 11 5 q3 4 -3 6 l-26 1 q-6 -2 -3 -7Z" fill="var(--c-ink)" opacity=".85"/>
+    <path d="M266 527 l27 -1" stroke="var(--c-woodline)" stroke-width="1.4" opacity=".5"/>
+  </g>
+  <!-- puddle + reflection -->
+  <ellipse class="puddle" cx="586" cy="560" rx="140" ry="14" fill="var(--c-puddle)" opacity=".7"/><ellipse class="puddle-glow" cx="664" cy="556" rx="44" ry="5" fill="var(--c-glow)" opacity=".22"/><path d="M500 558 q30 -4 60 0" stroke="var(--c-rain)" stroke-width="1.2" fill="none" opacity=".25"/>
+</g>
+
+<g class="fig fig-write">
+  <ellipse cx="424" cy="470" rx="92" ry="12" fill="#000" opacity=".32"/>
+  <!-- robe body: hunched back, sitting on bench -->
+  <path d="M352 356 Q336 388 330 436 Q326 462 332 484 L498 486 Q504 462 498 432 Q492 392 474 360 Q456 336 420 334 Q378 334 352 356 Z" fill="var(--c-robe)"/>
+  <path d="M362 384 Q374 430 368 482" stroke="var(--c-robeline)" stroke-width="2.4" fill="none" opacity=".55"/>
+  <path d="M390 362 Q400 420 396 482" stroke="var(--c-robeline)" stroke-width="2.2" fill="none" opacity=".45"/>
+  <path d="M446 360 Q460 410 466 478" stroke="var(--c-robeline)" stroke-width="2.4" fill="none" opacity=".5"/>
+  <path d="M470 376 Q486 410 492 456" stroke="var(--c-robeline)" stroke-width="2" fill="none" opacity=".35"/>
+  <!-- rim light from candle on right side -->
+  <path d="M474 360 Q494 392 499 432 Q504 462 498 484" stroke="var(--c-rim)" stroke-width="3.2" fill="none" opacity=".72" stroke-linecap="round"/>
+  <path d="M456 342 Q470 352 478 368" stroke="var(--c-rim)" stroke-width="2.6" fill="none" opacity=".55" stroke-linecap="round"/>
+  <!-- collar hint + red tie (one vermilion accent) -->
+  <path d="M398 344 Q420 358 442 344 L448 360 Q420 374 392 360 Z" fill="var(--c-robeline)" opacity=".85"/>
+  <path d="M398 352 Q420 366 442 352" stroke="var(--c-red)" stroke-width="3" fill="none" opacity=".92" stroke-linecap="round"/>
+  <path d="M414 360 Q420 370 426 362" stroke="var(--c-red)" stroke-width="2.4" fill="none" opacity=".85"/>
+  <!-- neck -->
+  <rect x="407" y="316" width="20" height="26" rx="8" fill="var(--c-skind)"/>
+  <!-- head: back of head, no face -->
+  <ellipse cx="420" cy="296" rx="27" ry="30" fill="var(--c-skind)"/>
+  <path d="M394 298 Q392 324 406 334 L436 334 Q450 324 446 298 Z" fill="var(--c-hair)"/>
+  <!-- 儒巾 / cap with two tails -->
+  <path d="M388 288 Q386 252 420 248 Q454 252 452 288 L444 294 Q420 276 396 294 Z" fill="var(--c-cap)"/>
+  <path d="M394 268 Q420 256 447 268" stroke="var(--c-rim)" stroke-width="1.8" fill="none" opacity=".48"/>
+  <path d="M396 290 Q382 318 388 350 Q394 346 398 336 Q394 314 404 296 Z" fill="var(--c-cap)"/>
+  <path d="M444 290 Q460 314 452 348 Q446 342 443 332 Q448 314 436 296 Z" fill="var(--c-cap)"/>
+  <!-- left arm: hand steadies the paper on the desk -->
+  <path d="M362 382 Q392 440 486 368" stroke="var(--c-robe2)" stroke-width="21" fill="none" stroke-linecap="round"/>
+  <path d="M372 408 Q396 424 432 400" stroke="var(--c-robeline)" stroke-width="1.8" fill="none" opacity=".45"/>
+  <ellipse cx="500" cy="357" rx="12.5" ry="8.5" fill="var(--c-skin)" transform="rotate(-26 500 357)"/>
+  <path d="M492 360 q8 -4 16 -7" stroke="var(--c-skind)" stroke-width="1.4" fill="none" opacity=".7"/>
+  <!-- right arm: elbow near body, forearm up to the brush -->
+  <path d="M460 380 Q484 398 490 414 Q496 424 512 406 L534 372" stroke="var(--c-robe2)" stroke-width="22" fill="none" stroke-linecap="round"/>
+  <path d="M476 400 Q488 420 500 418 Q516 408 536 376" stroke="var(--c-rim)" stroke-width="2.8" fill="none" opacity=".66" stroke-linecap="round"/>
+  <!-- hand + brush on paper -->
+  <ellipse cx="546" cy="361" rx="12.5" ry="8.6" fill="var(--c-skin)" transform="rotate(-30 546 361)"/>
+  <path d="M550 356 L568 343" stroke="var(--c-wood)" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M568 343 L577 338" stroke="var(--c-ink)" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M577 338 L585 334" stroke="var(--c-ink)" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
+  <path d="M571 342 Q582 338 592 335" stroke="var(--c-ink)" stroke-width="1.4" fill="none" opacity=".72"/>
+</g>
+
+<g class="fig fig-rain">
+  <ellipse cx="424" cy="470" rx="94" ry="12" fill="#000" opacity=".34"/>
+  <path d="M350 360 Q332 392 326 440 Q322 466 328 490 L502 492 Q510 464 502 432 Q494 390 474 362 Q454 336 418 334 Q376 334 350 360 Z" fill="var(--c-robe)"/>
+  <path d="M360 388 Q372 434 366 486" stroke="var(--c-robeline)" stroke-width="2.4" fill="none" opacity=".55"/>
+  <path d="M390 364 Q400 424 396 486" stroke="var(--c-robeline)" stroke-width="2.2" fill="none" opacity=".45"/>
+  <path d="M446 362 Q460 412 466 482" stroke="var(--c-robeline)" stroke-width="2.4" fill="none" opacity=".5"/>
+  <path d="M474 362 Q496 394 501 434 Q508 466 502 490" stroke="var(--c-rim)" stroke-width="3.2" fill="none" opacity=".72" stroke-linecap="round"/>
+  <path d="M456 342 Q470 352 478 368" stroke="var(--c-rim)" stroke-width="2.4" fill="none" opacity=".5" stroke-linecap="round"/>
+  <path d="M398 346 Q420 360 442 346 L448 362 Q420 376 392 362 Z" fill="var(--c-robeline)" opacity=".85"/>
+  <path d="M398 354 Q420 368 442 354" stroke="var(--c-red)" stroke-width="3" fill="none" opacity=".92" stroke-linecap="round"/>
+  <rect x="407" y="318" width="20" height="26" rx="8" fill="var(--c-skind)"/>
+  <ellipse cx="420" cy="298" rx="27" ry="30" fill="var(--c-skind)"/>
+  <path d="M394 300 Q392 326 406 336 L436 336 Q450 326 446 300 Z" fill="var(--c-hair)"/>
+  <path d="M388 290 Q386 254 420 250 Q454 254 452 290 L444 296 Q420 278 396 296 Z" fill="var(--c-cap)"/>
+  <path d="M396 292 Q382 320 388 352 Q394 348 398 338 Q394 316 404 298 Z" fill="var(--c-cap)"/>
+  <path d="M444 292 Q460 316 452 350 Q446 344 443 334 Q448 316 436 298 Z" fill="var(--c-cap)"/>
+  <!-- left arm: raised to shield the paper corner from drip -->
+  <path d="M364 382 Q394 438 486 362" stroke="var(--c-robe2)" stroke-width="21" fill="none" stroke-linecap="round"/>
+  <ellipse cx="502" cy="350" rx="13" ry="9" fill="var(--c-skin)" transform="rotate(-34 502 350)"/>
+  <path d="M494 353 q8 -5 17 -7" stroke="var(--c-skind)" stroke-width="1.4" fill="none" opacity=".7"/>
+  <!-- right arm: elbow near body, forearm up to brush -->
+  <path d="M460 380 Q484 398 490 414 Q496 424 512 406 L534 372" stroke="var(--c-robe2)" stroke-width="22" fill="none" stroke-linecap="round"/>
+  <path d="M476 400 Q488 420 500 418 Q516 408 536 376" stroke="var(--c-rim)" stroke-width="2.8" fill="none" opacity=".66" stroke-linecap="round"/>
+  <ellipse cx="546" cy="361" rx="12.5" ry="8.6" fill="var(--c-skin)" transform="rotate(-30 546 361)"/>
+  <path d="M550 356 L568 343" stroke="var(--c-wood)" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M568 343 L577 338" stroke="var(--c-ink)" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M571 342 Q582 338 592 335" stroke="var(--c-ink)" stroke-width="1.4" fill="none" opacity=".72"/>
+</g>
+
+<g class="fig fig-sick">
+  <ellipse cx="428" cy="470" rx="92" ry="12" fill="#000" opacity=".32"/>
+  <!-- blanket over shoulders -->
+  <g class="l-blanket">
+    <path d="M340 376 Q356 346 412 342 Q470 344 492 376 Q508 410 500 468 L342 470 Q330 420 340 376 Z" fill="var(--c-cloth)"/>
+    <path d="M356 390 Q380 420 372 462 M404 372 Q416 418 410 462 M456 374 Q470 414 474 458" stroke="var(--c-cloth2)" stroke-width="2.4" fill="none" opacity=".7"/>
+    <path d="M340 376 Q356 346 412 342 Q470 344 492 376" stroke="var(--c-rim)" stroke-width="2.4" fill="none" opacity=".45"/>
+  </g>
+  <!-- hunched body leaning left -->
+  <path d="M364 350 Q340 388 336 438 Q334 466 342 484 L472 486 Q482 458 474 418 Q466 382 446 356 Q428 336 396 336 Q376 338 364 350 Z" fill="var(--c-robe)"/>
+  <path d="M372 386 Q382 432 378 482" stroke="var(--c-robeline)" stroke-width="2.2" fill="none" opacity=".5"/>
+  <path d="M450 368 Q464 410 464 474" stroke="var(--c-rim)" stroke-width="2.8" fill="none" opacity=".5" stroke-linecap="round"/>
+  <!-- head tilted, hand to forehead -->
+  <rect x="386" y="322" width="19" height="24" rx="8" fill="var(--c-skind)" transform="rotate(12 396 334)"/>
+  <ellipse cx="396" cy="302" rx="27" ry="29" fill="var(--c-skind)" transform="rotate(10 396 302)"/>
+  <path d="M370 300 Q366 326 380 338 L410 334 Q424 322 420 298 Z" fill="var(--c-hair)" transform="rotate(10 396 302)"/>
+  <path d="M366 294 Q364 258 398 254 Q432 258 430 294 L422 300 Q398 282 374 300 Z" fill="var(--c-cap)" transform="rotate(8 398 290)"/>
+  <path d="M372 300 Q360 326 368 354 Q374 350 377 340 Q373 318 382 304 Z" fill="var(--c-cap)"/>
+  <!-- left hand to forehead -->
+  <path d="M366 356 Q344 344 350 322 Q356 310 372 312 L392 294 Q402 290 406 298 Q404 308 392 316 L378 330 Q374 346 386 356 Z" fill="var(--c-robe)"/>
+  <ellipse cx="398" cy="300" rx="11" ry="8" fill="var(--c-skin)" transform="rotate(-28 398 300)"/>
+  <!-- right arm hanging / holding bowl -->
+  <path d="M458 372 Q484 392 490 424 Q492 444 480 456 L458 450 Q464 430 456 406 Q448 388 440 380 Z" fill="var(--c-robe)"/>
+  <path d="M480 400 Q493 420 490 444" stroke="var(--c-rim)" stroke-width="2.2" fill="none" opacity=".45" stroke-linecap="round"/>
+  <!-- small sweat / fever marks (abstract, no grotesque) -->
+  <path d="M438 280 q3 -7 6 0 q-3 4 -6 0Z" fill="var(--c-rain)" opacity=".7"/>
+  <path d="M452 264 q2.4 -5.6 4.8 0 q-2.4 3.2 -4.8 0Z" fill="var(--c-rain)" opacity=".55"/>
+</g>
+
+<g class="fig fig-collect">
+  <ellipse cx="424" cy="472" rx="88" ry="12" fill="#000" opacity=".3"/>
+  <path d="M356 366 Q342 398 338 442 Q336 468 342 488 L486 488 Q496 462 490 432 Q484 394 466 366 Q448 340 414 338 Q376 340 356 366 Z" fill="var(--c-robe)"/>
+  <path d="M364 392 Q376 436 372 486" stroke="var(--c-robeline)" stroke-width="2.4" fill="none" opacity=".55"/>
+  <path d="M396 368 Q404 424 400 486" stroke="var(--c-robeline)" stroke-width="2.2" fill="none" opacity=".45"/>
+  <path d="M450 366 Q462 412 468 482" stroke="var(--c-robeline)" stroke-width="2.2" fill="none" opacity=".45"/>
+  <path d="M466 366 Q486 396 491 434 Q496 464 490 486" stroke="var(--c-rim)" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/>
+  <path d="M398 348 Q420 362 442 348 L448 364 Q420 378 392 364 Z" fill="var(--c-robeline)" opacity=".85"/>
+  <path d="M398 356 Q420 370 442 356" stroke="var(--c-red)" stroke-width="3" fill="none" opacity=".92" stroke-linecap="round"/>
+  <rect x="407" y="320" width="20" height="26" rx="8" fill="var(--c-skind)"/>
+  <ellipse cx="420" cy="300" rx="27" ry="30" fill="var(--c-skind)"/>
+  <path d="M394 302 Q392 328 406 338 L436 338 Q450 328 446 302 Z" fill="var(--c-hair)"/>
+  <path d="M388 292 Q386 256 420 252 Q454 256 452 292 L444 298 Q420 280 396 298 Z" fill="var(--c-cap)"/>
+  <path d="M396 294 Q382 322 388 354 Q394 350 398 340 Q394 318 404 300 Z" fill="var(--c-cap)"/>
+  <path d="M444 294 Q460 318 452 352 Q446 346 443 336 Q448 318 436 300 Z" fill="var(--c-cap)"/>
+  <!-- both arms forward holding rolled paper -->
+  <path d="M358 378 Q338 404 364 430 L404 446 Q424 448 438 438 L428 420 Q400 422 386 408 Q378 392 386 378 Z" fill="var(--c-robe)"/>
+  <path d="M464 378 Q486 402 470 428 L444 444 Q428 446 420 438 L430 420 Q452 420 458 406 Q462 390 456 380 Z" fill="var(--c-robe)"/>
+  <!-- hands + rolled exam paper with red ribbon -->
+  <rect x="414" y="414" width="66" height="16" rx="7" fill="var(--c-paper)" stroke="var(--c-paper2)" stroke-width="1" transform="rotate(-7 447 422)"/>
+  <ellipse cx="417" cy="424" rx="5" ry="8" fill="var(--c-paper2)" transform="rotate(-7 417 424)"/>
+  <path d="M444 411 L452 432" stroke="var(--c-red)" stroke-width="3" opacity=".92"/>
+  <ellipse cx="424" cy="432" rx="11" ry="8" fill="var(--c-skin)"/>
+  <ellipse cx="470" cy="424" rx="11" ry="8" fill="var(--c-skin)"/>
+  <path d="M470 414 Q480 408 486 416" stroke="var(--c-skin)" stroke-width="3" stroke-linecap="round"/>
+</g>
+
+<g class="l-glow">
+  <circle class="glow-breathe" cx="672" cy="306" r="356" fill="url(#cellGlow)"/>
+</g>
+
+<g class="candle-flame">
+  <g class="flame-a"><ellipse cx="672" cy="286" rx="12" ry="19" fill="var(--c-flame)" opacity=".9"/></g>
+  <g class="flame-b"><ellipse cx="672" cy="288" rx="7" ry="13" fill="var(--c-flamehi)" opacity=".95"/></g>
+  <g class="flame-c"><ellipse cx="672" cy="292" rx="3" ry="6" fill="#FFF8E6" opacity=".95"/></g>
+</g>
+
+<g class="l-ember">
+  <circle class="ember-glow" cx="668" cy="436" r="26" fill="var(--c-glow)" opacity=".38"/>
+  <ellipse cx="668" cy="438" rx="16" ry="4" fill="var(--c-glow)" opacity=".5"/>
+  <path d="M658 438 l5 -5 l4 3 l5 -4 l5 4 l-2 4 h-16 Z" fill="var(--c-ink)" opacity=".8"/>
+  <circle cx="668" cy="435" r="3.2" fill="var(--c-flame)" opacity=".95"/>
+  <circle cx="668" cy="435" r="1.4" fill="var(--c-flamehi)"/>
+</g>
+
+<g class="l-curtain l-curtain-rolled">
+  <rect x="760" y="92" width="12" height="7" rx="2" fill="var(--c-woodd)"/>
+  <rect x="766" y="98" width="76" height="17" rx="8" fill="var(--c-cloth)"/>
+  <path d="M776 103 H834 M776 109 H832" stroke="var(--c-woodd)" stroke-width="1.6" opacity=".45"/>
+  <path d="M774 112 Q762 128 770 148" stroke="var(--c-cloth)" stroke-width="4.4" fill="none" opacity=".85"/>
+  <path d="M844 108 Q852 122 846 138" stroke="var(--c-cloth)" stroke-width="3" fill="none" opacity=".7"/>
+</g>
+
+<g class="l-curtain l-curtain-half">
+  <rect x="760" y="92" width="12" height="7" rx="2" fill="var(--c-woodd)"/>
+  <rect x="766" y="96" width="52" height="250" fill="var(--c-cloth)"/>
+  <path d="M776 98 V342 M788 98 V342 M800 98 V342 M812 98 V340" stroke="var(--c-woodd)" stroke-width="2.4" opacity=".42"/>
+  <path d="M768 104 Q760 170 768 236" stroke="var(--c-cloth)" stroke-width="5" fill="none" opacity=".7"/>
+  <!-- wavy hem -->
+  <path d="M766 342 Q778 354 790 344 Q802 354 818 344 L818 360 Q804 368 790 360 Q778 368 766 358 Z" fill="var(--c-cloth)"/>
+  <path d="M780 356 Q782 372 780 388" stroke="var(--c-rain)" stroke-width="1.6" opacity=".55"/>
+  <path d="M806 358 Q808 374 805 392" stroke="var(--c-rain)" stroke-width="1.5" opacity=".45"/>
+</g>
+
+<g class="l-curtain l-curtain-full">
+  <rect x="760" y="92" width="12" height="7" rx="2" fill="var(--c-woodd)"/>
+  <rect x="766" y="96" width="66" height="374" fill="var(--c-cloth)"/>
+  <path d="M776 98 V466 M790 98 V468 M804 98 V466 M818 98 V464" stroke="var(--c-woodd)" stroke-width="2.6" opacity=".42"/>
+  <path d="M768 106 Q758 190 768 274 Q760 350 768 430" stroke="var(--c-cloth)" stroke-width="5.5" fill="none" opacity=".65"/>
+  <path d="M766 466 Q780 478 794 468 Q808 478 832 468 L832 484 Q812 492 796 484 Q780 492 766 482 Z" fill="var(--c-cloth)"/>
+  <path d="M826 96 Q834 160 828 230" stroke="var(--c-cloth)" stroke-width="4" fill="none" opacity=".6"/>
+  <!-- wet sheen + drips on cloth -->
+  <path d="M780 300 Q786 330 780 360 M814 180 Q820 210 814 240" stroke="var(--c-rain)" stroke-width="2" fill="none" opacity=".4"/>
+</g>
+
+<g class="l-drips">
+  <g class="drip-a"><path d="M812 84 Q810 96 812 108" stroke="var(--c-rain)" stroke-width="1.8" fill="none" opacity=".75"/><ellipse cx="812" cy="112" rx="2.2" ry="4" fill="var(--c-rain)" opacity=".8"/></g>
+  <g class="drip-b"><path d="M870 84 Q868 96 870 108" stroke="var(--c-rain)" stroke-width="1.6" fill="none" opacity=".6"/><ellipse cx="870" cy="112" rx="2" ry="3.6" fill="var(--c-rain)" opacity=".7"/></g>
+  <g class="drip-c"><path d="M850 470 Q848 482 850 494" stroke="var(--c-rain)" stroke-width="1.6" fill="none" opacity=".6"/></g>
+</g>
+<g class="l-rain-in">
+  <!-- leak drip from eave inside, catching on floor (not on paper) -->
+  <path d="M86 88 Q84 120 86 154" stroke="var(--c-rain)" stroke-width="1.6" fill="none" opacity=".55"/>
+  <g class="drip-a"><path d="M86 160 Q84 186 86 212" stroke="var(--c-rain)" stroke-width="1.8" fill="none" opacity=".8"/><ellipse cx="86" cy="216" rx="2.2" ry="4" fill="var(--c-rain)" opacity=".85"/></g>
+  <ellipse cx="86" cy="524" rx="16" ry="4" fill="var(--c-puddle)" opacity=".7"/>
+  <ellipse cx="86" cy="524" rx="10" ry="2.4" fill="var(--c-rain)" opacity=".4"/>
+</g>
+
+<g class="l-rain-veil">
+  <g class="rain-b"><line x1="881" y1="236" x2="875" y2="258" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.63"/><line x1="842" y1="92" x2="836" y2="114" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.43"/><line x1="801" y1="366" x2="795" y2="383" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.61"/><line x1="826" y1="314" x2="820" y2="332" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.48"/><line x1="900" y1="118" x2="894" y2="132" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.42"/><line x1="805" y1="367" x2="799" y2="390" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.53"/><line x1="828" y1="248" x2="822" y2="274" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.53"/><line x1="887" y1="434" x2="881" y2="451" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.68"/><line x1="872" y1="462" x2="866" y2="481" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.38"/><line x1="851" y1="225" x2="845" y2="245" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.36"/><line x1="809" y1="428" x2="803" y2="452" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.36"/><line x1="856" y1="163" x2="850" y2="185" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.45"/><line x1="773" y1="306" x2="767" y2="321" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.35"/><line x1="810" y1="280" x2="804" y2="297" stroke="var(--c-rain)" stroke-width="1.3" opacity="0.35"/></g>
+  <rect x="0" y="0" width="900" height="600" fill="var(--c-sky)" opacity=".08"/>
+</g>
+<g class="l-desat"><rect x="0" y="0" width="900" height="600" fill="#6C7A6E"/></g>
+
+<g>
+  <rect x="0" y="0" width="900" height="56" fill="var(--c-roof)"/>
+  <path d="M-14 10 Q-1 46 12 10 M-1 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M-19 64 Q-6 80 7 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M12 10 Q25 46 38 10 M25 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M7 64 Q20 80 33 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M38 10 Q51 46 64 10 M51 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M33 64 Q46 80 59 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M64 10 Q77 46 90 10 M77 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M59 64 Q72 80 85 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M90 10 Q103 46 116 10 M103 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M85 64 Q98 80 111 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M116 10 Q129 46 142 10 M129 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M111 64 Q124 80 137 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M142 10 Q155 46 168 10 M155 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M137 64 Q150 80 163 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M168 10 Q181 46 194 10 M181 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M163 64 Q176 80 189 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M194 10 Q207 46 220 10 M207 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M189 64 Q202 80 215 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M220 10 Q233 46 246 10 M233 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M215 64 Q228 80 241 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M246 10 Q259 46 272 10 M259 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M241 64 Q254 80 267 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M272 10 Q285 46 298 10 M285 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M267 64 Q280 80 293 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M298 10 Q311 46 324 10 M311 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M293 64 Q306 80 319 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M324 10 Q337 46 350 10 M337 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M319 64 Q332 80 345 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M350 10 Q363 46 376 10 M363 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M345 64 Q358 80 371 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M376 10 Q389 46 402 10 M389 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M371 64 Q384 80 397 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M402 10 Q415 46 428 10 M415 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M397 64 Q410 80 423 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M428 10 Q441 46 454 10 M441 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M423 64 Q436 80 449 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M454 10 Q467 46 480 10 M467 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M449 64 Q462 80 475 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M480 10 Q493 46 506 10 M493 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M475 64 Q488 80 501 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M506 10 Q519 46 532 10 M519 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M501 64 Q514 80 527 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M532 10 Q545 46 558 10 M545 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M527 64 Q540 80 553 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M558 10 Q571 46 584 10 M571 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M553 64 Q566 80 579 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M584 10 Q597 46 610 10 M597 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M579 64 Q592 80 605 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M610 10 Q623 46 636 10 M623 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M605 64 Q618 80 631 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M636 10 Q649 46 662 10 M649 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M631 64 Q644 80 657 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M662 10 Q675 46 688 10 M675 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M657 64 Q670 80 683 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M688 10 Q701 46 714 10 M701 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M683 64 Q696 80 709 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M714 10 Q727 46 740 10 M727 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M709 64 Q722 80 735 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M740 10 Q753 46 766 10 M753 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M735 64 Q748 80 761 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M766 10 Q779 46 792 10 M779 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M761 64 Q774 80 787 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M792 10 Q805 46 818 10 M805 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M787 64 Q800 80 813 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M818 10 Q831 46 844 10 M831 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M813 64 Q826 80 839 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M844 10 Q857 46 870 10 M857 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M839 64 Q852 80 865 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M870 10 Q883 46 896 10 M883 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M865 64 Q878 80 891 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/><path d="M896 10 Q909 46 922 10 M909 6 V52" fill="none" stroke="var(--c-roofline)" stroke-width="2.2" opacity=".68"/><path d="M891 64 Q904 80 917 64" fill="none" stroke="var(--c-roofline)" stroke-width="2.6" opacity=".85"/>
+  <rect x="0" y="54" width="900" height="11" fill="var(--c-roof2)"/>
+  <path d="M0 66 H900" stroke="var(--c-roofline)" stroke-width="2.4" opacity=".85"/>
+  <rect x="0" y="67" width="900" height="20" fill="var(--c-eave)" opacity=".9"/>
+  <!-- corner eave brackets -->
+  <rect x="0" y="62" width="24" height="48" fill="var(--c-roof)"/>
+  <rect x="876" y="62" width="24" height="48" fill="var(--c-roof)"/>
+  <path d="M24 82 H876" stroke="var(--c-roof2)" stroke-width="3" opacity=".8"/>
+  <path d="M0 86 H900" stroke="var(--c-eave)" stroke-width="3" opacity=".8"/>
+</g>
+
+<g class="l-dust">
+  <circle class="dust-a" cx="560" cy="250" r="2.4" fill="var(--c-shaft)" opacity=".6"/>
+  <circle class="dust-a" cx="630" cy="300" r="1.8" fill="var(--c-shaft)" opacity=".5"/>
+  <circle class="dust-b" cx="590" cy="210" r="2" fill="var(--c-shaft)" opacity=".55"/>
+  <circle class="dust-b" cx="680" cy="250" r="1.6" fill="var(--c-shaft)" opacity=".45"/>
+  <circle class="dust-a" cx="520" cy="180" r="1.8" fill="var(--c-shaft)" opacity=".4"/>
+  <circle class="dust-b" cx="650" cy="360" r="1.6" fill="var(--c-shaft)" opacity=".4"/>
+</g>
+
+<g opacity=".4">
+  <rect x="0" y="0" width="900" height="600" fill="url(#cellGrain)"/>
+</g>
+
+<rect x="0" y="0" width="900" height="600" fill="url(#cellVig)"/>
+<rect x="0" y="0" width="900" height="600" fill="none" stroke="var(--c-eave)" stroke-width="3" opacity=".5"/>
+</g>
+</svg>

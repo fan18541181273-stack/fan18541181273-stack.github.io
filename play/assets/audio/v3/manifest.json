@@ -1,0 +1,1155 @@
+{
+  "version": "1.0",
+  "project": "科举模拟 / KEJU SIMULATOR V3「灯下铸卷」",
+  "generated": "2026-12-19 20:32:11",
+  "base": "assets/audio/v3/",
+  "format": "mp3",
+  "sampleRate": 44100,
+  "bitrateKbps": 96,
+  "channels": 2,
+  "license": {
+    "type": "Original project work — procedural synthesis (numpy); no samples, no sample libraries, no library music, no third-party recordings, no AI-generated audio.",
+    "attribution": "No external attribution required. Credit: 《科举模拟 / KEJU SIMULATOR》V3 original sound design (Curated by Evan).",
+    "source": "_src/dsp.py + _src/make_v3_audio.py (full reproducible source in this folder)."
+  },
+  "defaults": {
+    "muted": true,
+    "autoplay": false,
+    "firstGestureRequired": true,
+    "sfxPeakDbfs": -6.0,
+    "bgmReuse": "V2 45-audio set in ../ (bgm-day/night/reveal/ending + amb-*)"
+  },
+  "playback": {
+    "sfxBusGain": 1.0,
+    "bgmBusGain": 0.58,
+    "ambBusGain": 0.72,
+    "masterCurve": "pow(volume, 0.6)",
+    "duckLevel": 0.52,
+    "duckHoldMs": 950,
+    "note": "SFX files peak at -6.0 dBFS; per-cue `trim` (0.55-1.0) balances perceived loudness; master default volume 0.7 -> 0.807 gain; BGM/ambient are V2 files (-19.4..-20.9 LUFS BGM, -22.6..-28.9 LUFS amb) attenuated by the bus gains, so SFX sit 6-10 dB above the bed."
+  },
+  "cues": {
+    "v3-stroke-1": {
+      "id": "v3-stroke-1",
+      "file": "v3-stroke-1.mp3",
+      "title": {
+        "zh": "落笔·轻",
+        "en": "Brush down (light)"
+      },
+      "use": {
+        "zh": "每次落笔的基础笔触（纸/墨）；与 v3-stroke-2 轮换",
+        "en": "Base stroke on paper; alternates with v3-stroke-2"
+      },
+      "trigger": "落笔 / stroke",
+      "aliases": [
+        "stroke",
+        "sfx-brush-1"
+      ],
+      "category": "normal",
+      "durationSec": 0.6,
+      "sizeKB": 7.9,
+      "bitrateKbps": 96,
+      "channels": 2,
+      "peakDb": -6.1,
+      "truePeakDb": -6.1,
+      "lufs": -14.9,
+      "meanDb": -20.3,
+      "rmsActiveDb": -17.83,
+      "trim": 0.66,
+      "encodedGainDb": 0.2,
+      "loop": false
+    },
+    "v3-stroke-2": {
+      "id": "v3-stroke-2",
+      "file": "v3-stroke-2.mp3",
+      "title": {
+        "zh": "落笔·重",
+        "en": "Brush down (heavy)"
+      },
+      "use": {
+        "zh": "行笔/重按的落笔变体；与 v3-stroke-1 轮换",
+        "en": "Heavier stroke variant for 行笔 / double press"
+      },
+      "trigger": "落笔（行笔）",
+      "aliases": [
+        "stroke-2",
+        "sfx-brush-2",
+        "sfx-brush-3"
+      ],
+      "category": "normal",
+      "durationSec": 0.78,
+      "sizeKB": 10.04,
+      "bitrateKbps": 96,
+      "channels": 2,
+      "peakDb": -6.2,
+      "truePeakDb": -6.2,
+      "lufs": -15.1,
+      "meanDb": -21.3,
+      "rmsActiveDb": -18.99,
+      "trim": 0.75,
+      "encodedGainDb": 0.0,
+      "loop": false
+    },
+    "v3-draw-slip": {
+      "id": "v3-draw-slip",
+      "file": "v3-draw-slip.mp3",
+      "title": {
+        "zh": "抽签",
+        "en": "Draw a slip"
+      },
+      "use": {
+        "zh": "竹签筒摇动、签滑出、轻触案面；落笔抽签的抽签段",
+        "en": "Bamboo slips clatter, a slip slides out, light tap"
+      },
+      "trigger": "抽签 / draw（与落笔复合）",
+      "aliases": [
+        "draw-slip",
+        "ticket-grant",
+        "抽签"
+      ],
+      "category": "normal",
+      "durationSec": 1.05,
+      "sizeKB": 13.39,
+      "bitrateKbps": 96,
+      "channels": 2,
+      "peakDb": -5.9,
+      "truePeakDb": -5.9,
+      "lufs": -20.5,
+      "meanDb": -24.6,
+      "rmsActiveDb": -22.84,
+      "trim": 1.0,
+      "encodedGainDb": 0.5,
+      "loop": false
+    },
+    "v3-seal": {
+      "id": "v3-seal",
+      "file": "v3-seal.mp3",
+      "title": {
+        "zh": "朱批印",
+        "en": "Vermilion seal"
+      },
+      "use": {
+        "zh": "短促有力的朱批/朱印落纸：木印、印泥、纸裂",
+        "en": "Crisp vermilion seal on paper: wood, ink paste, paper crack"
+      },
+      "trigger": "朱批印 / 确认 / 落印",
+      "aliases": [
+        "seal",
+        "stamp",
+        "sfx-stamp-vermilion"
+      ],
+      "category": "normal",
+      "durationSec": 0.6,
+      "sizeKB": 7.89,
+      "bitrateKbps": 96,
+      "channels": 2,
+      "peakDb": -5.9,
+      "truePeakDb": -5.9,
+      "lufs": -21.3,
+      "meanDb": -21.0,
+      "rmsActiveDb": -19.12,
+      "trim": 0.76,
+      "encodedGainDb": 0.6,
+      "loop": false
+    },
+    "v3-great": {
+      "id": "v3-great",
+      "file": "v3-great.mp3",
+      "title": {
+        "zh": "佳笔",
+        "en": "Fine stroke"
+      },
+      "use": {
+        "zh": "笔触 + 暖钟 D5/A5 + 微光：佳笔的明确正向反馈",
+        "en": "Brush + warm D5/A5 chimes + shimmer for a good slip"
+      },
+      "trigger": "佳笔 / great / 抽签佳",
+      "aliases": [
+        "great",
+        "sfx-success"
+      ],
+      "category": "normal",
+      "durationSec": 0.95,
+      "sizeKB": 12.17,
+      "bitrateKbps": 96,
+      "channels": 2,
+      "peakDb": -6.4,
+      "truePeakDb": -6.4,
+      "lufs": -17.8,
+      "meanDb": -21.2,
+      "rmsActiveDb": -20.0,
+      "trim": 0.84,
+      "encodedGainDb": 0.0,
+      "loop": false
+    },
+    "v3-perfect": {
+      "id": "v3-perfect",
+      "file": "v3-perfect.mp3",
+      "title": {
+        "zh": "神来之笔",
+        "en": "Inspired stroke"
+      },
+      "use": {
+        "zh": "笔扫 + D 大调上行钟 + 金微光 + 朱批印：神来之笔的满足感",
+        "en": "Brush sweep + rising D-major chimes + shimmer + seal"
+      },
+      "trigger": "神来之笔 / 神来升签",
+      "aliases": [
+        "perfect",
+        "inspired"
+      ],
+      "category": "impact",
+      "durationSec": 1.32,
+      "sizeKB": 16.46,
+      "bitrateKbps": 96,
+      "channels": 2,
+      "peakDb": -6.1,
+      "truePeakDb": -6.1,
+      "lufs": -17.8,
+      "meanDb": -20.7,
+      "rmsActiveDb": -19.29,
+      "trim": 1.0,
+      "encodedGainDb": 0.2,
+      "loop": false
+    },
+    "v3-ruin": {
+      "id": "v3-ruin",
+      "file": "v3-ruin.mp3",
+      "title": {
+        "zh": "破卷/撕纸",
+        "en": "Paper ruined"
+      },
+      "use": {
+        "zh": "撕纸 + 重低鼓 + 低沉五度 + 墨溅：沉重、不刺耳、不惊悚",
+        "en": "Paper tear + heavy low drum + dark open fifth + ink splash"
+      },
+      "trigger": "破卷 / ruin",
+      "aliases": [
+        "ruin",
+        "break",
+        "sfx-ink-spread"
+      ],
+      "category": "impact",
+      "durationSec": 1.32,
+      "sizeKB": 16.46,
+      "bitrateKbps": 96,
+      "channels": 2,
+      "peakDb": -6.1,
+      "truePeakDb": -6.1,
+      "lufs": -16.9,
+      "meanDb": -19.3,
+      "rmsActiveDb": -17.97,
+      "trim": 1.0,
+      "encodedGainDb": 0.0,
+      "loop": false
+    },
+    "v3-low-lamp": {
+      "id": "v3-low-lamp",
+      "file": "v3-low-lamp.mp3",
+      "title": {
+        "zh": "灯温低警告",
+        "en": "Low lamp warning"
+      },
+      "use": {
+        "zh": "两记软木梆 + 低 D3 + 慢心跳：灯温低/卷面受损的克制提醒",
+        "en": "Two soft wood taps + low D3 + slow heartbeat; restrained warning"
+      },
+      "trigger": "灯温 <30 / 警告",
+      "aliases": [
+        "low-heat",
+        "low-lamp",
+        "warning"
+      ],
+      "category": "normal",
+      "durationSec": 0.9,
+      "sizeKB": 11.57,
+      "bitrateKbps": 96,
+      "channels": 2,
+      "peakDb": -5.9,
+      "truePeakDb": -5.9,
+      "lufs": -20.4,
+      "meanDb": -22.2,
+      "rmsActiveDb": -20.97,
+      "trim": 0.94,
+      "encodedGainDb": 0.4,
+      "loop": false
+    },
+    "v3-reheat": {
+      "id": "v3-reheat",
+      "file": "v3-reheat.mp3",
+      "title": {
+        "zh": "添烛",
+        "en": "Reheat the lamp"
+      },
+      "use": {
+        "zh": "火折擦燃 + 暖焰扑起 + 烛芯细裂 + 暖 A3",
+        "en": "Match scratch + warm flame catch + wick crackle + warm A3"
+      },
+      "trigger": "添烛 / reheat",
+      "aliases": [
+        "reheat",
+        "add-candle"
+      ],
+      "category": "normal",
+      "durationSec": 0.95,
+      "sizeKB": 12.17,
+      "bitrateKbps": 96,
+      "channels": 2,
+      "peakDb": -5.9,
+      "truePeakDb": -5.9,
+      "lufs": -18.0,
+      "meanDb": -20.3,
+      "rmsActiveDb": -18.52,
+      "trim": 0.71,
+      "encodedGainDb": 0.7,
+      "loop": false
+    },
+    "v3-wenshi-enter": {
+      "id": "v3-wenshi-enter",
+      "file": "v3-wenshi-enter.mp3",
+      "title": {
+        "zh": "文思进入",
+        "en": "Inspiration surge"
+      },
+      "use": {
+        "zh": "暖垫铺开 + 上行钟 + 微光 + 气流：文思泉涌开启",
+        "en": "Warm pad swell + rising chimes + shimmer + air; surge opens"
+      },
+      "trigger": "文思泉涌开启 / wenshi-open",
+      "aliases": [
+        "wenshi-enter",
+        "wenshi-open",
+        "sfx-warm",
+        "wenshi"
+      ],
+      "category": "impact",
+      "durationSec": 1.44,
+      "sizeKB": 18.0,
+      "bitrateKbps": 96,
+      "channels": 2,
+      "peakDb": -6.0,
+      "truePeakDb": -6.0,
+      "lufs": -14.1,
+      "meanDb": -17.3,
+      "rmsActiveDb": -16.14,
+      "trim": 0.81,
+      "encodedGainDb": 0.4,
+      "loop": false
+    },
+    "v3-reaction-start": {
+      "id": "v3-reaction-start",
+      "file": "v3-reaction-start.mp3",
+      "title": {
+        "zh": "反应起手",
+        "en": "Reaction start"
+      },
+      "use": {
+        "zh": "轻墨滴 + 短气息 + 木鱼轻点：指针起手，屏息而非惊吓（≤0.42s）",
+        "en": "Soft ink drop + short breath + wood tap; a quiet 'breathe in' cue"
+      },
+      "trigger": "反应条指针起手",
+      "aliases": [
+        "reaction-start"
+      ],
+      "category": "subtle",
+      "durationSec": 0.42,
+      "sizeKB": 6.05,
+      "bitrateKbps": 96,
+      "channels": 2,
+      "peakDb": -5.9,
+      "truePeakDb": -5.9,
+      "lufs": -21.6,
+      "meanDb": -24.2,
+      "rmsActiveDb": -21.07,
+      "trim": 0.6,
+      "encodedGainDb": 0.3,
+      "loop": false
+    },
+    "v3-reaction-perfect": {
+      "id": "v3-reaction-perfect",
+      "file": "v3-reaction-perfect.mp3",
+      "title": {
+        "zh": "反应·神来",
+        "en": "Reaction: inspired"
+      },
+      "use": {
+        "zh": "金音上行 + 朱批印（≤0.78s，短尾便于下一笔重入）",
+        "en": "Golden rising chimes + seal; short tail (<= 0.8 s) for re-entry"
+      },
+      "trigger": "反应判定 神来",
+      "aliases": [
+        "reaction-perfect"
+      ],
+      "category": "impact",
+      "durationSec": 0.74,
+      "sizeKB": 9.74,
+      "bitrateKbps": 96,
+      "channels": 2,
+      "peakDb": -5.9,
+      "truePeakDb": -5.9,
+      "lufs": -17.0,
+      "meanDb": -20.3,
+      "rmsActiveDb": -18.98,
+      "trim": 1.0,
+      "encodedGainDb": 0.4,
+      "loop": false
+    },
+    "v3-reaction-great": {
+      "id": "v3-reaction-great",
+      "file": "v3-reaction-great.mp3",
+      "title": {
+        "zh": "反应·妙笔",
+        "en": "Reaction: masterly"
+      },
+      "use": {
+        "zh": "笔触 + A5/D6 双钟：妙笔的愉悦确认",
+        "en": "Brush + A5/D6 chimes; clear, warm reward"
+      },
+      "trigger": "反应判定 妙笔",
+      "aliases": [
+        "reaction-great"
+      ],
+      "category": "normal",
+      "durationSec": 0.64,
+      "sizeKB": 8.51,
+      "bitrateKbps": 96,
+      "channels": 2,
+      "peakDb": -6.1,
+      "truePeakDb": -6.0,
+      "lufs": -15.0,
+      "meanDb": -18.4,
+      "rmsActiveDb": -17.3,
+      "trim": 0.62,
+      "encodedGainDb": 0.3,
+      "loop": false
+    },
+    "v3-reaction-good": {
+      "id": "v3-reaction-good",
+      "file": "v3-reaction-good.mp3",
+      "title": {
+        "zh": "反应·得中",
+        "en": "Reaction: solid"
+      },
+      "use": {
+        "zh": "暖 D4/A4 + 轻钟：得中的安抚确认",
+        "en": "Warm felt D4/A4 + soft chime; reassuring"
+      },
+      "trigger": "反应判定 得中",
+      "aliases": [
+        "reaction-good",
+        "sfx-write-good"
+      ],
+      "category": "normal",
+      "durationSec": 0.56,
+      "sizeKB": 7.59,
+      "bitrateKbps": 96,
+      "channels": 2,
+      "peakDb": -6.1,
+      "truePeakDb": -6.0,
+      "lufs": -15.1,
+      "meanDb": -18.3,
+      "rmsActiveDb": -17.13,
+      "trim": 0.6,
+      "encodedGainDb": 0.4,
+      "loop": false
+    },
+    "v3-reaction-fair": {
+      "id": "v3-reaction-fair",
+      "file": "v3-reaction-fair.mp3",
+      "title": {
+        "zh": "反应·偏锋",
+        "en": "Reaction: off-center"
+      },
+      "use": {
+        "zh": "闷笔 + 软木 + 低 D4：偏锋的中性反馈，不奖励也不责备",
+        "en": "Muted brush + soft wood + dull D4; neutral feedback"
+      },
+      "trigger": "反应判定 偏锋",
+      "aliases": [
+        "reaction-fair"
+      ],
+      "category": "subtle",
+      "durationSec": 0.46,
+      "sizeKB": 6.37,
+      "bitrateKbps": 96,
+      "channels": 2,
+      "peakDb": -6.1,
+      "truePeakDb": -6.1,
+      "lufs": -15.9,
+      "meanDb": -19.3,
+      "rmsActiveDb": -18.01,
+      "trim": 0.55,
+      "encodedGainDb": 0.6,
+      "loop": false
+    },
+    "v3-reaction-miss": {
+      "id": "v3-reaction-miss",
+      "file": "v3-reaction-miss.mp3",
+      "title": {
+        "zh": "反应·失手",
+        "en": "Reaction: miss"
+      },
+      "use": {
+        "zh": "软低鼓 + 纸皱 + 小二度毡音 + 墨滴：失手/超时，不羞辱、不蜂鸣",
+        "en": "Soft low thud + paper crease + minor-2nd felt + ink drop; never a buzzer"
+      },
+      "trigger": "反应判定 失手 / 超时",
+      "aliases": [
+        "reaction-miss"
+      ],
+      "category": "normal",
+      "durationSec": 0.72,
+      "sizeKB": 9.42,
+      "bitrateKbps": 96,
+      "channels": 2,
+      "peakDb": -5.9,
+      "truePeakDb": -5.9,
+      "lufs": -16.4,
+      "meanDb": -18.5,
+      "rmsActiveDb": -17.35,
+      "trim": 0.62,
+      "encodedGainDb": 0.5,
+      "loop": false
+    },
+    "v3-reaction-steady": {
+      "id": "v3-reaction-steady",
+      "file": "v3-reaction-steady.mp3",
+      "title": {
+        "zh": "稳写辅助",
+        "en": "Steady assist"
+      },
+      "use": {
+        "zh": "轻笔 + 暖 D4/A4：稳写辅助卡片的温和确认",
+        "en": "Light brush + warm D4/A4; gentle affirmation for assist mode"
+      },
+      "trigger": "稳写辅助卡片",
+      "aliases": [
+        "reaction-steady"
+      ],
+      "category": "subtle",
+      "durationSec": 0.52,
+      "sizeKB": 6.97,
+      "bitrateKbps": 96,
+      "channels": 2,
+      "peakDb": -6.1,
+      "truePeakDb": -5.9,
+      "lufs": -14.3,
+      "meanDb": -17.3,
+      "rmsActiveDb": -16.26,
+      "trim": 0.55,
+      "encodedGainDb": 0.3,
+      "loop": false
+    },
+    "v3-combo": {
+      "id": "v3-combo",
+      "file": "v3-combo.mp3",
+      "title": {
+        "zh": "连笔",
+        "en": "Combo ready"
+      },
+      "use": {
+        "zh": "两记快笔 + 上行五度：连笔就绪",
+        "en": "Two quick brush flicks + rising fifth; combo ready"
+      },
+      "trigger": "连笔就绪",
+      "aliases": [
+        "combo",
+        "lianbi"
+      ],
+      "category": "normal",
+      "durationSec": 0.68,
+      "sizeKB": 9.1,
+      "bitrateKbps": 96,
+      "channels": 2,
+      "peakDb": -6.0,
+      "truePeakDb": -6.0,
+      "lufs": -16.9,
+      "meanDb": -21.4,
+      "rmsActiveDb": -19.93,
+      "trim": 0.84,
+      "encodedGainDb": 0.4,
+      "loop": false
+    },
+    "v3-review": {
+      "id": "v3-review",
+      "file": "v3-review.mp3",
+      "title": {
+        "zh": "卷评",
+        "en": "Review affix"
+      },
+      "use": {
+        "zh": "展纸 + 小印 + 暖钟：卷评/卷式揭示",
+        "en": "Paper unfold + small seal + warm chime; review affix revealed"
+      },
+      "trigger": "卷评 / 卷式",
+      "aliases": [
+        "review",
+        "affix",
+        "pattern"
+      ],
+      "category": "normal",
+      "durationSec": 0.95,
+      "sizeKB": 12.17,
+      "bitrateKbps": 96,
+      "channels": 2,
+      "peakDb": -5.9,
+      "truePeakDb": -5.8,
+      "lufs": -18.7,
+      "meanDb": -22.0,
+      "rmsActiveDb": -20.53,
+      "trim": 0.89,
+      "encodedGainDb": 0.6,
+      "loop": false
+    },
+    "v3-quota-pass": {
+      "id": "v3-quota-pass",
+      "file": "v3-quota-pass.mp3",
+      "title": {
+        "zh": "场额达标",
+        "en": "Quota met"
+      },
+      "use": {
+        "zh": "鼓 + 钟 + D 大调上行钟 + 展纸：场额达标/交卷通过的紧凑仪式",
+        "en": "Drum + bell + D-major chimes + paper; compact quota-pass ceremony"
+      },
+      "trigger": "场额达标 / quota-pass",
+      "aliases": [
+        "quota-pass",
+        "quota-ok"
+      ],
+      "category": "impact",
+      "durationSec": 1.4,
+      "sizeKB": 17.37,
+      "bitrateKbps": 96,
+      "channels": 2,
+      "peakDb": -6.1,
+      "truePeakDb": -6.1,
+      "lufs": -17.2,
+      "meanDb": -18.7,
+      "rmsActiveDb": -17.46,
+      "trim": 0.94,
+      "encodedGainDb": 0.4,
+      "loop": false
+    },
+    "v3-shortfall": {
+      "id": "v3-shortfall",
+      "file": "v3-shortfall.mp3",
+      "title": {
+        "zh": "欠额",
+        "en": "Shortfall"
+      },
+      "use": {
+        "zh": "低双心跳 + 小二度毡音 + 墨滴：欠额的沉重提醒，不羞辱",
+        "en": "Low double heartbeat + minor-2nd felt + ink drop; sobering, not shaming"
+      },
+      "trigger": "欠额 / quota-miss / shortfall",
+      "aliases": [
+        "shortfall",
+        "quota-miss",
+        "sfx-warning"
+      ],
+      "category": "normal",
+      "durationSec": 1.05,
+      "sizeKB": 13.39,
+      "bitrateKbps": 96,
+      "channels": 2,
+      "peakDb": -6.0,
+      "truePeakDb": -6.0,
+      "lufs": -16.7,
+      "meanDb": -18.3,
+      "rmsActiveDb": -17.21,
+      "trim": 0.61,
+      "encodedGainDb": 0.4,
+      "loop": false
+    },
+    "v3-finish": {
+      "id": "v3-finish",
+      "file": "v3-finish.mp3",
+      "title": {
+        "zh": "收笔",
+        "en": "Finish paper"
+      },
+      "use": {
+        "zh": "提笔 + 收纸 + 轻落案 + 暖 D4：收笔定稿",
+        "en": "Brush lift + paper gathered + soft desk tap + warm D4; finishing the paper"
+      },
+      "trigger": "收笔 / paper-end",
+      "aliases": [
+        "finish",
+        "paper-end",
+        "sfx-paper-collect"
+      ],
+      "category": "normal",
+      "durationSec": 1.0,
+      "sizeKB": 12.78,
+      "bitrateKbps": 96,
+      "channels": 2,
+      "peakDb": -6.1,
+      "truePeakDb": -6.1,
+      "lufs": -16.7,
+      "meanDb": -21.1,
+      "rmsActiveDb": -19.83,
+      "trim": 0.82,
+      "encodedGainDb": 0.4,
+      "loop": false
+    },
+    "v3-buy": {
+      "id": "v3-buy",
+      "file": "v3-buy.mp3",
+      "title": {
+        "zh": "文房购买",
+        "en": "Buy trinket"
+      },
+      "use": {
+        "zh": "铜钱 + 纸/木牌 + 暖 A4：购买/三选一取得",
+        "en": "Coins + paper/wood tag + warm A4; buying or taking a trinket"
+      },
+      "trigger": "购买 / 三选一 / shop",
+      "aliases": [
+        "buy",
+        "shop",
+        "shop-buy",
+        "shop-service",
+        "reward"
+      ],
+      "category": "normal",
+      "durationSec": 0.72,
+      "sizeKB": 9.42,
+      "bitrateKbps": 96,
+      "channels": 2,
+      "peakDb": -6.1,
+      "truePeakDb": -6.0,
+      "lufs": -20.1,
+      "meanDb": -23.7,
+      "rmsActiveDb": -22.25,
+      "trim": 1.0,
+      "encodedGainDb": 0.4,
+      "loop": false
+    },
+    "v3-refresh": {
+      "id": "v3-refresh",
+      "file": "v3-refresh.mp3",
+      "title": {
+        "zh": "刷新货架",
+        "en": "Refresh shop"
+      },
+      "use": {
+        "zh": "纸牌洗动 + 木点 + 两记轻钟：刷新/重抽",
+        "en": "Card shuffle + wood tap + two soft chimes; refresh / reroll"
+      },
+      "trigger": "刷新 / 重抽",
+      "aliases": [
+        "refresh",
+        "shop-refresh",
+        "reroll"
+      ],
+      "category": "normal",
+      "durationSec": 0.82,
+      "sizeKB": 10.64,
+      "bitrateKbps": 96,
+      "channels": 2,
+      "peakDb": -6.6,
+      "truePeakDb": -6.5,
+      "lufs": -17.3,
+      "meanDb": -21.7,
+      "rmsActiveDb": -20.49,
+      "trim": 0.89,
+      "encodedGainDb": 0.4,
+      "loop": false
+    },
+    "v3-burn": {
+      "id": "v3-burn",
+      "file": "v3-burn.mp3",
+      "title": {
+        "zh": "焚稿换宝",
+        "en": "Burn paper"
+      },
+      "use": {
+        "zh": "柔火 + 纸裂 + 低暖：焚稿换宝，不惊悚、不血腥",
+        "en": "Soft fire + paper crackle + low warmth; burning a paper"
+      },
+      "trigger": "焚稿 / burn",
+      "aliases": [
+        "burn"
+      ],
+      "category": "normal",
+      "durationSec": 1.08,
+      "sizeKB": 13.7,
+      "bitrateKbps": 96,
+      "channels": 2,
+      "peakDb": -6.0,
+      "truePeakDb": -6.0,
+      "lufs": -17.9,
+      "meanDb": -21.6,
+      "rmsActiveDb": -20.28,
+      "trim": 0.87,
+      "encodedGainDb": 0.4,
+      "loop": false
+    },
+    "v3-examiner-change": {
+      "id": "v3-examiner-change",
+      "file": "v3-examiner-change.mp3",
+      "title": {
+        "zh": "主考换场",
+        "en": "Examiner change"
+      },
+      "use": {
+        "zh": "卷轴展开 + 低鼓 + 铜钟 + 官印 + 低垫：主考换场/开考",
+        "en": "Scroll unroll + low drum + bronze bell + official seal + low pad"
+      },
+      "trigger": "主考换场 / 开场 / 新场",
+      "aliases": [
+        "examiner-change",
+        "session-start",
+        "run-start",
+        "examiner"
+      ],
+      "category": "impact",
+      "durationSec": 1.46,
+      "sizeKB": 17.99,
+      "bitrateKbps": 96,
+      "channels": 2,
+      "peakDb": -6.2,
+      "truePeakDb": -6.2,
+      "lufs": -16.0,
+      "meanDb": -18.8,
+      "rmsActiveDb": -17.71,
+      "trim": 0.97,
+      "encodedGainDb": 0.1,
+      "loop": false
+    },
+    "v3-guibang": {
+      "id": "v3-guibang",
+      "file": "v3-guibang.mp3",
+      "title": {
+        "zh": "桂榜",
+        "en": "Gui Bang reveal"
+      },
+      "use": {
+        "zh": "紧凑鼓滚 + 大鼓 + 铜钟 + D 大调钟 + 榜纸展开：放榜揭晓",
+        "en": "Compact drum roll + big drum + bronze bell + D-major chimes + paper reveal"
+      },
+      "trigger": "桂榜 / 放榜",
+      "aliases": [
+        "gui-bang",
+        "guibang",
+        "reveal-celebration"
+      ],
+      "category": "impact",
+      "durationSec": 1.46,
+      "sizeKB": 17.99,
+      "bitrateKbps": 96,
+      "channels": 2,
+      "peakDb": -5.9,
+      "truePeakDb": -5.9,
+      "lufs": -15.2,
+      "meanDb": -18.0,
+      "rmsActiveDb": -17.02,
+      "trim": 0.89,
+      "encodedGainDb": 0.5,
+      "loop": false
+    },
+    "v3-dianshi": {
+      "id": "v3-dianshi",
+      "file": "v3-dianshi.mp3",
+      "title": {
+        "zh": "殿试",
+        "en": "Palace examination"
+      },
+      "use": {
+        "zh": "深铜钵 + 低鼓 + 宫垫 + 清磬：殿试的庄重与克制",
+        "en": "Deep bronze bowl + low drum + palace pad + clear qing bell; solemn"
+      },
+      "trigger": "殿试 / dianshi",
+      "aliases": [
+        "dianshi"
+      ],
+      "category": "impact",
+      "durationSec": 1.46,
+      "sizeKB": 18.0,
+      "bitrateKbps": 96,
+      "channels": 2,
+      "peakDb": -6.0,
+      "truePeakDb": -6.0,
+      "lufs": -17.7,
+      "meanDb": -19.1,
+      "rmsActiveDb": -17.91,
+      "trim": 0.99,
+      "encodedGainDb": 0.5,
+      "loop": false
+    },
+    "v3-ending": {
+      "id": "v3-ending",
+      "file": "v3-ending.mp3",
+      "title": {
+        "zh": "结局落印",
+        "en": "Ending seal"
+      },
+      "use": {
+        "zh": "深印 + 低 D/A 垫 + 暖钟 + D 大调钟 + 微光：结局的仪式收束",
+        "en": "Deep seal + low D/A pad + warm bell + D-major chimes + shimmer; ritual closure"
+      },
+      "trigger": "结局 / sfx-seal-final",
+      "aliases": [
+        "ending",
+        "ending-stamp",
+        "sfx-seal-final",
+        "seal-final"
+      ],
+      "category": "impact",
+      "durationSec": 1.46,
+      "sizeKB": 17.99,
+      "bitrateKbps": 96,
+      "channels": 2,
+      "peakDb": -6.0,
+      "truePeakDb": -6.0,
+      "lufs": -16.2,
+      "meanDb": -18.0,
+      "rmsActiveDb": -16.86,
+      "trim": 0.88,
+      "encodedGainDb": 0.4,
+      "loop": false
+    }
+  },
+  "v2Reuse": {
+    "bgm-day": "日·BGM（day）",
+    "bgm-night": "夜·BGM（night/rain/title）",
+    "bgm-reveal": "文思/桂榜·BGM（wenshi/gui-bang）",
+    "bgm-ending": "结局·BGM（ending）",
+    "amb-day": "日·环境",
+    "amb-night": "夜·环境",
+    "amb-rain": "雨·环境",
+    "amb-candle": "烛火·环境",
+    "amb-crowd": "放榜/集市·环境",
+    "amb-wind": "结局·风",
+    "sfx-ui-click": "UI 轻点（ui-click）",
+    "sfx-ui-tick": "计数/暂停/继续（ui-tick, reaction-pause/resume）",
+    "sfx-ui-confirm": "确认（ui-confirm）",
+    "sfx-paper-page": "翻页（paper-page）",
+    "sfx-paper-unroll": "展开卷轴（paper-unroll / paper-start）",
+    "sfx-event-card": "事件卡（event）",
+    "sfx-ink-dip": "蘸墨/使用消耗品（ink-dip / use）",
+    "sfx-brush-lift": "提笔/跳过反应（brush-lift / reaction-skip）",
+    "sfx-write-steady": "V2 写卷稳（write-steady）",
+    "sfx-write-miss": "V2 写卷失（write-miss）",
+    "sfx-vermilion-mark": "V2 朱批圈点（vermilion-mark）",
+    "sfx-candle-blow": "熄灯/护烛失败（candle-blow）",
+    "sfx-coin": "铜钱（coin）",
+    "sfx-heartbeat": "心跳（heartbeat）",
+    "sfx-raindrop": "檐滴（raindrop）",
+    "sfx-footsteps-patrol": "巡场脚步（patrol）",
+    "sfx-cough": "邻舍咳嗽（cough）",
+    "sfx-night-watch": "更鼓（night-watch / night）",
+    "sfx-board-drum": "放榜长鼓（board-drum）",
+    "sfx-gong": "长锣（gong）",
+    "sfx-bell-far": "远钟（bell-far / bell）",
+    "sfx-rank-up": "名次上升（rank-up）",
+    "sfx-leaderboard-reveal": "榜单揭示（leaderboard-reveal）",
+    "sfx-success": "长版成功（success）",
+    "sfx-fail": "长版落第（fail）",
+    "sfx-warning": "V2 更漏警告（warning）",
+    "sfx-brush-1/2/3": "V2 笔触（兼容旧名，映射至 V3 落笔）"
+  },
+  "bgmStates": {
+    "day": {
+      "bgm": "bgm-day",
+      "amb": "amb-day",
+      "bgmGain": 0.6,
+      "ambGain": 0.72,
+      "note": "日·号舍主屏"
+    },
+    "night": {
+      "bgm": "bgm-night",
+      "amb": "amb-night",
+      "bgmGain": 0.62,
+      "ambGain": 0.78,
+      "note": "夜/雨夜主屏"
+    },
+    "rain": {
+      "bgm": "bgm-night",
+      "amb": "amb-rain",
+      "bgmGain": 0.6,
+      "ambGain": 0.7,
+      "note": "雨天"
+    },
+    "wenshi": {
+      "bgm": "bgm-reveal",
+      "amb": "amb-candle",
+      "bgmGain": 0.52,
+      "ambGain": 0.9,
+      "note": "文思泉涌（暖、悬置→转暖）"
+    },
+    "shop": {
+      "bgm": "bgm-day",
+      "amb": "amb-crowd",
+      "bgmGain": 0.48,
+      "ambGain": 0.65,
+      "note": "文房摊"
+    },
+    "gui-bang": {
+      "bgm": "bgm-reveal",
+      "amb": "amb-crowd",
+      "bgmGain": 0.62,
+      "ambGain": 0.65,
+      "note": "桂榜/放榜"
+    },
+    "huishi": {
+      "bgm": "bgm-night",
+      "amb": "amb-candle",
+      "bgmGain": 0.55,
+      "ambGain": 0.9,
+      "note": "会试"
+    },
+    "dianshi": {
+      "bgm": "bgm-night",
+      "amb": "amb-candle",
+      "bgmGain": 0.55,
+      "ambGain": 0.9,
+      "note": "殿试"
+    },
+    "ending": {
+      "bgm": "bgm-ending",
+      "amb": "amb-wind",
+      "bgmGain": 0.65,
+      "ambGain": 0.85,
+      "note": "结局"
+    },
+    "title": {
+      "bgm": "bgm-night",
+      "amb": "amb-rain",
+      "bgmGain": 0.58,
+      "ambGain": 0.72,
+      "note": "标题/序章（雨夜号舍）"
+    },
+    "none": null
+  },
+  "aliases": {
+    "v3-stroke-1": [
+      "stroke",
+      "sfx-brush-1"
+    ],
+    "v3-stroke-2": [
+      "stroke-2",
+      "sfx-brush-2",
+      "sfx-brush-3"
+    ],
+    "v3-draw-slip": [
+      "draw-slip",
+      "ticket-grant",
+      "抽签"
+    ],
+    "v3-seal": [
+      "seal",
+      "stamp",
+      "sfx-stamp-vermilion"
+    ],
+    "v3-great": [
+      "great",
+      "sfx-success"
+    ],
+    "v3-perfect": [
+      "perfect",
+      "inspired"
+    ],
+    "v3-ruin": [
+      "ruin",
+      "break",
+      "sfx-ink-spread"
+    ],
+    "v3-low-lamp": [
+      "low-heat",
+      "low-lamp",
+      "warning"
+    ],
+    "v3-reheat": [
+      "reheat",
+      "add-candle"
+    ],
+    "v3-wenshi-enter": [
+      "wenshi-enter",
+      "wenshi-open",
+      "sfx-warm",
+      "wenshi"
+    ],
+    "v3-reaction-start": [
+      "reaction-start"
+    ],
+    "v3-reaction-perfect": [
+      "reaction-perfect"
+    ],
+    "v3-reaction-great": [
+      "reaction-great"
+    ],
+    "v3-reaction-good": [
+      "reaction-good",
+      "sfx-write-good"
+    ],
+    "v3-reaction-fair": [
+      "reaction-fair"
+    ],
+    "v3-reaction-miss": [
+      "reaction-miss"
+    ],
+    "v3-reaction-steady": [
+      "reaction-steady"
+    ],
+    "v3-combo": [
+      "combo",
+      "lianbi"
+    ],
+    "v3-review": [
+      "review",
+      "affix",
+      "pattern"
+    ],
+    "v3-quota-pass": [
+      "quota-pass",
+      "quota-ok"
+    ],
+    "v3-shortfall": [
+      "shortfall",
+      "quota-miss",
+      "sfx-warning"
+    ],
+    "v3-finish": [
+      "finish",
+      "paper-end",
+      "sfx-paper-collect"
+    ],
+    "v3-buy": [
+      "buy",
+      "shop",
+      "shop-buy",
+      "shop-service",
+      "reward"
+    ],
+    "v3-refresh": [
+      "refresh",
+      "shop-refresh",
+      "reroll"
+    ],
+    "v3-burn": [
+      "burn"
+    ],
+    "v3-examiner-change": [
+      "examiner-change",
+      "session-start",
+      "run-start",
+      "examiner"
+    ],
+    "v3-guibang": [
+      "gui-bang",
+      "guibang",
+      "reveal-celebration"
+    ],
+    "v3-dianshi": [
+      "dianshi"
+    ],
+    "v3-ending": [
+      "ending",
+      "ending-stamp",
+      "sfx-seal-final",
+      "seal-final"
+    ]
+  }
+}

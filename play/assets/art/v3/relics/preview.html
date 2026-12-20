@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3 文房 / 符号图标总览 · 灯下铸卷</title>
+<style>
+  :root{
+    --ink-0:#0B0F10;--ink-1:#10171A;--ink-2:#162326;--ink-3:#1F3034;
+    --paper:#F7EFDD;--paper-2:#E9D9B9;--paper-deep:#D3BF98;--paper-ink:#2A2118;--paper-muted:#6C5E4C;
+    --candle:#F0B45E;--candle-hi:#FFDCA2;--gold:#C9A45C;--gold-hi:#E8C982;
+    --red:#B8452F;--red-hi:#D96A4C;--red-deep:#7E2A20;
+    --text:#F4EBD8;--text-2:#C9B99C;--text-3:#A3957D;
+    --r-c:#B7A98F;--r-u:#8FB3A8;--r-r:#86A0CC;--r-e:#C18BAE;--r-l:#E8C982;--r-t:#D96A4C;--r-x:#C9A45C;
+    --font-serif:"Songti SC","STSong","Noto Serif SC","SimSun",serif;
+    --font-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    --font-mono:"SFMono-Regular",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--ink-0);color:var(--text);font-family:var(--font-sans);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  body.paper-bg{background:#EFE6D2;color:#2A2118}
+  body.paper-bg .panel{background:#F7EFDD;border-color:rgba(42,33,24,.18)}
+  body.paper-bg .sub,body.paper-bg .meta{color:#6C5E4C}
+  body.paper-bg .chip{background:#F7EFDD;border-color:rgba(42,33,24,.22);color:#2A2118}
+  body.paper-bg .chip.on{background:#2A2118;color:#F7EFDD;border-color:#2A2118}
+  body.paper-bg .card{background:rgba(255,252,244,.72);border-color:rgba(42,33,24,.14)}
+  body.paper-bg h1,body.paper-bg h2{color:#2A2118}
+  .wrap{max-width:1440px;margin:0 auto;padding:28px 28px 72px}
+  header.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 28px;border-bottom:1px solid rgba(201,164,92,.28);padding-bottom:18px;margin-bottom:18px}
+  header.top h1{font-family:var(--font-serif);font-size:28px;letter-spacing:.08em;margin:0;font-weight:700;color:var(--paper)}
+  header.top .sub{font-size:12.5px;color:var(--text-3);max-width:640px;margin-top:4px}
+  .stamp{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border:1px solid rgba(184,69,47,.6);color:#E58A6E;border-radius:3px;font-family:var(--font-serif);font-size:12px;letter-spacing:.14em;background:rgba(184,69,47,.12)}
+  .stat{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+  .stat b{font-family:var(--font-mono);color:var(--gold-hi);font-size:18px;display:block;line-height:1.1}
+  .stat span{font-size:11px;color:var(--text-3);letter-spacing:.08em}
+  body.paper-bg .stat b{color:#7E5A20}
+  .bar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px 0;margin-bottom:6px;background:linear-gradient(180deg,var(--ink-0) 78%,rgba(11,15,16,0));}
+  body.paper-bg .bar{background:linear-gradient(180deg,#EFE6D2 78%,rgba(239,230,210,0))}
+  .grp{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .grp>label{font-size:11px;color:var(--text-3);letter-spacing:.1em;margin-right:2px}
+  body.paper-bg .grp>label{color:#6C5E4C}
+  .chip{cursor:pointer;border:1px solid rgba(201,164,92,.3);background:rgba(22,35,38,.72);color:var(--text-2);font-size:12px;padding:4px 10px;border-radius:999px;transition:all .15s;font-family:inherit}
+  .chip:hover{border-color:rgba(201,164,92,.7);color:var(--paper)}
+  .chip.on{background:var(--gold);border-color:var(--gold);color:#1A1408;font-weight:600}
+  .chip .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:0}
+  .chip[data-rarity="C"] .dot{background:var(--r-c)} .chip[data-rarity="U"] .dot{background:var(--r-u)}
+  .chip[data-rarity="R"] .dot{background:var(--r-r)} .chip[data-rarity="E"] .dot{background:var(--r-e)}
+  .chip[data-rarity="L"] .dot{background:var(--r-l)} .chip[data-rarity="T"] .dot{background:var(--r-t)}
+  .chip[data-rarity="X"] .dot{background:var(--r-x)}
+  h2{font-family:var(--font-serif);font-size:19px;letter-spacing:.1em;margin:30px 0 4px;color:var(--paper);display:flex;align-items:baseline;gap:10px}
+  h2 small{font-family:var(--font-sans);font-weight:400;font-size:12px;color:var(--text-3);letter-spacing:.02em}
+  h3{font-family:var(--font-serif);font-size:15px;letter-spacing:.12em;color:var(--gold-hi);margin:26px 0 10px;display:flex;align-items:center;gap:8px}
+  h3::before{content:"";width:14px;height:1.5px;background:var(--red-hi);display:inline-block}
+  h3 small{font-family:var(--font-sans);font-size:11.5px;font-weight:400;color:var(--text-3);letter-spacing:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(154px,1fr));gap:12px}
+  .grid.sym{grid-template-columns:repeat(auto-fill,minmax(138px,1fr))}
+  .card{background:rgba(22,35,38,.55);border:1px solid rgba(201,164,92,.16);border-radius:10px;padding:12px 12px 10px;display:flex;flex-direction:column;align-items:center;gap:7px;position:relative;transition:border-color .15s,transform .15s}
+  .card:hover{border-color:rgba(201,164,92,.55)}
+  .card .thumb{display:flex;align-items:center;justify-content:center;min-height:64px;min-width:64px}
+  .card img{display:block;border-radius:12px}
+  .card.broken img{opacity:.18}
+  .card.broken::after{content:"缺图";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:var(--font-serif);font-size:13px;color:#E58A6E;letter-spacing:.2em}
+  .card .nm{font-family:var(--font-serif);font-size:14.5px;letter-spacing:.04em;color:var(--paper);text-align:center;line-height:1.25}
+  body.paper-bg .card .nm{color:#2A2118}
+  .card .en{font-size:10px;color:var(--text-3);text-align:center;line-height:1.25;min-height:12px}
+  .card .id{font-family:var(--font-mono);font-size:10px;color:var(--text-3);opacity:.85;text-align:center;word-break:break-all}
+  body.paper-bg .card .id,body.paper-bg .card .en{color:#6C5E4C}
+  .card .tags{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;margin-top:1px}
+  .tag{font-size:9.5px;padding:1.5px 5px;border-radius:3px;border:1px solid rgba(201,164,92,.3);color:var(--text-2);letter-spacing:.04em}
+  .tag.rar{font-weight:700;letter-spacing:.06em}
+  .tag.C{color:var(--r-c);border-color:rgba(183,169,143,.5)}
+  .tag.U{color:var(--r-u);border-color:rgba(143,179,168,.55)}
+  .tag.R{color:var(--r-r);border-color:rgba(134,160,204,.6)}
+  .tag.E{color:var(--r-e);border-color:rgba(193,139,174,.6)}
+  .tag.L{color:var(--r-l);border-color:rgba(232,201,130,.7);background:rgba(232,201,130,.1)}
+  .tag.T{color:var(--r-t);border-color:rgba(217,106,76,.65);background:rgba(184,69,47,.12)}
+  .tag.X{color:var(--r-x);border-color:rgba(201,164,92,.55)}
+  .tag.h{color:#E58A6E;border-color:rgba(184,69,47,.5)}
+  .tag.opt{color:var(--text-3);border-style:dashed}
+  .card .blurb{font-size:10.5px;color:var(--text-3);text-align:center;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:28px}
+  body.paper-bg .card .blurb{color:#6C5E4C}
+  .note{margin-top:18px;padding:12px 16px;border:1px dashed rgba(201,164,92,.32);border-radius:8px;font-size:12px;color:var(--text-3);line-height:1.7}
+  body.paper-bg .note{color:#6C5E4C}
+  .note b{color:var(--gold-hi)} body.paper-bg .note b{color:#7E5A20}
+  .check{font-family:var(--font-mono);font-size:11.5px;padding:3px 8px;border-radius:4px;background:rgba(22,35,38,.8);border:1px solid rgba(201,164,92,.25);color:var(--gold-hi)}
+  .check.ok{color:#A9BFA0;border-color:rgba(169,191,160,.5)}
+  .check.bad{color:#E58A6E;border-color:rgba(184,69,47,.6)}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:11px;color:var(--text-3);margin:8px 0 2px;align-items:center}
+  body.paper-bg .legend{color:#6C5E4C}
+  .sw{display:inline-flex;align-items:center;gap:5px}
+  .sw i{width:10px;height:10px;border-radius:2px;display:inline-block}
+  @media (max-width:640px){.wrap{padding:16px 12px 48px}.grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}header.top h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h1>灯下铸卷 · 文房 &amp; 符号图标总览</h1>
+        <span class="stamp">原创矢量 · 64×64</span>
+      </div>
+      <div class="sub">72 件文房/饰品/消耗品 + 3 件可选扩展（X10–X12）+ 五类签/特殊签/卷式/8 枚印章/18 个界面小标。风格见 <code>assets/art/v3/style-guide.md</code> §7 / §10；墨牌底 + 家族微光 + 材质进阶稀有度框（骨→青瓷→靛蓝→紫檀→暖金；禁物朱裂框；传家宝朱绳结；消耗品票签切角）。</div>
+    </div>
+    <div class="stat">
+      <div><b>72/72<small style="font-size:11px;color:var(--text-3)"> + 3 可选</small></b><span>文房已绘</span></div>
+      <div><b>51/51</b><span>符号已绘</span></div>
+      <div><b>510<span style="font-size:11px">KB</span></b><span>SVG 合计</span></div>
+    </div>
+  </header>
+
+  <div class="bar">
+    <div class="grp"><label>尺寸</label>
+      <button class="chip on" data-size="64">64</button>
+      <button class="chip" data-size="32">32</button>
+      <button class="chip" data-size="96">96</button>
+      <button class="chip" data-size="128">128</button>
+    </div>
+    <div class="grp"><label>底色</label>
+      <button class="chip on" data-bg="dark">暗场</button>
+      <button class="chip" data-bg="paper">纸底</button>
+    </div>
+    <div class="grp" id="rfilter"><label>稀有度</label>
+      <button class="chip on" data-r="all">全部</button>
+      <button class="chip" data-r="C"><span class="dot"></span>C 普通</button>
+      <button class="chip" data-r="U"><span class="dot"></span>U 精良</button>
+      <button class="chip" data-r="R"><span class="dot"></span>R 稀有</button>
+      <button class="chip" data-r="E"><span class="dot"></span>E 史诗</button>
+      <button class="chip" data-r="L"><span class="dot"></span>L 传说</button>
+      <button class="chip" data-r="T"><span class="dot"></span>T 禁物</button>
+      <button class="chip" data-r="X"><span class="dot"></span>X 消耗</button>
+    </div>
+    <div class="grp" id="ffilter"><label>家族</label>
+      <button class="chip on" data-f="all">全部</button>
+      <button class="chip" data-f="ink">墨</button><button class="chip" data-f="inkstone">砚镇</button><button class="chip" data-f="paper">纸卷</button><button class="chip" data-f="lamp">灯火</button><button class="chip" data-f="brush">笔</button><button class="chip" data-f="herb">香药食</button><button class="chip" data-f="seal">凭印</button><button class="chip" data-f="guard">护时</button><button class="chip" data-f="library">书楼</button><button class="chip" data-f="book">帖书</button><button class="chip" data-f="slip">签筒</button><button class="chip" data-f="forbidden">禁物</button>
+    </div>
+    <div class="grp"><label>标记</label>
+      <button class="chip" data-flag="heirloom">传家宝</button>
+      <button class="chip" data-flag="forbidden">禁物</button>
+      <button class="chip" data-flag="optional">可选 X10–X12</button>
+    </div>
+    <span class="check" id="check">加载自检中…</span>
+  </div>
+
+  <div class="legend">
+    <span class="sw"><i style="background:#B7A98F"></i>C 单线+1点</span>
+    <span class="sw"><i style="background:#8FB3A8"></i>U 单线+2点</span>
+    <span class="sw"><i style="background:#86A0CC"></i>R 双线+左上菱</span>
+    <span class="sw"><i style="background:#C18BAE"></i>E 双线+四角括</span>
+    <span class="sw"><i style="background:#E8C982"></i>L 暖金+角饰+焰冠</span>
+    <span class="sw"><i style="background:#D96A4C"></i>T 朱裂框+禁/刃印</span>
+    <span class="sw"><i style="background:#B8452F"></i>H 传家宝=朱绳结+内纸线</span>
+    <span class="sw"><i style="background:#C9A45C"></i>X 票签切角+虚线</span>
+  </div>
+
+  <h2>一、文房 / 饰品 / 消耗品 <small>72 件（内容表 §1 真源）+ 3 件可选扩展（X10–X12）</small></h2>
+  <div class="grid" id="relicGrid"></div>
+
+  <h2>二、符号系统 <small>五类签 · 特殊签 · 卷式 · 印章 · 界面小标</small></h2>
+  <div id="symSections"></div>
+
+  <div class="note">
+    <b>自检口径</b>：① 文件名 = 内容表 id；② 64×64 viewBox，主体安全区约 10–54；③ 无位图/外链/滤镜/emoji；④ 单文件 ≤8KB；⑤ 稀有度形+色双编码、五签形+色+字三重编码（style-guide §7.3 / §10）；⑥ 禁物明示危险（裂框、暗红烟、禁/刃印），不美化、不画操作细节；⑦ 传家宝＝所属稀有度框 + 左上朱绳结 + 内圈纸色细线 + 旧纸暖洗；⑧ 消耗品＝右上切角票签 + 虚线框 + 右下圆点。<br>
+    用法：点击卡片可在新标签打开原始 SVG；页面由 <code>relics/_src/build.mjs</code> 自动生成。路径：文房 <code>assets/art/v3/relics/&lt;id&gt;.svg</code>，符号 <code>assets/art/v3/symbols/&lt;file&gt;.svg</code>；映射见 <code>relics/manifest.js</code>（<code>window.KJ3ArtRelics</code>）与 <code>manifest.json</code>。
+  </div>
+</div>
+
+<script>
+const DATA = {"relics":[{"id":"songyan-mo","zh":"松烟墨","en":"Pine-Soot Ink","rarity":"C","kind":"文房","family":"ink","heirloom":false,"forbidden":null,"optional":false,"blurb":"佳笔签 +2","tags":["签袋","工笔"],"drawn":true},{"id":"tong-zhenzhi","zh":"铜镇纸","en":"Brass Paperweight","rarity":"C","kind":"文房","family":"inkstone","heirloom":false,"forbidden":null,"optional":false,"blurb":"平笔时卷值 +10%（每卷最多 3 次）","tags":["平笔"],"drawn":true},{"id":"youzhi","zh":"油纸","en":"Oiled Paper","rarity":"C","kind":"护身","family":"paper","heirloom":false,"forbidden":null,"optional":false,"blurb":"每场首次雨漏/污卷无效","tags":["护卷"],"drawn":true},{"id":"haoshe-deng","zh":"号舍灯","en":"Cell Lamp","rarity":"C","kind":"文房","family":"lamp","heirloom":false,"forbidden":null,"optional":false,"blurb":"每卷起手灯温 +8","tags":["灯温"],"drawn":true},{"id":"beiyong-zhu","zh":"备用烛","en":"Spare Candle","rarity":"C","kind":"护身","family":"lamp","heirloom":false,"forbidden":null,"optional":false,"blurb":"灯温首次低于 30 自动 +25","tags":["灯温","护卷"],"drawn":true},{"id":"jiu-bi","zh":"旧笔","en":"Worn Brush","rarity":"C","kind":"文房","family":"brush","heirloom":false,"forbidden":null,"optional":false,"blurb":"败笔后下一笔佳笔签 +3","tags":["工笔","签袋"],"drawn":true},{"id":"can-mo","zh":"残墨","en":"Ink Dregs","rarity":"C","kind":"文房","family":"ink","heirloom":false,"forbidden":null,"optional":false,"blurb":"每场结束 +4 银两","tags":["经济"],"drawn":true},{"id":"ganliang-dai","zh":"干粮袋","en":"Ration Pouch","rarity":"C","kind":"护身","family":"herb","heirloom":false,"forbidden":null,"optional":false,"blurb":"每场首次体力 ≤50 时 +6","tags":["体力"],"drawn":true},{"id":"sujian","zh":"素笺","en":"Plain Slip","rarity":"C","kind":"文房","family":"paper","heirloom":false,"forbidden":null,"optional":false,"blurb":"每卷首次平笔文思额外 +2","tags":["平笔","文思"],"drawn":true},{"id":"linhao-yao","zh":"邻号药","en":"Neighbour’s Remedy","rarity":"C","kind":"护身","family":"herb","heirloom":false,"forbidden":null,"optional":false,"blurb":"每场首次心神损失 −5 并 +2","tags":["心神","事件"],"drawn":true},{"id":"muqin-jiashu","zh":"母亲家书","en":"Mother’s Letter","rarity":"C","kind":"传家宝","family":"paper","heirloom":true,"forbidden":null,"optional":false,"blurb":"每场结束心神 +6；未用禁物再 +2 文思","tags":["心神","文思"],"drawn":true},{"id":"zhusha-yin","zh":"朱砂印","en":"Cinnabar Seal","rarity":"C","kind":"文房","family":"seal","heirloom":false,"forbidden":null,"optional":false,"blurb":"卷面完好收笔，卷值 +8%","tags":["护卷","工笔"],"drawn":true},{"id":"zhusilan","zh":"朱丝栏格纸","en":"Red-Ruled Grid Paper","rarity":"U","kind":"文房","family":"paper","heirloom":false,"forbidden":null,"optional":false,"blurb":"每卷起手记 1 次佳笔（卷阶 +1）","tags":["工笔","佳笔"],"drawn":true},{"id":"jiuzhan","zh":"旧毡","en":"Old Felt","rarity":"U","kind":"护身","family":"guard","heirloom":false,"forbidden":null,"optional":false,"blurb":"每场首次破卷改为败笔","tags":["护卷"],"drawn":true},{"id":"xiaolu","zh":"小炉","en":"Small Stove","rarity":"U","kind":"护身","family":"lamp","heirloom":false,"forbidden":null,"optional":false,"blurb":"夜凉/干粮/缺水事件负面减半且体力 +4","tags":["事件","体力"],"drawn":true},{"id":"aiba","zh":"艾把","en":"Mugwort Bundle","rarity":"U","kind":"护身","family":"herb","heirloom":false,"forbidden":null,"optional":false,"blurb":"蚊虫/臭号/湿热事件负面减半且心神 +2","tags":["事件","心神"],"drawn":true},{"id":"shichuan-piyu","zh":"师传批语","en":"Teacher’s Marginalia","rarity":"U","kind":"传家宝","family":"brush","heirloom":true,"forbidden":null,"optional":false,"blurb":"文思窗口 +1 助笔（3→4）","tags":["文思"],"drawn":true},{"id":"hu-bi","zh":"湖笔","en":"Huzhou Brush","rarity":"U","kind":"文房","family":"brush","heirloom":false,"forbidden":null,"optional":false,"blurb":"行笔卷中，神来之笔签 +2","tags":["行笔"],"drawn":true},{"id":"youyan-mo","zh":"油烟墨","en":"Lampblack Ink","rarity":"U","kind":"文房","family":"ink","heirloom":false,"forbidden":null,"optional":false,"blurb":"佳笔签 +1、神来之笔签 +1","tags":["签袋"],"drawn":true},{"id":"nuan-yan","zh":"暖砚","en":"Warm Inkstone","rarity":"U","kind":"文房","family":"inkstone","heirloom":false,"forbidden":null,"optional":false,"blurb":"灯暗阈值 30→20，将灭 15→10","tags":["灯温"],"drawn":true},{"id":"tong-shoulu","zh":"铜手炉","en":"Brass Hand Warmer","rarity":"U","kind":"护身","family":"lamp","heirloom":false,"forbidden":null,"optional":false,"blurb":"每卷起手灯温 +6；夜凉负面减半","tags":["灯温","事件"],"drawn":true},{"id":"jiu-shuxiang","zh":"旧书箱","en":"Old Book Chest","rarity":"U","kind":"文房","family":"library","heirloom":false,"forbidden":null,"optional":false,"blurb":"每场结束 +5 银两；刷新 −2","tags":["经济"],"drawn":true},{"id":"haojun-jiushi","zh":"号军旧识","en":"A Guard You Know","rarity":"U","kind":"护身","family":"seal","heirloom":false,"forbidden":null,"optional":false,"blurb":"每场首次事件可看精确后果并重选一次","tags":["事件","清晰度"],"drawn":true},{"id":"laoshen-pian","zh":"老参片","en":"Ginseng Slices","rarity":"U","kind":"护身","family":"herb","heirloom":false,"forbidden":null,"optional":false,"blurb":"每场首次体力将归零时保留 10","tags":["体力","保底"],"drawn":true},{"id":"zhujian","zh":"烛剪","en":"Candle Snuffer","rarity":"U","kind":"文房","family":"lamp","heirloom":false,"forbidden":null,"optional":false,"blurb":"每卷首次添烛免费且 +5 灯温","tags":["灯温"],"drawn":true},{"id":"zitie","zh":"字帖","en":"Copybook","rarity":"U","kind":"文房","family":"book","heirloom":false,"forbidden":null,"optional":false,"blurb":"工笔卷每卷首次败笔改平笔","tags":["工笔","护卷"],"drawn":true},{"id":"muqin-yinzan","zh":"母亲的银簪","en":"Mother’s Silver Hairpin","rarity":"U","kind":"传家宝","family":"seal","heirloom":true,"forbidden":null,"optional":false,"blurb":"银两 +6；首次体力 ≤20 自动回 30","tags":["保底","经济"],"drawn":true},{"id":"geng-lou","zh":"更漏","en":"Water Clock","rarity":"R","kind":"文房","family":"guard","heirloom":false,"forbidden":null,"optional":false,"blurb":"每卷落笔上限 +1（8→9）","tags":["平笔","文思"],"drawn":true},{"id":"qianziwen","zh":"千字文","en":"Thousand-Character Classic","rarity":"R","kind":"文房","family":"paper","heirloom":false,"forbidden":null,"optional":false,"blurb":"平笔文思额外 +1；每 3 次平笔下一笔必佳/神","tags":["平笔","文思"],"drawn":true},{"id":"xushi-yan","zh":"蓄势砚","en":"Gathering Inkstone","rarity":"R","kind":"文房","family":"inkstone","heirloom":false,"forbidden":null,"optional":false,"blurb":"平笔后下一笔佳笔签 +2（可叠至 +6）","tags":["平笔"],"drawn":true},{"id":"xian-bi","zh":"险笔","en":"Reckless Brush","rarity":"R","kind":"文房","family":"brush","heirloom":false,"forbidden":null,"optional":false,"blurb":"行笔时神签 +3；行笔每笔灯温额外 −2","tags":["行笔"],"drawn":true},{"id":"guzhu-tie","zh":"孤注帖","en":"All-In Copybook","rarity":"R","kind":"文房","family":"book","heirloom":false,"forbidden":null,"optional":false,"blurb":"每卷首次行笔破卷→神来之笔；之后破卷 +2","tags":["行笔","风险"],"drawn":true},{"id":"ningshen-xiang","zh":"凝神香","en":"Calming Incense","rarity":"R","kind":"文房","family":"herb","heirloom":false,"forbidden":null,"optional":false,"blurb":"文思窗口 +1 助笔；窗口内神签 +2","tags":["文思"],"drawn":true},{"id":"zitan-juanxia","zh":"紫檀卷匣","en":"Rosewood Scroll Case","rarity":"R","kind":"文房","family":"paper","heirloom":false,"forbidden":null,"optional":false,"blurb":"压卷卷值 +15%；含神再 +10%","tags":["压卷","护卷"],"drawn":true},{"id":"yinpiao","zh":"银票","en":"Silver Draft","rarity":"R","kind":"护身","family":"seal","heirloom":false,"forbidden":null,"optional":false,"blurb":"银两 +15；刷新 −1；场末 +3","tags":["经济"],"drawn":true},{"id":"luojuan-chaoben","zh":"落卷抄本","en":"Copy of a Failed Paper","rarity":"R","kind":"文房","family":"paper","heirloom":false,"forbidden":null,"optional":false,"blurb":"每场结束得 1 枚正面卷评给下一场首卷","tags":["卷评"],"drawn":true},{"id":"zhupi-bi","zh":"朱批笔","en":"Vermilion Comment Brush","rarity":"R","kind":"文房","family":"brush","heirloom":false,"forbidden":null,"optional":false,"blurb":"每卷卷评 +1 枚；负面效果 −50%","tags":["卷评"],"drawn":true},{"id":"shangshang-qian","zh":"上上签","en":"Lucky Slip","rarity":"R","kind":"文房","family":"slip","heirloom":false,"forbidden":null,"optional":false,"blurb":"每卷首笔不抽破/败；神则文思 +2","tags":["签袋","起手"],"drawn":true},{"id":"wumu-qiantong","zh":"乌木签筒","en":"Ebony Slip Tube","rarity":"R","kind":"文房","family":"slip","heirloom":false,"forbidden":null,"optional":false,"blurb":"破卷签 −2、败笔签 −1","tags":["签袋","护卷"],"drawn":true},{"id":"jiachuan-duanyan","zh":"家传端砚","en":"Heirloom Duan Inkstone","rarity":"R","kind":"传家宝","family":"inkstone","heirloom":true,"forbidden":null,"optional":false,"blurb":"书写判定「神来」时，倍率 2.5→2.8","tags":["文思","反应"],"drawn":true},{"id":"chengxin-zhi","zh":"澄心纸","en":"Chengxin Paper","rarity":"E","kind":"文房","family":"paper","heirloom":false,"forbidden":null,"optional":false,"blurb":"每卷首次破卷改为败笔","tags":["护卷"],"drawn":true},{"id":"mohai","zh":"墨海","en":"Ink Sea","rarity":"E","kind":"文房","family":"ink","heirloom":false,"forbidden":null,"optional":false,"blurb":"文思窗口内平笔视为佳笔","tags":["文思"],"drawn":true},{"id":"kuangcao-tie","zh":"狂草帖","en":"Wild-Cursive Copybook","rarity":"E","kind":"文房","family":"book","heirloom":false,"forbidden":null,"optional":false,"blurb":"窗口内神签 +4；窗口内抽到神签延窗 +1","tags":["文思"],"drawn":true},{"id":"pingdian-ben","zh":"评点本","en":"Annotated Edition","rarity":"E","kind":"文房","family":"paper","heirloom":false,"forbidden":null,"optional":false,"blurb":"负面卷评不再出现；正面效果 +30%","tags":["卷评"],"drawn":true},{"id":"fenghao-lu","zh":"焚稿炉","en":"Draft-Burning Brazier","rarity":"E","kind":"文房","family":"lamp","heirloom":false,"forbidden":null,"optional":false,"blurb":"焚稿换宝必出稀有；额外 +8 银两","tags":["经济","换宝"],"drawn":true},{"id":"kuixing-bi","zh":"魁星笔","en":"Star-of-Literature Brush","rarity":"E","kind":"文房","family":"brush","heirloom":false,"forbidden":null,"optional":false,"blurb":"神笔后下一笔破/败改平笔（每卷 2 次）","tags":["文思","护卷"],"drawn":true},{"id":"zuchuan-jiuzhan","zh":"祖传旧毡","en":"Ancestral Felt","rarity":"E","kind":"传家宝","family":"guard","heirloom":true,"forbidden":null,"optional":false,"blurb":"每场首次破卷→败笔；首次败笔→平笔","tags":["护卷"],"drawn":true},{"id":"beigao-zhi","zh":"备稿纸","en":"Spare Draft Paper","rarity":"E","kind":"护身","family":"paper","heirloom":false,"forbidden":null,"optional":false,"blurb":"每局首次破卷→重抄；每卷首次败笔→平笔","tags":["护卷","重抄"],"drawn":true},{"id":"moquan-yan","zh":"墨泉砚","en":"Ink-Spring Inkstone","rarity":"L","kind":"文房","family":"inkstone","heirloom":false,"forbidden":null,"optional":false,"blurb":"文思槽 10→8；窗口 +1 助笔、神签 +2","tags":["文思"],"drawn":true},{"id":"lianjie-tie","zh":"连捷帖","en":"Winning Streak Copybook","rarity":"L","kind":"文房","family":"book","heirloom":false,"forbidden":null,"optional":false,"blurb":"佳笔后下一笔行笔：神 +4、破 +2","tags":["行笔","爆发"],"drawn":true},{"id":"wanju-lou","zh":"万卷楼","en":"Hall of Ten Thousand Scrolls","rarity":"L","kind":"传家宝","family":"library","heirloom":true,"forbidden":null,"optional":false,"blurb":"银两 +25；商店多 2 格且必出史诗","tags":["经济"],"drawn":true},{"id":"haoshe-changmingdeng","zh":"号舍长明灯","en":"Ever-Burning Cell Lamp","rarity":"L","kind":"文房","family":"lamp","heirloom":false,"forbidden":null,"optional":false,"blurb":"灯温不低于 30；添烛 +30、体力 −1","tags":["灯温","护卷"],"drawn":true},{"id":"zhuyi-diantou","zh":"朱衣点头","en":"The Vermilion Robe Nods","rarity":"L","kind":"护身","family":"seal","heirloom":false,"forbidden":null,"optional":false,"blurb":"未破卷 +12%；卷评必正面；每场首破→败笔","tags":["护卷","卷评"],"drawn":true},{"id":"tongxiang-zitiao","zh":"同乡字条","en":"A Note from a Fellow Townsman","rarity":"T","kind":"禁物","family":"forbidden","heirloom":false,"forbidden":"crime","optional":false,"blurb":"本场佳笔 +3；嫌疑 +2；重罪（高风险陷阱）","tags":["风险","签袋"],"drawn":true},{"id":"guanjie-mizha","zh":"关节密札","en":"The “Joint” Letter","rarity":"T","kind":"禁物","family":"forbidden","heirloom":false,"forbidden":"crime","optional":false,"blurb":"本场卷值 +40%；嫌疑 +3；重罪（高风险陷阱）","tags":["风险","赌"],"drawn":true},{"id":"jiadai-xiaochao","zh":"夹带小抄","en":"Concealed Crib","rarity":"T","kind":"禁物","family":"forbidden","heirloom":false,"forbidden":"crime","optional":false,"blurb":"本卷起手记 2 次佳笔；嫌疑 +2；重罪（高风险陷阱）","tags":["风险","起手"],"drawn":true},{"id":"maoji-wenshu","zh":"冒籍文书","en":"False Registration Papers","rarity":"T","kind":"禁物","family":"forbidden","heirloom":false,"forbidden":"crime","optional":false,"blurb":"银两 +20；场额 −15%；嫌疑 +2；重罪（高风险陷阱）","tags":["风险","经济"],"drawn":true},{"id":"qiangti-ziyue","zh":"枪替字约","en":"Substitute’s Contract","rarity":"T","kind":"禁物","family":"forbidden","heirloom":false,"forbidden":"crime","optional":false,"blurb":"本场前 2 笔破/败改佳笔；嫌疑 +3；重罪（高风险陷阱）","tags":["风险","爆发"],"drawn":true},{"id":"caoteng-hongbao","zh":"草誊红包","en":"Copyist’s Red Packet","rarity":"T","kind":"禁物","family":"forbidden","heirloom":false,"forbidden":"crime","optional":false,"blurb":"交卷时本场卷值 +25%；嫌疑 +3；重罪（高风险陷阱）","tags":["风险","卷值"],"drawn":true},{"id":"gejuan-huanjuan","zh":"割卷换卷","en":"Swapping the Paper","rarity":"T","kind":"禁物","family":"forbidden","heirloom":false,"forbidden":"crime","optional":false,"blurb":"本场卷值 +30%；嫌疑 +4；重罪（锁榜外）","tags":["风险","赌"],"drawn":true},{"id":"yexing-xianzhao","zh":"夜行险招","en":"The Midnight Push","rarity":"T","kind":"禁物","family":"forbidden","heirloom":false,"forbidden":"dual","optional":false,"blurb":"每卷额外 2 笔；灯温 −10、体力 −6/笔","tags":["双刃","硬撑"],"drawn":true},{"id":"jiu-chengwen","zh":"旧程文","en":"Old Model Essays","rarity":"T","kind":"禁物","family":"book","heirloom":false,"forbidden":"dual","optional":false,"blurb":"本卷前 2 笔必为佳笔；败笔则卷值 ×0.75","tags":["双刃","前 2 笔"],"drawn":true},{"id":"dansha-wan","zh":"丹砂丸","en":"Cinnabar Pill","rarity":"T","kind":"禁物","family":"herb","heirloom":false,"forbidden":"dual","optional":false,"blurb":"每卷佳笔 +2；卷末体力 −6；<25 病倒","tags":["双刃","体力"],"drawn":true},{"id":"gengxiang","zh":"更香","en":"Watch Incense","rarity":"X","kind":"消耗品","family":"herb","heirloom":false,"forbidden":null,"optional":false,"blurb":"下一笔不会抽到破卷/败笔","tags":["保险"],"drawn":true},{"id":"dingshen-wan","zh":"定神丸","en":"Calming Pill","rarity":"X","kind":"消耗品","family":"herb","heirloom":false,"forbidden":null,"optional":false,"blurb":"心神 +15；本场心神负面 −30%","tags":["护心"],"drawn":true},{"id":"jiangtang","zh":"姜汤","en":"Ginger Broth","rarity":"X","kind":"消耗品","family":"lamp","heirloom":false,"forbidden":null,"optional":false,"blurb":"体力 +12；灯温 +8","tags":["体力","灯温"],"drawn":true},{"id":"nongmo","zh":"浓墨","en":"Thick Ink","rarity":"X","kind":"消耗品","family":"ink","heirloom":false,"forbidden":null,"optional":false,"blurb":"下一笔佳笔 +4、神来之笔 +2","tags":["爆发","签袋"],"drawn":true},{"id":"anshen-xiang","zh":"安神香","en":"Soothing Incense","rarity":"X","kind":"消耗品","family":"herb","heirloom":false,"forbidden":null,"optional":false,"blurb":"接下来 2 笔不会抽到破卷；文思 +2","tags":["护卷","文思"],"drawn":true},{"id":"youbu","zh":"油布","en":"Oiled Cloth","rarity":"X","kind":"消耗品","family":"paper","heirloom":false,"forbidden":null,"optional":false,"blurb":"本场首次雨漏/污卷无效；灯温 +5","tags":["护卷","灯温"],"drawn":true},{"id":"pingdian-canye","zh":"评点残页","en":"Torn Commentary Leaf","rarity":"X","kind":"消耗品","family":"paper","heirloom":false,"forbidden":null,"optional":false,"blurb":"当前卷收笔/毁卷时额外得 1 枚正面卷评","tags":["卷评"],"drawn":true},{"id":"hujuan-la","zh":"护卷蜡","en":"Paper-Sealing Wax","rarity":"X","kind":"消耗品","family":"paper","heirloom":false,"forbidden":null,"optional":false,"blurb":"本卷免疫卷面受损；收笔卷值 +5%","tags":["护卷","卷面"],"drawn":true},{"id":"xubi-tie","zh":"续笔帖","en":"Extra-Stroke Slip","rarity":"X","kind":"消耗品","family":"guard","heirloom":false,"forbidden":null,"optional":false,"blurb":"本卷 +1 次落笔机会；该笔不扣灯温","tags":["通用","笔数"],"drawn":true},{"id":"gaiqian-dao","zh":"改签刀","en":"Slip-Cutting Knife","rarity":"X","kind":"消耗品","family":"slip","heirloom":false,"forbidden":null,"optional":true,"blurb":"下一笔移出 1 张破卷或败笔","tags":["签袋","保险"],"drawn":true},{"id":"huifeng-mo","zh":"回锋墨","en":"Turn-Back Ink","rarity":"X","kind":"消耗品","family":"ink","heirloom":false,"forbidden":null,"optional":true,"blurb":"文思窗口内失手视为偏锋（每窗 1 次）","tags":["文思","保险"],"drawn":true},{"id":"moping-chongzhu","zh":"墨评重铸","en":"Recut the Verdict","rarity":"X","kind":"消耗品","family":"book","heirloom":false,"forbidden":null,"optional":true,"blurb":"重随当前卷 1 枚负面/双刃卷评","tags":["卷评"],"drawn":true}],"symbols":[{"id":"sign-break","file":"slip-break","zh":"破卷","en":"Break","char":"破","group":"sign","marks":"墨团 + 溅点","effect":"本卷毁（可被护卷改判）","color":"#D96A4C","kind":"五类签","drawn":true},{"id":"sign-damage","file":"slip-damage","zh":"败笔","en":"Damage","char":"败","group":"sign","marks":"斜笔 + 墨滴","effect":"卷阶 −1、卷值 ×2/3","color":"#C9833B","kind":"五类签","drawn":true},{"id":"sign-hold","file":"slip-hold","zh":"平笔","en":"Hold","char":"平","group":"sign","marks":"横线","effect":"卷阶不变、固定卷值 + 文思 +1","color":"#A3957D","kind":"五类签","drawn":true},{"id":"sign-success","file":"slip-success","zh":"佳笔","en":"Success","char":"佳","group":"sign","marks":"朱圈","effect":"卷阶 +1、卷值 ×1.5、文思 +1","color":"#B8452F","kind":"五类签","drawn":true},{"id":"sign-great","file":"slip-great","zh":"神来之笔","en":"Great","char":"神","group":"sign","marks":"双圈 + 金点","effect":"卷阶 +2、卷值 ×2.5、文思 +2","color":"#E8C982","kind":"五类签","drawn":true},{"id":"sign-special","file":"slip-special","zh":"特殊签","en":"Special Slip","char":"特","group":"sign","marks":"签边水波纹 + 星点","effect":"特殊效果（见具体签面）","color":"#C9A45C","kind":"五类签","drawn":true},{"id":"sign-special-zhusha","file":"slip-special-zhusha","zh":"朱砂签","en":"Cinnabar Slip","char":"砂","group":"special","marks":"朱砂点染：佳→神","effect":"下一笔佳笔升为神来 / 神来权重 +","source":"文房/事件","kind":"特殊签","drawn":true},{"id":"sign-special-huifeng","file":"slip-special-huifeng","zh":"回锋签","en":"Turn-Back Slip","char":"回","group":"special","marks":"回钩笔锋：负面重抽","effect":"负面签重抽一次","source":"文房/卷评","kind":"特殊签","drawn":true},{"id":"sign-special-cangfeng","file":"slip-special-cangfeng","zh":"藏锋签","en":"Sheathed Tip Slip","char":"藏","group":"special","marks":"藏锋笔尖：破→败","effect":"破卷改为败笔","source":"护卷文房","kind":"特殊签","drawn":true},{"id":"sign-special-lianbi","file":"slip-special-lianbi","zh":"连笔签","en":"Linked-Stroke Slip","char":"连","group":"special","marks":"双笔连写：额外一笔","effect":"额外获得 1 次落笔","source":"文房/事件","kind":"特殊签","drawn":true},{"id":"sign-special-gaiqian","file":"slip-special-gaiqian","zh":"改签签","en":"Slip-Swap Slip","char":"改","group":"special","marks":"签条换面：破→平","effect":"换 1 张破卷为平笔","source":"文房/事件","kind":"特殊签","drawn":true},{"id":"sign-special-motuan","file":"slip-special-motuan","zh":"墨团签","en":"Ink-Blot Slip","char":"墨","group":"special","marks":"墨团压角：值升灯降","effect":"卷值 +，但灯温 −","source":"双刃/禁物","kind":"特殊签","drawn":true},{"id":"sign-special-mijuan","file":"slip-special-mijuan","zh":"密卷签","en":"Secret Slip","char":"密","group":"special","marks":"封缄暗纹：值升嫌增","effect":"卷值 +，但嫌疑 +","source":"禁物/暗摊","kind":"特殊签","drawn":true},{"id":"sign-special-jingxin","file":"slip-special-jingxin","zh":"静心签","en":"Still-Mind Slip","char":"静","group":"special","marks":"莲心静坐：文思 +3","effect":"文思 +3，本笔平笔","source":"文房/事件","kind":"特殊签","drawn":true},{"id":"sign-special-feng","file":"slip-special-feng","zh":"封签","en":"Sealing Slip","char":"封","group":"special","marks":"封条镇角：首破无效","effect":"本场首次破卷无效","source":"护卷文房","kind":"特殊签","drawn":true},{"id":"sign-special-kong","file":"slip-special-kong","zh":"空签","en":"Empty Slip","char":"空","group":"special","marks":"空签留白：平笔 +文思","effect":"本笔平笔，但文思 +2","source":"文房/事件","kind":"特殊签","drawn":true},{"id":"sign-special-xian","file":"slip-special-xian","zh":"险中签","en":"Edge Slip","char":"险","group":"special","marks":"双刃分色：神升破增","effect":"神来 +2、破卷 +1（双刃）","source":"行笔文房/事件","kind":"特殊签","drawn":true},{"id":"sign-special-moping","file":"slip-special-moping","zh":"墨评签","en":"Verdict Slip","char":"评","group":"special","marks":"朱评叠页：多一枚卷评","effect":"收笔/毁卷额外 1 枚卷评","source":"卷评文房/事件","kind":"特殊签","drawn":true},{"id":"pattern-lianzhu","file":"pattern-lianzhu","zh":"连珠","en":"Linked Pearls","group":"pattern","marks":"连续 3 次佳笔 / 单卷佳笔 ≥4","effect":"卷值 +20%","kind":"卷式","drawn":true},{"id":"pattern-huifeng","file":"pattern-huifeng","zh":"回锋","en":"Returning Tip","group":"pattern","marks":"败笔后紧接佳笔/神来","effect":"卷阶 +1","kind":"卷式","drawn":true},{"id":"pattern-dianjing","file":"pattern-dianjing","zh":"点睛","en":"Dotting the Eye","group":"pattern","marks":"神来之后紧接佳笔","effect":"神来朱批倍率 +0.25","kind":"卷式","drawn":true},{"id":"pattern-chunhou","file":"pattern-chunhou","zh":"醇厚","en":"Mellow Depth","group":"pattern","marks":"单卷平笔 ≥3","effect":"文思 +2、卷值 +15%","kind":"卷式","drawn":true},{"id":"pattern-xianzhong","file":"pattern-xianzhong","zh":"险中","en":"Edge Runner","group":"pattern","marks":"单卷行笔 ≥3 且未破卷","effect":"卷值 +25%","kind":"卷式","drawn":true},{"id":"pattern-wanbi","file":"pattern-wanbi","zh":"完璧","en":"Whole Jade","group":"pattern","marks":"无败笔/破卷且佳笔 ≥4","effect":"卷值 +30%、免疫誊录抹词条","kind":"卷式","drawn":true},{"id":"pattern-sanyuan","file":"pattern-sanyuan","zh":"三元","en":"Triple First","group":"pattern","marks":"单卷神来 ≥3（隐藏）","effect":"卷值 ×1.5 + 专属朱批","kind":"卷式","drawn":true},{"id":"seal-jinbang","file":"seal-jinbang","zh":"金榜","en":"Golden List","group":"seal","chars":["金","榜"],"note":"in-world 品牌印（非历史官印）","kind":"印章","drawn":true},{"id":"seal-shoujuan","file":"seal-shoujuan","zh":"收卷","en":"Paper Collected","group":"seal","chars":["收","卷"],"note":"收笔/收卷小印","kind":"印章","drawn":true},{"id":"seal-yajuan","file":"seal-yajuan","zh":"压卷","en":"Signature Paper","group":"seal","chars":["压","卷"],"note":"压卷小印（游戏化概念）","kind":"印章","drawn":true},{"id":"seal-mifeng","file":"seal-mifeng","zh":"弥封","en":"Sealed","group":"seal","chars":["弥","封"],"note":"场末弥封/交卷小印","kind":"印章","drawn":true},{"id":"seal-tenglu","file":"seal-tenglu","zh":"誊录","en":"Transcribed","group":"seal","chars":["誊","录"],"note":"誊录场次小印","kind":"印章","drawn":true},{"id":"seal-ruchang","file":"seal-ruchang","zh":"入场","en":"Admitted","group":"seal","chars":["入","场"],"note":"入场/搜检小印","kind":"印章","drawn":true},{"id":"seal-jiadi","file":"seal-jiadi","zh":"及第","en":"Passed","group":"seal","chars":["及","第"],"note":"及第/登科小印（结局与分享卡）","kind":"印章","drawn":true},{"id":"seal-bubang","file":"seal-bubang","zh":"榜外","en":"Beyond the List","group":"seal","chars":["榜","外"],"note":"榜外/不第小印（落榜尊严，不猎奇）","kind":"印章","drawn":true},{"id":"ui-zhupi","file":"icon-zhupi","zh":"朱批","en":"Vermilion Mark","group":"ui","kind":"界面图标","drawn":true},{"id":"ui-seal","file":"icon-seal","zh":"印章","en":"Seal","group":"ui","kind":"界面图标","drawn":true},{"id":"ui-juanjie","file":"icon-juanjie","zh":"卷阶","en":"Paper Tier","group":"ui","kind":"界面图标","drawn":true},{"id":"ui-juanzhi","file":"icon-juanzhi","zh":"卷值","en":"Paper Value","group":"ui","kind":"界面图标","drawn":true},{"id":"ui-wensi","file":"icon-wensi","zh":"文思","en":"Inspiration","group":"ui","kind":"界面图标","drawn":true},{"id":"ui-dengwen","file":"icon-dengwen","zh":"灯温","en":"Lamp Heat","group":"ui","kind":"界面图标","drawn":true},{"id":"ui-change","file":"icon-change","zh":"场额","en":"Session Quota","group":"ui","kind":"界面图标","drawn":true},{"id":"ui-yajuan","file":"icon-yajuan","zh":"压卷","en":"Signature Paper","group":"ui","kind":"界面图标","drawn":true},{"id":"ui-silver","file":"icon-silver","zh":"银两","en":"Silver","group":"ui","kind":"界面图标","drawn":true},{"id":"ui-body","file":"icon-body","zh":"体力","en":"Body","group":"ui","kind":"界面图标","drawn":true},{"id":"ui-mind","file":"icon-mind","zh":"心神","en":"Mind","group":"ui","kind":"界面图标","drawn":true},{"id":"ui-suspicion","file":"icon-suspicion","zh":"嫌疑","en":"Suspicion","group":"ui","kind":"界面图标","drawn":true},{"id":"ui-paper","file":"icon-paper","zh":"卷面","en":"Paper","group":"ui","kind":"界面图标","drawn":true},{"id":"ui-review","file":"icon-review","zh":"卷评","en":"Verdicts","group":"ui","kind":"界面图标","drawn":true},{"id":"ui-guard","file":"icon-guard","zh":"护卷","en":"Protected","group":"ui","kind":"界面图标","drawn":true},{"id":"ui-fenghao","file":"icon-fenghao","zh":"焚稿","en":"Burn Draft","group":"ui","kind":"界面图标","drawn":true},{"id":"ui-time","file":"icon-time","zh":"时辰","en":"Time","group":"ui","kind":"界面图标","drawn":true},{"id":"ui-shop","file":"icon-shop","zh":"文房摊","en":"Shop","group":"ui","kind":"界面图标","drawn":true}],"families":[{"id":"ink","zh":"墨"},{"id":"inkstone","zh":"砚镇"},{"id":"paper","zh":"纸卷"},{"id":"lamp","zh":"灯火"},{"id":"brush","zh":"笔"},{"id":"herb","zh":"香药食"},{"id":"seal","zh":"凭印"},{"id":"guard","zh":"护时"},{"id":"library","zh":"书楼"},{"id":"book","zh":"帖书"},{"id":"slip","zh":"签筒"},{"id":"forbidden","zh":"禁物"}],"counts":{"relics72":72,"relicsTotal":75,"symbols":51,"drawn":75,"symDrawn":51},"generatedAt":"2026-12-19T12:30:34.134Z","onlyDrawn":false};
+const state = { size: 64, bg: 'dark', r: 'all', f: 'all', flags: new Set() };
+const el = (h) => { const d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstChild; };
+const relicGrid = document.getElementById('relicGrid');
+const symSections = document.getElementById('symSections');
+
+function cardHTML(item, isSym) {
+  const src = isSym ? '../symbols/' + item.file + '.svg' : './' + item.id + '.svg';
+  const r = item.rarity || '';
+  const tags = [];
+  if (isSym) {
+    tags.push('<span class="tag">' + (item.kind || '') + '</span>');
+    if (item.char) tags.push('<span class="tag rar">' + item.char + '</span>');
+    if (item.marks) tags.push('<span class="tag">' + item.marks + '</span>');
+  } else {
+    tags.push('<span class="tag rar ' + r + '">' + r + ' · ' + ({C:'普通',U:'精良',R:'稀有',E:'史诗',L:'传说',T:'禁物',X:'消耗'}[r] || '') + '</span>');
+    tags.push('<span class="tag">' + item.kind + '</span>');
+    if (item.heirloom) tags.push('<span class="tag h">传家宝</span>');
+    if (item.forbidden === 'dual') tags.push('<span class="tag h">双刃</span>');
+    if (item.forbidden === 'crime') tags.push('<span class="tag h">重罪</span>');
+    if (item.optional) tags.push('<span class="tag opt">可选</span>');
+  }
+  return '<a class="card' + (item.drawn === false ? ' broken' : '') + '" href="' + src + '" target="_blank" rel="noopener" data-id="' + item.id + '" data-r="' + r + '" data-f="' + (item.family || item.group || '') + '" data-heirloom="' + (item.heirloom ? 1 : 0) + '" data-forbidden="' + (item.forbidden || '') + '" data-optional="' + (item.optional ? 1 : 0) + '" style="text-decoration:none;color:inherit">' +
+    '<div class="thumb"><img src="' + src + '" width="' + state.size + '" height="' + state.size + '" alt="' + item.zh + '"></div>' +
+    '<div class="nm">' + item.zh + '</div>' +
+    (item.en ? '<div class="en">' + item.en + '</div>' : '') +
+    '<div class="id">' + (isSym ? item.file : item.id) + '</div>' +
+    '<div class="tags">' + tags.join('') + '</div>' +
+    (item.blurb ? '<div class="blurb">' + item.blurb + '</div>' : (item.effect ? '<div class="blurb">' + item.effect + '</div>' : '')) +
+    '</a>';
+}
+
+function renderRelics() {
+  relicGrid.innerHTML = DATA.relics.map((r) => cardHTML(r, false)).join('');
+  applyFilters();
+}
+function renderSyms() {
+  const groups = [
+    ['五类签 + 通用特殊签', 'slip-{break,damage,hold,success,great,special}.svg · 形+色+字三重编码', ['sign']],
+    ['特殊签 ×12', '签边水波/斜线/星点纹样 + 字 + 主符号；不新增第 6 种主符号', ['special']],
+    ['卷式 ×7', '连珠 / 回锋 / 点睛 / 醇厚 / 险中 / 完璧 / 三元', ['pattern']],
+    ['印章 ×6', '朱底纸白 · 宋体字面 · 缺墨小孔 · 不描金不伪造官印（style-guide §9.2）', ['seal']],
+    ['界面小标 ×18', '朱批/印章/卷阶/卷值/文思/灯温/场额/压卷/银两/体力/心神/嫌疑/卷面/卷评/护卷/焚稿/时辰/文房摊', ['ui']],
+  ];
+  symSections.innerHTML = groups.map(([title, sub, gs]) => {
+    const items = DATA.symbols.filter((s) => gs.includes(s.group));
+    if (!items.length) return '';
+    return '<h3>' + title + ' <small>' + sub + '</small></h3><div class="grid sym">' + items.map((s) => cardHTML(s, true)).join('') + '</div>';
+  }).join('');
+}
+
+function applyFilters() {
+  document.querySelectorAll('#relicGrid .card').forEach((c) => {
+    const r = c.dataset.r, f = c.dataset.f;
+    let ok = (state.r === 'all' || state.r === r) && (state.f === 'all' || state.f === f);
+    for (const fl of state.flags) {
+      if (fl === 'heirloom' && c.dataset.heirloom !== '1') ok = false;
+      if (fl === 'forbidden' && !c.dataset.forbidden) ok = false;
+      if (fl === 'optional' && c.dataset.optional !== '1') ok = false;
+    }
+    c.style.display = ok ? '' : 'none';
+  });
+}
+
+document.querySelectorAll('[data-size]').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-size]').forEach((x) => x.classList.toggle('on', x === b));
+  state.size = +b.dataset.size;
+  document.querySelectorAll('.card img').forEach((im) => { im.width = state.size; im.height = state.size; });
+}));
+document.querySelectorAll('[data-bg]').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-bg]').forEach((x) => x.classList.toggle('on', x === b));
+  document.body.classList.toggle('paper-bg', b.dataset.bg === 'paper');
+}));
+document.querySelectorAll('#rfilter .chip').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('#rfilter .chip').forEach((x) => x.classList.toggle('on', x === b));
+  state.r = b.dataset.r; applyFilters();
+}));
+document.querySelectorAll('#ffilter .chip').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('#ffilter .chip').forEach((x) => x.classList.toggle('on', x === b));
+  state.f = b.dataset.f; applyFilters();
+}));
+document.querySelectorAll('[data-flag]').forEach((b) => b.addEventListener('click', () => {
+  const f = b.dataset.flag;
+  if (state.flags.has(f)) state.flags.delete(f); else state.flags.add(f);
+  b.classList.toggle('on'); applyFilters();
+}));
+
+renderRelics();
+renderSyms();
+
+// 加载自检
+const imgs = [...document.querySelectorAll('.card img')];
+let done = 0, bad = 0, pending = imgs.length;
+const ck = document.getElementById('check');
+function update() {
+  ck.textContent = '自检：' + (pending) + ' 张待载 · 失败 ' + bad + ' / 共 ' + imgs.length;
+  if (pending === 0) {
+    ck.textContent = (bad === 0 ? '✓ ' : '✗ ') + '自检：' + (imgs.length - bad) + '/' + imgs.length + ' 张加载成功' + (bad ? '，' + bad + ' 张失败' : '');
+    ck.classList.add(bad === 0 ? 'ok' : 'bad');
+    document.title = (bad === 0 ? '✓ ' : '✗ ') + 'V3 图标总览 · ' + (imgs.length - bad) + '/' + imgs.length;
+  }
+}
+update();
+imgs.forEach((im) => {
+  const fin = (ok) => { if (ok) { done++; } else { bad++; im.closest('.card').classList.add('broken'); } pending--; update(); };
+  if (im.complete) fin(im.naturalWidth > 0);
+  else { im.addEventListener('load', () => fin(true)); im.addEventListener('error', () => fin(false)); }
+});
+</script>
+</body>
+</html>

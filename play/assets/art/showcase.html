@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>科举模拟 · 2D 生产资产总览 / Production Art Catalog</title>
+<style>
+@font-face{font-family:'Noto Serif SC';src:url('../../../assets/fonts/noto-serif-sc.woff') format('woff');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Newsreader';src:url('../../../assets/fonts/newsreader.woff') format('woff');font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('../../../assets/fonts/ibm-plex-mono.woff') format('woff');font-weight:400 600;font-display:swap}
+:root{
+  --paper:#F0E6D0;--paper2:#E7DAC0;--paper-deep:#D9C5A2;--cream:#F8F2E3;--cream2:#FBF7EC;
+  --ink:#1A1713;--ink-soft:#3D3429;--muted:#6C5E4C;--red:#A63B2A;--red-deep:#7E2A20;
+  --gold:#B98A42;--gold-text:#7E5A20;--gold-light:#D8B26B;--night0:#101517;--night1:#171E20;--night2:#1F2A2B;
+  --rule:rgba(26,23,19,.16);--rule-strong:rgba(26,23,19,.32);--list:#EAD9A2;
+  --serif:'Noto Serif SC','Songti SC',serif;--en:'Newsreader',Georgia,serif;--mono:'IBM Plex Mono','SFMono-Regular',monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:15px;line-height:1.65;
+  background-image:radial-gradient(rgba(26,23,19,.035) 1px,transparent 1px);background-size:4px 4px}
+a{color:var(--red-deep)}
+code{overflow-wrap:anywhere;word-break:break-word;font-family:var(--mono);font-size:.92em}
+.card,.ev,.mini,.icon-cell,.side-panel,.seal-item{min-width:0}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px 64px}
+header.top{padding:44px 0 26px;border-bottom:1px solid var(--rule-strong);position:relative}
+.overline{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;display:flex;gap:14px;align-items:center}
+.overline::before{content:"";width:38px;height:1px;background:var(--red)}
+h1{font-size:clamp(34px,4.6vw,56px);font-weight:900;letter-spacing:.03em;line-height:1.08;margin:14px 0 8px}
+h1 .en{font-family:var(--en);font-style:italic;font-weight:400;font-size:.48em;color:var(--red);letter-spacing:.02em;margin-left:16px;white-space:nowrap}
+.lead{max-width:820px;color:var(--ink-soft);font-size:15.5px;margin:10px 0 18px}
+.lead b{color:var(--red-deep)}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--muted)}
+.pill{border:1px solid var(--rule-strong);border-radius:2px;padding:4px 9px;background:var(--cream);color:var(--ink-soft)}
+.pill.red{border-color:var(--red);color:var(--red-deep);background:#F7EDE6}
+.pill.dark{background:var(--night1);color:#F8F2E3;border-color:rgba(248,242,227,.25)}
+.toc{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em}
+.toc a{text-decoration:none;color:var(--ink-soft);border-bottom:1px solid var(--rule-strong);padding-bottom:2px}
+.toc a:hover{color:var(--red-deep);border-color:var(--red)}
+.toc a span{color:var(--red);margin-right:5px}
+
+section{padding-top:46px}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--rule-strong);padding-bottom:10px;margin-bottom:18px}
+.sec-num{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--red);border:1px solid var(--red);padding:2px 7px;border-radius:2px}
+.sec-head h2{font-size:26px;font-weight:900;letter-spacing:.04em;margin:0}
+.sec-head .en{font-family:var(--en);font-style:italic;font-size:16px;color:var(--muted);margin-left:2px}
+.sec-head .right{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.06em;text-align:right}
+.sec-note{color:var(--ink-soft);font-size:13.5px;max-width:980px;margin:-4px 0 16px}
+.sec-note b{color:var(--ink)}
+.sec-note .red{color:var(--red-deep);font-weight:700}
+
+/* map */
+.map-stage{background:var(--cream);border:1px solid var(--rule-strong);border-radius:3px;padding:10px;box-shadow:0 24px 50px -34px rgba(40,28,16,.5)}
+.map-frame{position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:2px;background:var(--paper2)}
+.map-frame img{width:100%;height:100%;display:block;object-fit:contain}
+.ctrl-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;align-items:center}
+.ctrl-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted);margin-right:4px}
+.btn{font-family:var(--serif);font-size:13px;font-weight:700;letter-spacing:.03em;color:var(--ink);background:var(--cream);border:1px solid var(--rule-strong);border-radius:2px;padding:8px 13px;min-height:38px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.btn:hover{background:var(--cream2);border-color:var(--ink)}
+.btn[aria-pressed="true"],.btn.is-on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.btn.red[aria-pressed="true"],.btn.red.is-on{background:var(--red);border-color:var(--red);color:var(--cream)}
+.btn:focus-visible{outline:2px solid #1F5C8B;outline-offset:2px}
+.caption{display:flex;gap:14px;justify-content:space-between;align-items:baseline;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.caption .file{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.03em}
+.caption .tag{color:var(--red-deep);font-weight:700}
+.mini-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.mini{border:1px solid var(--rule);background:var(--cream);border-radius:2px;padding:6px}
+.mini img{width:100%;display:block;border-radius:1px}
+.mini .cap{font-size:12px;margin-top:5px;display:flex;justify-content:space-between;gap:6px;align-items:baseline;color:var(--ink-soft)}
+.mini .cap span{font-family:var(--mono);font-size:8.5px;color:var(--muted)}
+
+/* cell */
+.cell-stage{background:var(--night0);border:1px solid var(--rule-strong);border-radius:3px;padding:10px;box-shadow:0 24px 50px -30px rgba(0,0,0,.7)}
+.cell-frame{position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:2px;background:#0B0F10}
+.cell-frame img{width:100%;height:100%;display:block;object-fit:cover}
+.cell-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.cell-card{background:var(--night1);border:1px solid rgba(248,242,227,.14);border-radius:2px;overflow:hidden;cursor:pointer;padding:0;text-align:left;color:#F8F2E3;font-family:var(--serif)}
+.cell-card img{width:100%;display:block;aspect-ratio:3/2;object-fit:cover}
+.cell-card .cc{display:flex;justify-content:space-between;align-items:baseline;padding:7px 9px;gap:6px}
+.cell-card b{font-size:12.5px;letter-spacing:.06em}
+.cell-card span{font-family:var(--mono);font-size:8px;color:#B7A98F;letter-spacing:.06em}
+.cell-card:hover{border-color:var(--gold-light)}
+.cell-card:focus-visible{outline:2px solid #F7DCA0;outline-offset:2px}
+.cell-card.is-on{border-color:#F0B45E;box-shadow:inset 0 0 0 1px #F0B45E}
+.cell-side{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.side-panel{background:var(--cream);border:1px solid var(--rule);border-radius:2px;padding:8px;display:flex;gap:12px;align-items:center}
+.side-panel img{display:block;border-radius:1px;background:#0B0F10}
+.side-panel .portrait{width:150px;height:auto}
+.side-panel .candle{width:260px;height:auto}
+.side-panel h4{margin:0 0 4px;font-size:14px}
+.side-panel p{margin:0 0 6px;font-size:11.5px;color:var(--muted);line-height:1.55}
+.side-panel .files{font-family:var(--mono);font-size:8.5px;color:var(--muted);letter-spacing:.02em;word-break:break-all}
+
+/* generic cards */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.card{background:var(--cream);border:1px solid var(--rule);border-radius:2px;padding:10px;display:flex;flex-direction:column}
+.card.dark{background:var(--night1);border-color:rgba(248,242,227,.14);color:#F8F2E3}
+.card .pic{display:flex;align-items:flex-end;justify-content:center;min-height:170px;padding:4px}
+.card .pic img{max-width:100%;max-height:220px;display:block}
+.card.dark .pic{background:radial-gradient(120px 90px at 50% 60%,rgba(240,180,94,.12),transparent 70%)}
+.card h4{font-size:13.5px;margin:8px 0 2px;letter-spacing:.03em}
+.card .sub{font-size:11px;color:var(--muted);line-height:1.5}
+.card.dark .sub{color:#B7A98F}
+.card .fn{font-family:var(--mono);font-size:8.5px;color:var(--muted);letter-spacing:.02em;margin-top:5px;word-break:break-all}
+.card.dark .fn{color:#B7A98F}
+.chars .card .pic{min-height:230px}
+.chars .card .pic img{max-height:250px}
+
+/* papers */
+.papers-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:14px;align-items:start}
+.papers-grid .card .pic{min-height:0;align-items:center}
+.papers-grid .card img{width:100%;max-height:none;box-shadow:0 16px 30px -22px rgba(40,28,16,.55)}
+.papers-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.seal-row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.seal-item{text-align:center;width:110px}
+.seal-item img{width:88px;height:88px;display:block;margin:0 auto 4px;filter:drop-shadow(0 6px 10px rgba(80,30,20,.18))}
+.seal-item b{font-size:12px;display:block}
+.seal-item span{font-family:var(--mono);font-size:8px;color:var(--muted)}
+
+/* icons */
+.icon-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:8px}
+.icon-cell{background:var(--cream);border:1px solid var(--rule);border-radius:2px;padding:9px 4px 7px;text-align:center}
+.icon-cell img{width:28px;height:28px;display:block;margin:0 auto 5px}
+.icon-cell b{display:block;font-size:11px;font-weight:600;letter-spacing:.02em}
+.icon-cell span{display:block;font-family:var(--mono);font-size:7.2px;color:var(--muted);letter-spacing:-.01em;word-break:break-all;margin-top:2px}
+.icon-note{font-family:var(--mono);font-size:9.5px;color:var(--muted);margin-top:8px;letter-spacing:.02em}
+.events-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.ev{background:var(--cream);border:1px solid var(--rule);border-radius:2px;padding:8px 10px 10px}
+.ev img{width:100%;display:block;border-radius:1px}
+.ev .evh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:6px}
+.ev b{font-size:13px}
+.ev .eid{font-family:var(--mono);font-size:8.5px;color:var(--red-deep);background:#F7EDE6;border:1px solid rgba(166,59,42,.3);padding:1px 5px;border-radius:2px;white-space:nowrap}
+.ev p{margin:3px 0 0;font-size:11px;color:var(--muted);line-height:1.5}
+
+/* footer */
+footer{margin-top:54px;border-top:1px solid var(--rule-strong);padding-top:20px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;font-size:12px;color:var(--muted)}
+footer h5{margin:0 0 6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--red-deep);text-transform:uppercase}
+footer p{margin:0 0 6px;line-height:1.7}
+footer b{color:var(--ink-soft)}
+@media (max-width:900px){
+  .wrap{padding:0 18px 44px}
+  .grid-3,.grid-4,.grid-5,.mini-grid,.cell-grid,.events-grid{grid-template-columns:repeat(2,1fr)}
+  .icon-grid{grid-template-columns:repeat(5,1fr)}
+  .papers-grid,.papers-row{grid-template-columns:1fr}
+  .cell-side{grid-template-columns:1fr}
+  .side-panel{flex-direction:column;align-items:stretch}
+  .side-panel .portrait,.side-panel .candle{width:100%;max-width:100%;height:auto}
+  .sec-head .right{margin-left:0;text-align:left}
+  .ev .evh{flex-wrap:wrap}
+  .toc{gap:6px 12px}
+  footer{grid-template-columns:1fr}
+  h1 .en{display:block;margin:8px 0 0}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="overline">科举模拟 · KEJU SIMULATOR &#160;/&#160; 2D Production Art &#160;/&#160; task-27</div>
+  <h1>灯下朱卷 · 资产总览<span class="en">Production Art Catalog</span></h1>
+  <p class="lead">这是《科举模拟》的<b>原创 2D 生产资产</b>总览：明清乡试舆图（4 个 profile）、号舍日 / 夜 / 雨 / 烛 / 卧 / 病 / 写卷 / 收卷（横竖两套构图）、墨笔剪影人物、朱卷 / 朱批 / 弥封印 / 桂榜长卷 / 金榜条幅、20 枚图标与 9 张事件小图。<br>全部为原创 SVG / CSS 绘制，<b>不含 AI 生成或伪造的历史图像</b>；地图、朱卷、榜文均带「示意 / 游戏化」注记，不冒充史料。文件清单、尺寸、用途、GDD 状态对应与 alt/aria 建议见 <a href="MANIFEST.md">MANIFEST.md</a>。</p>
+  <div class="meta-row">
+    <span class="pill red">示意地图 · 非历史疆界复原</span>
+    <span class="pill">原创 SVG · 无外链 · 无位图大图</span>
+    <span class="pill">约 1.9 MB 全部资产（gzip 后更小）</span>
+    <span class="pill dark">纸 · 墨 · 朱 · 金 · 夜 · 烛 · 雨 · 榜黄</span>
+    <span class="pill">2026-12-18 · v1.0</span>
+  </div>
+  <nav class="toc" aria-label="目录">
+    <a href="#map"><span>00</span>舆图 Map</a>
+    <a href="#cell"><span>01</span>号舍 Cell</a>
+    <a href="#chars"><span>02</span>人物 Characters</a>
+    <a href="#papers"><span>03</span>朱卷 / 榜文 Papers</a>
+    <a href="#icons"><span>04</span>图标 / 事件 Icons &amp; Events</a>
+    <a href="#notes"><span>05</span>使用与边界 Notes</a>
+  </nav>
+</header>
+
+<!-- ================= 00 MAP ================= -->
+<section id="map">
+  <div class="sec-head">
+    <span class="sec-num">00</span>
+    <h2>明清乡试舆图</h2><span class="en">The Empire of Examinations</span>
+    <span class="right">1200×800 · 3:2 · 4 profiles · 南北卷 / 解额 / 案例层</span>
+  </div>
+  <p class="sec-note"><b>意匠舆图，非历史疆界复原。</b>宣纸底、计里画方淡朱格、墨线海岸与双线江河；清内地十八省 / 明两京十三省以示意多边形重构，外缘淡墨标「非本图统计范围」。<span class="red">分卷分组为示意</span>（北卷：北直隶、山东、山西、陕西、河南；南卷：南直隶大部、浙江、江西、福建、湖广、广东；中卷：四川、广西、云南、贵州及南直隶江北庐、凤、安庆、徐、滁、和等府州——曾屡有调整）；清模式改显「分省定额（解额）」细纹，不列具体数值；案例率只标 3 个有据清代案例。交互基版与数据见 <code>map/keju-map.svg</code>、<code>map/map-data.js</code>（<code>window.KJ_MAP_DATA</code>）。</p>
+  <div class="map-stage">
+    <div class="map-frame"><img id="mapView" src="map/profiles/keju-map-qing-daoguang-zhejiang.svg" alt="明清乡试舆图（示意重构）：清道光浙江高亮，标有浙江约 0.94%、山东约 1.4%、江南约 0.7% 三例有据录取率"></div>
+    <div class="ctrl-row" role="group" aria-label="切换 4 个 profile 地图">
+      <span class="ctrl-label">PROFILE</span>
+      <button class="btn" type="button" data-map="ming-wanli" aria-pressed="false">明万历 · 全国平均</button>
+      <button class="btn" type="button" data-map="qing-qianlong-shandong" aria-pressed="false">清乾隆二十四年 · 山东</button>
+      <button class="btn" type="button" data-map="qing-qianlong-jiangnan" aria-pressed="false">清乾隆三年 · 江南</button>
+      <button class="btn red" type="button" data-map="qing-daoguang-zhejiang" aria-pressed="true">清道光 · 浙江（主打磨）</button>
+    </div>
+    <div class="caption"><span id="mapCap"><span class="tag">清道光 · 浙江</span>：高亮浙江；朱圈案例 0.94%*（按约一万名考生估算）；右栏为分卷 / 解额 / 案例 / 注记图例。</span><span class="file">map/profiles/keju-map-qing-daoguang-zhejiang.svg</span></div>
+  </div>
+  <div class="mini-grid">
+    <div class="mini"><img src="map/profiles/keju-map-ming-wanli.svg" alt="明万历两京十三省舆图（示意）"><div class="cap"><b>明万历 · 两京十三省</b><span>南 / 北 / 中卷 hatches</span></div></div>
+    <div class="mini"><img src="map/profiles/keju-map-qing-qianlong-shandong.svg" alt="清乾隆二十四年山东舆图（示意）"><div class="cap"><b>清乾隆二十四年 · 山东</b><span>约 1.4% · 4,800→69</span></div></div>
+    <div class="mini"><img src="map/profiles/keju-map-qing-qianlong-jiangnan.svg" alt="清乾隆三年江南舆图（示意）"><div class="cap"><b>清乾隆三年 · 江南</b><span>江苏 + 安徽合闱 · 约 0.7%</span></div></div>
+    <div class="mini"><img src="map/profiles/keju-map-qing-daoguang-zhejiang.svg" alt="清道光浙江舆图（示意）"><div class="cap"><b>清道光 · 浙江</b><span>约 0.94%* · 主打磨</span></div></div>
+  </div>
+  <p class="sec-note" style="margin-top:12px;font-size:12px">交互基版 <code>map/keju-map.svg</code> 内联可用：根节点切换 <code>data-era="ming|qing"</code>、<code>show-quota</code> / <code>show-cases</code> / <code>show-dots</code>；省份 <code>g.prov[data-province]</code> 可聚焦、点击，加 <code>.is-focus</code> / <code>.is-selected</code> 即高亮。数据（含 <code>centroid</code>、<code>quota</code>、<code>roll</code>、<code>case</code>、<code>stat</code>）见 <code>map/map-data.js</code>。</p>
+</section>
+
+<!-- ================= 01 CELL ================= -->
+<section id="cell">
+  <div class="sec-head">
+    <span class="sec-num">01</span>
+    <h2>号舍 · 一烛之界</h2><span class="en">One cell, nine days</span>
+    <span class="right">900×600 横构图 · 420×660 竖构图 · 8 状态 · 烛 3/2/1 档</span>
+  </div>
+  <p class="sec-note"><b>同一间号舍，换光、换天气、换状态。</b>三面青砖墙、两道砖槽、两块活动木板、油布门帘；约 1.3–1.4 平方米、无门。人物墨笔剪影，空间逼仄是主角。<span class="red">日</span>光从右侧开口斜入；<span class="red">夜</span>只有一烛光池；<span class="red">雨</span>冷雨、湿砖、油布滴水；<span class="red">烛</span>特写含护火的手与三档光池；<span class="red">卧</span>两板拼床、薄被、余烬、月光；<span class="red">病</span>去饱和、药碗、小烛；<span class="red">写卷</span>多写两列、纸更亮；<span class="red">收卷</span>手捧卷起考卷、案上叠卷。真实状态对应 <code>cell-{day,dusk,night,rain,write,sleep,sick,collect}.svg</code>（已按 game-engineer 的 <code>assets/art/cell/cell-&lt;state&gt;.svg</code> 约定命名）。</p>
+  <div class="cell-stage">
+    <div class="cell-frame"><img id="cellView" src="cell/cell-night.svg" alt="号舍夜景：三面青砖墙、两块活动木板，考生伏案写卷，案头一烛，右侧油布门帘与邻舍灯点"></div>
+    <div class="ctrl-row" role="group" aria-label="切换号舍状态">
+      <span class="ctrl-label" style="color:#B7A98F">STATE</span>
+      <button class="btn" type="button" data-cell="day" aria-pressed="false">日 Day</button>
+      <button class="btn" type="button" data-cell="dusk" aria-pressed="false">暮 Dusk</button>
+      <button class="btn red" type="button" data-cell="night" aria-pressed="true">夜 Night</button>
+      <button class="btn" type="button" data-cell="rain" aria-pressed="false">雨 Rain</button>
+      <button class="btn" type="button" data-cell="write" aria-pressed="false">写卷 Write</button>
+      <button class="btn" type="button" data-cell="sleep" aria-pressed="false">卧 Sleep</button>
+      <button class="btn" type="button" data-cell="sick" aria-pressed="false">病 Sick</button>
+      <button class="btn" type="button" data-cell="collect" aria-pressed="false">收卷 Collect</button>
+    </div>
+    <div class="caption" style="color:#D9C9AE"><span id="cellCap"><span style="color:#F0B45E;font-weight:700">夜 · Night</span>：唯一烛光池；门帘半垂，邻舍零星灯点；影子拉长。</span><span class="file" style="color:#B7A98F">cell/cell-night.svg · 900×600</span></div>
+  </div>
+  <div class="cell-grid">
+    <button class="cell-card" type="button" data-cell="day"><img src="cell/cell-day.svg" alt="号舍日景：暖纸土墙、斜光、油布卷起、砚台半干"><span class="cc"><b>日 · Day</b><span>cell-day.svg</span></span></button>
+    <button class="cell-card" type="button" data-cell="dusk"><img src="cell/cell-dusk.svg" alt="号舍暮景：暖褐、斜阳、烛已点"><span class="cc"><b>暮 · Dusk</b><span>cell-dusk.svg</span></span></button>
+    <button class="cell-card is-on" type="button" data-cell="night"><img src="cell/cell-night.svg" alt="号舍夜景：唯一烛光池、门帘半垂、邻舍灯点"><span class="cc"><b>夜 · Night</b><span>cell-night.svg</span></span></button>
+    <button class="cell-card" type="button" data-cell="rain"><img src="cell/cell-rain.svg" alt="号舍雨景：冷雨、湿砖、油布滴水、檐漏"><span class="cc"><b>雨 · Rain</b><span>cell-rain.svg</span></span></button>
+    <button class="cell-card" type="button" data-cell="write"><img src="cell/cell-write.svg" alt="号舍写卷：纸更亮、多写两列、烛火稳定"><span class="cc"><b>写卷 · Write</b><span>cell-write.svg</span></span></button>
+    <button class="cell-card" type="button" data-cell="sleep"><img src="cell/cell-sleep.svg" alt="号舍夜卧：两板拼床、薄被、余烬、月光"><span class="cc"><b>卧 · Sleep</b><span>cell-sleep.svg</span></span></button>
+    <button class="cell-card" type="button" data-cell="sick"><img src="cell/cell-sick.svg" alt="号舍病中：去饱和、药碗、小烛、冷雨"><span class="cc"><b>病 · Sick</b><span>cell-sick.svg</span></span></button>
+    <button class="cell-card" type="button" data-cell="collect"><img src="cell/cell-collect.svg" alt="号舍收卷：手捧卷起考卷、案上叠卷、烛火"><span class="cc"><b>收卷 · Collect</b><span>cell-collect.svg</span></span></button>
+  </div>
+  <div class="cell-side">
+    <div class="side-panel">
+      <img class="portrait" src="cell/cell-portrait-night.svg" alt="号舍竖构图夜景（移动端独立重排）">
+      <div>
+        <h4>竖构图 · 移动端（≤640px）</h4>
+        <p>独立重排而非裁切：人物占下 2/3，桌面、烛火与门帘保留；HUD 可压在上方墙面与屋檐。含 8 状态：<code>cell-portrait-{day,dusk,night,rain,write,sleep,sick,collect}.svg</code>，交互基版 <code>cell-portrait.svg</code>。</p>
+        <div class="files">cell/cell-portrait.svg · 420×660</div>
+      </div>
+    </div>
+    <div class="side-panel">
+      <img class="candle" src="cell/cell-candle-3.svg" alt="烛火特写：金属烛台、蜡烛与烛泪、三层烛焰、护火的手">
+      <div>
+        <h4>烛 · 特写 3 / 2 / 1 档</h4>
+        <p>护火的手、三层烛焰、烛泪与光池收缩；用于烛将尽事件、写卷/结局母题。<code>cell-candle-1.svg</code> 火焰更小、烛身更短、光池更窄。</p>
+        <div class="files">cell/cell-candle-{3,2,1}.svg · 640×400</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 CHARACTERS ================= -->
+<section id="chars">
+  <div class="sec-head">
+    <span class="sec-num">02</span>
+    <h2>墨笔剪影 · 人物</h2><span class="en">Ink silhouettes, no faces</span>
+    <span class="right">10 个 SVG · 类型化示意 · 非肖像</span>
+  </div>
+  <p class="sec-note"><b>墨笔剪影 + 二分墨 + 一点朱。</b>不画写实五官、不做恐怖谷；靠姿态、帽檐、留白与手部动作表演。三种家世身份（平民 / 士绅 / 官宦子弟）以衣料、道具（包袱竹杖 / 考篮折扇 / 书箱折扇）与朱色细节区分；另有伏案、倦坐、看榜、考官、巡场号军、家人、邻舍咳嗽。全部标注「类型化示意，非具体历史人物肖像」。</p>
+  <div class="grid-5 chars">
+    <div class="card"><div class="pic"><img src="characters/candidate-commoner.svg" alt="平民考生墨笔剪影：旧布长衫、补丁、布包袱与竹杖"></div><h4>平民考生</h4><div class="sub">旧布长衫、补丁、布包袱、竹杖；儒巾红带。</div><div class="fn">candidate-commoner.svg · 300×420</div></div>
+    <div class="card"><div class="pic"><img src="characters/candidate-scholar.svg" alt="士绅子弟墨笔剪影：整洁青灰长衫、考篮、折扇"></div><h4>士绅子弟</h4><div class="sub">青灰长衫、考篮（食盒文具）、折扇、方巾红缨。</div><div class="fn">candidate-scholar.svg · 300×420</div></div>
+    <div class="card"><div class="pic"><img src="characters/candidate-official.svg" alt="官宦子弟墨笔剪影：深色长袍、金线缘边、朱红腰带、书箱与折扇"></div><h4>官宦子弟</h4><div class="sub">深袍金缘、朱红腰带、书箱与折扇、幅巾玉簪。</div><div class="fn">candidate-official.svg · 300×420</div></div>
+    <div class="card"><div class="pic"><img src="characters/candidate-watch-list.svg" alt="雨中看榜的背影：夹着油纸伞，仰望黄榜一角"></div><h4>雨中看榜</h4><div class="sub">背影仰头、夹油纸伞；右上黄榜一角（虚构示意）。</div><div class="fn">candidate-watch-list.svg · 300×420</div></div>
+    <div class="card"><div class="pic"><img src="characters/candidate-tired.svg" alt="倦坐的考生：伏膝、手扶额，脚边一截残烛"></div><h4>倦坐</h4><div class="sub">伏膝扶额、卷页搁膝、脚边残烛。</div><div class="fn">candidate-tired.svg · 300×360</div></div>
+  </div>
+  <div class="grid-5 chars" style="margin-top:12px">
+    <div class="card"><div class="pic"><img src="characters/candidate-write.svg" alt="伏案写卷的考生：朱丝栏卷面、砚台、一烛、握笔的手"></div><h4>伏案写卷</h4><div class="sub">朱丝栏卷面、砚台、一烛、握笔的手。</div><div class="fn">candidate-write.svg · 340×320</div></div>
+    <div class="card"><div class="pic"><img src="characters/examiner.svg" alt="考官：乌纱帽、圆领官服、坐案执朱笔批阅朱卷"></div><h4>考官</h4><div class="sub">乌纱帽、圆领、朱笔、朱批圈点与朱印；面部留暗。</div><div class="fn">examiner.svg · 360×460</div></div>
+    <div class="card"><div class="pic"><img src="characters/patrol.svg" alt="巡场号军：斗笠、皂衣、提灯与梆子"></div><h4>巡场号军</h4><div class="sub">斗笠、皂衣、提灯与梆子；红灯一点朱。</div><div class="fn">patrol.svg · 260×520</div></div>
+    <div class="card"><div class="pic"><img src="characters/family.svg" alt="家人：门前递食盒的女子剪影"></div><h4>家人</h4><div class="sub">门前递食盒；布裙发髻、竹木食盒；不物化。</div><div class="fn">family.svg · 300×420</div></div>
+    <div class="card"><div class="pic"><img src="characters/neighbor-cough.svg" alt="邻舍咳嗽：邻号浅影、手掩口与咳嗽声弧"></div><h4>邻舍咳嗽</h4><div class="sub">邻号浅影 + 咳嗽声弧（非颜色提示）；不丑角化。</div><div class="fn">neighbor-cough.svg · 160×240</div></div>
+  </div>
+  <p class="sec-note" style="margin-top:12px;font-size:12px">人物为透明底墨笔剪影，<b>建议置于纸 / 米色卡片上</b>；夜底使用时请加纸签底或暖色 drop-shadow（考官、巡场自带暖轮廓光）。角色不含可读文字，说明与名称请由游戏双语 caption 提供。</p>
+</section>
+
+<!-- ================= 03 PAPERS ================= -->
+<section id="papers">
+  <div class="sec-head">
+    <span class="sec-num">03</span>
+    <h2>朱卷 · 朱批 · 榜文</h2><span class="en">Paper, vermilion, list</span>
+    <span class="right">写卷 / 朱卷 / 朱批 / 印章 / 桂榜 / 金榜条幅</span>
+  </div>
+  <p class="sec-note"><b>纸是舞台，朱砂是判决。</b>写卷取四周双边、上栏题面、朱丝栏写卷；朱卷取「朱丝栏 + 朱笔抄本 + 朱批」的<b>游戏化复合意象</b>（原卷墨书 → 弥封糊名 → 誊录朱卷 → 考官朱批），并明确标注非文物复刻；榜文长卷用黄纸竖排虚构名单（72 人），标「桂榜（乡试榜）· 非真实金榜 · 满汉合璧仅注、仅示汉文」；金榜题名条幅用于及第 / 状元 / 结局与分享卡母题。</p>
+  <div class="papers-grid">
+    <div class="card"><div class="pic"><img src="papers/listing-scroll.svg" alt="桂榜长卷：黄纸竖排名录 72 人，虚构姓名籍贯，朱印榜，标注游戏化示意"></div><h4>桂榜长卷 · 放榜</h4><div class="sub">黄纸长卷、竖排名录 72 人（虚构）、朱圈前三名、朱印「榜」；标注乡试放榜史称桂榜、非金榜；满汉合璧仅注。</div><div class="fn">listing-scroll.svg · 1100×700 · 可用于放榜滚动/找名字/结局 <span class="tag" style="color:var(--red-deep)">gdd: legacy list / fangbang</span></div></div>
+    <div class="card"><div class="pic"><img src="papers/zhujuan.svg" alt="朱卷示意：朱丝栏红格、朱笔抄本、弥封号四七、朱批圈点与批语"></div><h4>朱卷 · 誊录与朱批</h4><div class="sub">朱丝栏、朱笔抄本、弥封号「四七」、朱批圈 / 叉 / 点与批语「稳妥 / 欠妥 / 切题」、朱批印；底部注游戏化复合意象。</div><div class="fn">zhujuan.svg · 760×620 · 朱卷查看器 / 结局「你的卷子」</div></div>
+  </div>
+  <div class="papers-row">
+    <div class="card"><div class="pic"><img src="papers/exam-sheet.svg" alt="朱丝栏写卷：四周双边、上栏题面占位、十列朱丝栏、已写墨字与涂改"></div><h4>朱丝栏写卷</h4><div class="sub">题面为占位（引擎可覆盖）；右侧三列墨书、涂改墨团、朱印「考」。</div><div class="fn">exam-sheet.svg · 720×900</div></div>
+    <div class="card"><div class="pic"><img src="papers/jinbang-banner.svg" alt="金榜题名条幅：黄纸、金榜题名、The Golden List、榜印与及第印"></div><h4>金榜题名条幅</h4><div class="sub">及第 / 状元 / 结局 / 分享卡母题；标注游戏内题名示意、非真实金榜。</div><div class="fn">jinbang-banner.svg · 640×220</div></div>
+    <div class="card"><div class="pic"><img src="papers/zhupi-marks.svg" alt="朱批符号与批语：圈、圈点、叉、点与妥、佳、欠妥、犯讳、空泛、切题"></div><h4>朱批符号与批语</h4><div class="sub">含可复用 symbol：<code>zp-quan</code> / <code>zp-quan-dot</code> / <code>zp-cha</code> / <code>zp-dian</code> / <code>zp-pi-*</code>。</div><div class="fn">zhupi-marks.svg · 480×260</div></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+      <h4 style="margin:0">流程朱印 · 120×120</h4>
+      <div class="fn">seal-{mifeng,shoujuan,tenglu,zhupi,ruchang}.svg · 原创印面，宋体 900，非伪篆书、非真实历史印章；可与旧站 seal-{jinbang,jidi,budi,luobang}.svg 并用</div>
+    </div>
+    <div class="seal-row">
+      <div class="seal-item"><img src="papers/seal-mifeng.svg" alt="弥封朱印"><b>弥封</b><span>seal-mifeng.svg</span></div>
+      <div class="seal-item"><img src="papers/seal-shoujuan.svg" alt="收卷朱印"><b>收卷</b><span>seal-shoujuan.svg</span></div>
+      <div class="seal-item"><img src="papers/seal-tenglu.svg" alt="誊录朱印"><b>誊录</b><span>seal-tenglu.svg</span></div>
+      <div class="seal-item"><img src="papers/seal-zhupi.svg" alt="朱批朱印"><b>朱批</b><span>seal-zhupi.svg</span></div>
+      <div class="seal-item"><img src="papers/seal-ruchang.svg" alt="入场朱印"><b>入场</b><span>seal-ruchang.svg</span></div>
+      <div style="flex:1;min-width:240px;font-size:11.5px;color:var(--muted);line-height:1.6;padding-left:8px">
+        <b style="color:var(--ink-soft)">与旧站印章的分工：</b>旧站已有「金榜 / 及第 / 落榜 / 不第」等结局印；本组补足流程印（弥封、收卷、誊录、朱批、入场）。<br>
+        <b style="color:var(--ink-soft)">形制：</b>朱砂方印、2px 圆角、宋体 900 字面、边缘缺墨做旧；不做椭圆闲章、龙凤印、伪篆书。每屏 ≤2 枚，印旁必有可读文字与读屏标签。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 ICONS + EVENTS ================= -->
+<section id="icons">
+  <div class="sec-head">
+    <span class="sec-num">04</span>
+    <h2>图标 · 事件小图</h2><span class="en">Icons &amp; event vignettes</span>
+    <span class="right">20 symbols · 24×24 · 9 events · 400×240</span>
+  </div>
+  <p class="sec-note"><b>细线木刻感图标 + 一点朱。</b>全部 24×24、1.6px 圆头描边，<code>icons-sprite.svg</code> 以 <code>currentColor</code> 取色（可随纸 / 夜主题切换），另附单枚 <code>icons/i-*.svg</code> 墨色版供 <code>&lt;img&gt;</code> 使用。事件小图为单色墨 + 一点朱（不画写实场景），文件名直接对应 GDD / game-data 的事件 id，便于接入。</p>
+  <div class="icon-grid">
+    <div class="icon-cell"><img src="icons/i-rain.svg" alt="雨"><b>雨</b><span>i-rain</span></div>
+    <div class="icon-cell"><img src="icons/i-wind.svg" alt="风"><b>风</b><span>i-wind</span></div>
+    <div class="icon-cell"><img src="icons/i-candle.svg" alt="烛"><b>烛</b><span>i-candle</span></div>
+    <div class="icon-cell"><img src="icons/i-medicine.svg" alt="药"><b>药</b><span>i-medicine</span></div>
+    <div class="icon-cell"><img src="icons/i-food.svg" alt="干粮"><b>干粮</b><span>i-food</span></div>
+    <div class="icon-cell"><img src="icons/i-cough.svg" alt="邻舍咳嗽"><b>咳嗽邻舍</b><span>i-cough</span></div>
+    <div class="icon-cell"><img src="icons/i-patrol.svg" alt="巡场"><b>巡场</b><span>i-patrol</span></div>
+    <div class="icon-cell"><img src="icons/i-hometown.svg" alt="同乡"><b>同乡</b><span>i-hometown</span></div>
+    <div class="icon-cell"><img src="icons/i-letter.svg" alt="家书"><b>家书</b><span>i-letter</span></div>
+    <div class="icon-cell"><img src="icons/i-silver.svg" alt="银两"><b>银两</b><span>i-silver</span></div>
+    <div class="icon-cell"><img src="icons/i-ink.svg" alt="墨"><b>墨</b><span>i-ink</span></div>
+    <div class="icon-cell"><img src="icons/i-paper.svg" alt="卷面"><b>卷面纸</b><span>i-paper</span></div>
+    <div class="icon-cell"><img src="icons/i-brush.svg" alt="笔"><b>笔</b><span>i-brush</span></div>
+    <div class="icon-cell"><img src="icons/i-body.svg" alt="体力"><b>体力</b><span>i-body</span></div>
+    <div class="icon-cell"><img src="icons/i-mind.svg" alt="心神"><b>心神</b><span>i-mind</span></div>
+    <div class="icon-cell"><img src="icons/i-clock.svg" alt="时间"><b>时间</b><span>i-clock</span></div>
+    <div class="icon-cell"><img src="icons/i-sleep.svg" alt="卧"><b>卧</b><span>i-sleep</span></div>
+    <div class="icon-cell"><img src="icons/i-seal.svg" alt="印"><b>印</b><span>i-seal</span></div>
+    <div class="icon-cell"><img src="icons/i-list.svg" alt="榜"><b>榜</b><span>i-list</span></div>
+    <div class="icon-cell"><img src="icons/i-quality.svg" alt="卷质"><b>卷质</b><span>i-quality</span></div>
+  </div>
+  <div class="icon-note">SPRITE: icons/icons-sprite.svg → &lt;svg width="24" height="24" aria-hidden="true"&gt;&lt;use href="assets/art/icons/icons-sprite.svg#i-rain"/&gt;&lt;/svg&gt; · 单枚: icons/i-rain.svg … · 语义必须配文字 / aria-label，不单靠图标或颜色。</div>
+  <div class="events-grid">
+    <div class="ev"><img src="events/event-rain-leak.svg" alt="夜雨漏舍：檐漏滴水，手护卷面，烛火仍亮"><div class="evh"><b>夜雨漏舍</b><span class="eid">rain-leak</span></div><p>檐漏滴向卷面，一手护卷；墨 + 一点朱。</p></div>
+    <div class="ev"><img src="events/event-candle-wind.svg" alt="风灭护烛：风线穿过，手拢住倾斜的烛焰"><div class="evh"><b>风灭护烛</b><span class="eid">candle-wind</span></div><p>夜风穿帘，手拢烛火；暖金焰 + 一点朱。</p></div>
+    <div class="ev"><img src="events/event-patrol-sit.svg" alt="巡场端坐：号军提灯走过，考生伏案端坐"><div class="evh"><b>巡场端坐</b><span class="eid">patrol-sit</span></div><p>斗笠长影、红灯与端坐背影。</p></div>
+    <div class="ev"><img src="events/event-neighbor-collapse.svg" alt="邻号病倒：邻号伏倒，一只手从板缝递过水碗"><div class="evh"><b>邻号病倒</b><span class="eid">neighbor-collapse</span></div><p>板缝递水；不猎奇、不丑角化。</p></div>
+    <div class="ev"><img src="events/event-chill.svg" alt="夜寒受凉：寒夜薄被缩卧，脚边炭火与药碗"><div class="evh"><b>夜寒受凉</b><span class="eid">chill</span></div><p>薄被、炭火、药碗；冷雨斜线。</p></div>
+    <div class="ev"><img src="events/event-letter-home.svg" alt="怀中家书：烛下展开家书，双手捧读，朱印封条"><div class="evh"><b>怀中家书</b><span class="eid">letter-home</span></div><p>家书折痕、朱印封条与烛光。</p></div>
+    <div class="ev"><img src="events/event-ink-low.svg" alt="墨尽：砚中墨尽、墨锭成短截、笔锋干散"><div class="evh"><b>墨尽</b><span class="eid">ink-low</span></div><p>干砚、短墨、散锋；朱印「墨」。</p></div>
+    <div class="ev"><img src="events/event-mid-autumn.svg" alt="号舍中秋：月轮、月饼、清茶、一烛与檐下独坐"><div class="evh"><b>号舍中秋</b><span class="eid">mid-autumn</span></div><p>月轮、月饼、清茶、一烛；檐下独坐。</p></div>
+    <div class="ev"><img src="events/event-seal-copy.svg" alt="交卷弥封：卷面与弥封条、落下的封印、朱印泥"><div class="evh"><b>交卷弥封</b><span class="eid">seal-copy</span></div><p>弥封条、封印、朱印泥；墨 + 一点朱。</p></div>
+  </div>
+  <p class="sec-note" style="margin-top:12px;font-size:12px">事件文件名：<code>events/event-&lt;event-id&gt;.svg</code>，当前覆盖固定事件 <code>rain-leak / patrol-sit / candle-wind / seal-copy</code> 与选择事件 <code>neighbor-collapse / chill / letter-home / ink-low / mid-autumn</code>。事件卡本身由游戏 DOM 渲染；本组为可选增强插图（透明底，可叠在纸卡上）。</p>
+</section>
+
+<!-- ================= 05 NOTES ================= -->
+<section id="notes">
+  <div class="sec-head">
+    <span class="sec-num">05</span>
+    <h2>使用、边界与验收</h2><span class="en">Notes &amp; boundaries</span>
+    <span class="right">v1.0 · scene-artist · task-27</span>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <h4>原创与历史边界</h4>
+      <div class="sub">
+        全部画面为原创 SVG/CSS 矢量绘制；<b>不含 AI 生成或伪造的历史图像</b>，不描摹真实照片/古画/文物。<br>
+        舆图：<b>示意地图，非历史疆界复原</b>——政区、海岸、河道、山脉均为风格化重构；不作现代边界依据。<br>
+        朱卷 / 朱批：<b>游戏化复合意象</b>，非复刻某份具体朱卷；朱批文字为示例。<br>
+        榜文：姓名、籍贯、朱批、号数均为<b>虚构示意</b>；乡试放榜史称桂榜/乙榜，金榜/甲榜为殿试榜；满汉合璧仅注，不伪造满文。<br>
+        人物：<b>类型化示意，非肖像</b>；不画写实五官，不丑化，不物化女性。<br>
+        号舍：约 1.3–1.4 m²、无门、油布门帘、两道砖槽、两块活动木板；各贡院/时期有差异，画面为典型化示意。
+      </div>
+    </div>
+    <div class="card">
+      <h4>数据与口径</h4>
+      <div class="sub">
+        案例录取率仅 3 个有据清代案例：浙江 约 0.94%*（道光，按约一万名考生估算）、山东 约 1.4%（乾隆二十四年，4,800→69）、江南 约 0.7%（乾隆三年，江苏、安徽合闱）；<b>非各省解额、非全国平均、非个人概率</b>；其余省份「无可靠统计」。<br>
+        明代会试南北中卷：1425 南六北四 → 1436 六三一 → 1439 首定 55/35/10 → 1550 后稳定（郭培贵 2024）；分卷地域曾屡有调整，本图为示意分组。中卷另含南直隶江北庐、凤、安庆、徐、滁、和等府州。<br>
+        清代乡试按分省定额（解额）录取；<b>本图不列具体解额数值</b>——缺完整可靠数据，留白也是信息。<br>
+        明代参考：乡试约 3.1%–3.95%（成化至嘉靖三十七年平均）；会试约 8.6%；殿试不黜落（郭培贵 2006）。<br>
+        来源：<code>docs/fact-sheet.md</code>、<code>site/src/data/interactions.mjs</code>、<code>design/01-history-game-brief.md</code>；地图数据见 <code>map/map-data.js</code>。
+      </div>
+    </div>
+    <div class="card">
+      <h4>接入与可访问性</h4>
+      <div class="sub">
+        约定路径（相对 <code>/play/</code>）：<code>assets/art/cell/cell-{day,dusk,night,rain,write,sleep,sick,collect}.svg</code>；<code>assets/art/map/profiles/keju-map-{4 profiles}.svg</code> + <code>assets/art/map/map-data.js</code>；人物 / 朱卷 / 榜文 / 图标 / 事件按目录名直接引用。<br>
+        地图与号舍均提供<b>内联交互基版</b>（<code>map/keju-map.svg</code>、<code>cell/cell-scene.svg</code>、<code>cell/cell-portrait.svg</code>），切根节点 class / data 属性即可换状态。动效内置 <code>prefers-reduced-motion</code> 降级。<br>
+        所有资产带 <code>&lt;title&gt;</code>/<code>&lt;desc&gt;</code> 或 <code>aria-label</code>；装饰性画面 <code>alt=""</code>，语义由相邻 DOM 文案承担；地图交互请同时提供省份按钮/列表等价路径；图标必须配文字与 <code>aria-label</code>；朱批/增减/南北卷均有形状+文字+纹理冗余，不只靠颜色。<br>
+        完整清单、尺寸、状态映射、alt/aria 建议见 <a href="MANIFEST.md">MANIFEST.md</a>。
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <h5>科举模拟 / KEJU SIMULATOR · 2D Production Art</h5>
+    <p><b>「灯下朱卷 / By Candlelight, in Vermilion」</b>：纸是舞台，墨是角色，朱砂是判决，烛火是时间，雨是意外。舆图（天下/出身）→ 号舍（肉身/九天）→ 朱卷·榜文（文本/命运），三处共用同一套朱丝栏网格、一烛之界与一千个点。</p>
+    <p>资产：<code>site/src/play/assets/art/**</code>（约 1.9 MB，66+ SVG，全部原创、无外部 CDN/字体请求、无大位图）。生成脚本位于 <code>_build/</code>，可重跑迭代。截图见 <code>game-art/production/</code>。</p>
+    <p>本页为资产总览 / 预览页（dev catalog），不是游戏界面；游戏内排版、双语与 HUD 由 game-engineer 的 `/play/` 负责。</p>
+  </div>
+  <div>
+    <h5>Credits &amp; Disclosure</h5>
+    <p>Curated / Directed by <b>Evan</b> · Art direction: <code>design/02-art-bible.md</code> · 2D production art: scene-artist（AI 协作，task-27）。</p>
+    <p>本资产包为原创绘制，不使用 AI 生成的「历史图像」；所有示意、估算与游戏化处理均在图内或 MANIFEST 标注。真实档案图（明代木刻、吴祖椿卷等）仅用于深读 / 来源页，不用于本资产包。</p>
+    <p style="font-family:var(--mono);font-size:8.5px;letter-spacing:.06em">KEJU SIMULATOR · ART CATALOG v1.0 · 2026-12-18 · SCHEMATIC / FICTIONAL WHERE MARKED</p>
+  </div>
+</footer>
+</div>
+
+<script>
+(function(){
+  var MAP_CAP = {
+    'ming-wanli': '<span class="tag">明万历 · 全国平均</span>：两京十三省（示意合并：南直隶=江苏+安徽，湖广=湖北+湖南，陕西含甘肃）；南 / 北 / 中卷 hatch 纹；参考明代乡试、会试总比例；无分省案例率。',
+    'qing-qianlong-shandong': '<span class="tag">清乾隆二十四年 · 山东</span>：高亮山东；朱圈案例约 1.4%（4,800→69，伍跃 2016）；北卷示意归属。',
+    'qing-qianlong-jiangnan': '<span class="tag">清乾隆三年 · 江南</span>：高亮江苏 + 安徽（合闱乡试）；朱圈案例约 0.7%（伍跃 2016）；注意「江南」非今行政区划。',
+    'qing-daoguang-zhejiang': '<span class="tag">清道光 · 浙江</span>：高亮浙江；朱圈案例 0.94%*（按约一万名考生估算）；右栏为分卷 / 解额 / 案例 / 注记图例。'
+  };
+  var MAP_FILE = {
+    'ming-wanli': 'map/profiles/keju-map-ming-wanli.svg',
+    'qing-qianlong-shandong': 'map/profiles/keju-map-qing-qianlong-shandong.svg',
+    'qing-qianlong-jiangnan': 'map/profiles/keju-map-qing-qianlong-jiangnan.svg',
+    'qing-daoguang-zhejiang': 'map/profiles/keju-map-qing-daoguang-zhejiang.svg'
+  };
+  var CELL_CAP = {
+    day: ['日 · Day', '暖纸土墙、斜光、微尘；油布卷起、砚台半干、纸是暖的。'],
+    dusk: ['暮 · Dusk', '暖褐低光、斜阳拉长；烛已点、油布半垂；还能撑住。'],
+    night: ['夜 · Night', '唯一烛光池；门帘半垂，邻舍零星灯点；影子拉长。'],
+    rain: ['雨 · Rain', '冷雨、湿砖、油布放下滴水、檐漏；油布与积水反光。'],
+    write: ['写卷 · Write', '烛火稳定、纸更亮、多写两列；手稳在朱丝栏内。'],
+    sleep: ['卧 · Sleep', '两板拼床、薄被、余烬、月光；腿难伸直的一夜。'],
+    sick: ['病 · Sick', '去饱和、光池缩小、药碗、小烛、冷雨渗入；不猎奇。'],
+    collect: ['收卷 · Collect', '手捧卷起考卷、案上叠卷、烛火未熄；等一声收卷。']
+  };
+  function press(btns, key, val){
+    btns.forEach(function(b){ var on = b.getAttribute(key) === val; b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  }
+  var mapBtns = Array.prototype.slice.call(document.querySelectorAll('[data-map]'));
+  var mapView = document.getElementById('mapView'), mapCap = document.getElementById('mapCap');
+  mapBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var id = b.getAttribute('data-map');
+      mapView.src = MAP_FILE[id]; mapCap.innerHTML = MAP_CAP[id];
+      press(mapBtns, 'data-map', id);
+      var f = mapCap.parentNode.querySelector('.file'); if (f) f.textContent = MAP_FILE[id];
+    });
+  });
+  var cellBtns = Array.prototype.slice.call(document.querySelectorAll('[data-cell]'));
+  var cellCards = Array.prototype.slice.call(document.querySelectorAll('.cell-card'));
+  var cellView = document.getElementById('cellView'), cellCap = document.getElementById('cellCap');
+  function setCell(st){
+    cellView.src = 'cell/cell-' + st + '.svg';
+    var c = CELL_CAP[st]; cellCap.innerHTML = '<span style="color:#F0B45E;font-weight:700">' + c[0] + '</span>：' + c[1];
+    var f = cellCap.parentNode.querySelector('.file'); if (f) f.textContent = 'cell/cell-' + st + '.svg · 900×600';
+    cellBtns.forEach(function(b){ if (b.getAttribute('data-cell') === st) b.setAttribute('aria-pressed','true'); else b.setAttribute('aria-pressed','false'); });
+    cellCards.forEach(function(c){ c.classList.toggle('is-on', c.getAttribute('data-cell') === st); });
+  }
+  cellBtns.forEach(function(b){ b.addEventListener('click', function(){ setCell(b.getAttribute('data-cell')); }); });
+  cellCards.forEach(function(c){ c.addEventListener('click', function(){ setCell(c.getAttribute('data-cell')); var el = document.getElementById('cell'); if (el && window.scrollY > el.offsetTop + 200) document.getElementById('cell').scrollIntoView({behavior:'smooth'}); }); });
+})();
+</script>
+</body>
+</html>

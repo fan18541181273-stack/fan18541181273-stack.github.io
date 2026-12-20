@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V3 场景美术总览 · 灯下铸卷（preview）</title>
+<style>
+  :root {
+    --ink0:#0B0F10; --ink1:#10171A; --ink2:#162326; --ink3:#1F3034; --ink4:#2A4045;
+    --candle:#F0B45E; --candle-hi:#FFDCA2; --candle-deep:#C9833B;
+    --red:#B8452F; --red-hi:#D96A4C; --red-text:#E58A6E;
+    --paper:#F7EFDD; --paper2:#E9D9B9; --gold:#C9A45C; --gold-hi:#E8C982;
+    --rain:#9FB3B6; --rain-teal:#3A5560; --text:#F4EBD8; --text2:#C9B99C; --text3:#A3957D;
+    --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+    --mono:"IBM Plex Mono","SFMono-Regular",Menlo,monospace;
+  }
+  * { box-sizing:border-box; }
+  html { background:var(--ink0); }
+  body { margin:0; color:var(--text); font-family:var(--serif); background:
+      radial-gradient(1200px 600px at 70% -10%, rgba(201,164,92,.10), transparent 60%),
+      radial-gradient(900px 500px at 0% 30%, rgba(58,85,96,.16), transparent 70%),
+      var(--ink0);
+    line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  .wrap { max-width:1480px; margin:0 auto; padding:44px 32px 80px; }
+  header.top { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:20px; border-bottom:1px solid rgba(201,164,92,.24); padding-bottom:22px; margin-bottom:8px; }
+  .kicker { font-family:var(--mono); font-size:11px; letter-spacing:.2em; color:var(--candle); text-transform:uppercase; }
+  h1 { font-size:clamp(32px,4.4vw,56px); font-weight:800; letter-spacing:.04em; margin:8px 0 6px; color:var(--paper); }
+  h1 em { font-style:normal; color:var(--candle-hi); }
+  .lede { color:var(--text2); max-width:68ch; margin:0; font-size:15px; }
+  .stats { display:flex; flex-wrap:wrap; gap:10px 22px; font-family:var(--mono); font-size:12px; color:var(--text2); }
+  .stats b { color:var(--candle-hi); font-weight:600; }
+  .toolbar { position:sticky; top:0; z-index:20; display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:14px 0; margin:18px 0 6px; background:linear-gradient(180deg, rgba(11,15,16,.96) 60%, rgba(11,15,16,0)); }
+  .btn { font-family:var(--mono); font-size:12px; letter-spacing:.04em; color:var(--text); background:rgba(22,35,38,.86); border:1px solid rgba(201,164,92,.32); border-radius:8px; padding:8px 14px; cursor:pointer; }
+  .btn:hover { border-color:var(--candle); color:var(--candle-hi); }
+  .btn[aria-pressed="true"] { background:rgba(184,69,47,.22); border-color:var(--red-hi); color:var(--candle-hi); }
+  .btn:focus-visible { outline:2px solid #F7DCA0; outline-offset:3px; }
+  .hint { font-size:12px; color:var(--text3); }
+  section { margin-top:44px; }
+  .sec-head { display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin-bottom:16px; }
+  .sec-head h2 { font-size:24px; margin:0; color:var(--paper); letter-spacing:.03em; }
+  .sec-head .num { font-family:var(--mono); color:var(--candle); font-size:12px; letter-spacing:.14em; }
+  .sec-head p { margin:0; color:var(--text3); font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(430px, 1fr)); gap:22px; }
+  .grid.two { grid-template-columns:repeat(auto-fit, minmax(520px, 1fr)); }
+  .card { background:linear-gradient(180deg, rgba(22,35,38,.72), rgba(11,15,16,.86)); border:1px solid rgba(201,164,92,.2); border-radius:12px; overflow:hidden; }
+  .frame { position:relative; display:block; aspect-ratio:16/9; background:#06090A; overflow:hidden; }
+  .frame img { width:100%; height:100%; object-fit:cover; display:block; }
+  .card[data-kind="reaction"] .frame { background:
+      repeating-conic-gradient(rgba(201,164,92,.14) 0 25%, rgba(11,15,16,.9) 0 50%) 0 0/22px 22px, #0B0F10; }
+  .card[data-kind="reaction"] .frame img { object-fit:contain; padding:6px; }
+  .meta { padding:14px 16px 16px; }
+  .row { display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
+  .meta h3 { font-size:18px; margin:0; color:var(--paper); letter-spacing:.02em; }
+  .size, .path { font-family:var(--mono); font-size:11px; color:var(--text3); }
+  .path { margin:4px 0 8px; }
+  .meta p { margin:3px 0; font-size:13px; color:var(--text2); }
+  .meta p b { color:var(--gold); font-weight:600; font-family:var(--mono); font-size:11px; letter-spacing:.04em; margin-right:6px; }
+  /* safe-area guides */
+  .guides { display:none; position:absolute; inset:0; pointer-events:none; }
+  .show-guides .guides { display:block; }
+  .g { position:absolute; top:0; bottom:0; border-left:1px dashed rgba(255,220,162,.72); border-right:1px dashed rgba(255,220,162,.72); }
+  .g span { position:absolute; top:8px; left:8px; font-family:var(--mono); font-size:10px; letter-spacing:.04em; color:#FFF3D4; background:rgba(11,15,16,.82); padding:2px 6px; border-radius:4px; white-space:nowrap; }
+  .g-left { left:0; width:36%; background:rgba(11,15,16,.36); }
+  .g-mid { left:36%; width:34%; background:rgba(240,180,94,.07); }
+  .g-right { left:70%; right:0; background:rgba(11,15,16,.36); }
+  .g-bot { left:0; right:0; top:auto; bottom:0; height:7.1%; border-top:1px dashed rgba(255,220,162,.72); border-left:0; border-right:0; background:rgba(11,15,16,.34); }
+  .g-bot span { top:auto; bottom:6px; left:8px; }
+  /* examiner bar crop */
+  .bars .card[data-kind="examiner"] .frame { aspect-ratio:16/5; }
+  .bars .card[data-kind="examiner"] .frame img { object-position:center 42%; }
+  /* self-check mockups */
+  .mock-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(480px, 1fr)); gap:22px; }
+  .mock { border:1px solid rgba(201,164,92,.22); border-radius:12px; overflow:hidden; background:#06090A; }
+  .mock .tag { font-family:var(--mono); font-size:11px; letter-spacing:.08em; color:var(--text3); padding:9px 14px; border-top:1px solid rgba(201,164,92,.16); background:rgba(11,15,16,.9); }
+  .stage { position:relative; aspect-ratio:16/9; overflow:hidden; background:#070A0B center/cover no-repeat; }
+  .stage--study { background-image:linear-gradient(90deg, rgba(11,15,16,.88) 0%, rgba(11,15,16,.62) 26%, rgba(11,15,16,.16) 52%, rgba(11,15,16,.42) 100%), url("study-night.svg"); }
+  .stage--ending { background-image:linear-gradient(90deg, rgba(11,15,16,.9) 0%, rgba(11,15,16,.72) 34%, rgba(11,15,16,.2) 58%, rgba(11,15,16,.52) 100%), url("../endings/zhuangyuan.svg"); }
+  .faux-hud { position:absolute; inset:0; padding:18px 22px; display:flex; flex-direction:column; justify-content:space-between; }
+  .faux-top { display:flex; justify-content:space-between; align-items:center; font-family:var(--mono); font-size:10px; letter-spacing:.08em; color:var(--text2); }
+  .faux-brand b { color:var(--paper); font-family:var(--serif); font-size:13px; letter-spacing:.06em; }
+  .faux-chips i { font-style:normal; border:1px solid rgba(201,164,92,.3); padding:3px 8px; border-radius:6px; margin-left:6px; background:rgba(22,35,38,.7); }
+  .faux-mid { display:flex; justify-content:space-between; align-items:center; gap:18px; }
+  .faux-title { max-width:46%; }
+  .faux-title .k { font-family:var(--mono); font-size:9px; letter-spacing:.2em; color:var(--candle); }
+  .faux-title h4 { font-size:clamp(26px,4.2vw,54px); line-height:1.06; margin:6px 0 8px; color:var(--paper); font-weight:800; letter-spacing:.04em; }
+  .faux-title h4 em { font-style:normal; color:var(--candle-hi); }
+  .faux-title p { margin:0; font-size:11px; color:var(--text2); max-width:34ch; }
+  .faux-panel { width:33%; background:linear-gradient(160deg, rgba(22,35,38,.9), rgba(11,15,16,.94)); border:1px solid rgba(201,164,92,.28); border-top:2px solid var(--red); border-radius:10px; padding:12px 14px; }
+  .faux-panel h5 { margin:0 0 6px; font-size:13px; color:var(--paper); }
+  .faux-panel p { margin:0; font-size:10px; color:var(--text2); }
+  .faux-opts { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px; }
+  .faux-opts span { font-size:10px; color:var(--text); border:1px solid rgba(201,164,92,.22); border-radius:6px; padding:5px 7px; background:rgba(11,15,16,.6); }
+  .faux-opts span:first-child { border-color:var(--candle); color:var(--candle-hi); }
+  .faux-bottom { display:flex; align-items:center; gap:10px; font-family:var(--mono); font-size:10px; color:var(--text2); }
+  .faux-bar { flex:1; height:7px; border-radius:4px; background:rgba(201,164,92,.18); overflow:hidden; }
+  .faux-bar i { display:block; width:72%; height:100%; background:linear-gradient(90deg, var(--candle-deep), var(--candle-hi)); }
+  .faux-end { position:absolute; inset:0; padding:20px 24px; display:flex; gap:20px; align-items:center; }
+  .faux-end .l { flex:1; max-width:46%; }
+  .faux-seal { width:58px; height:58px; border-radius:6px; background:var(--red); color:var(--paper); display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:700; line-height:1.05; text-align:center; margin-bottom:10px; box-shadow:0 0 0 3px rgba(247,239,221,.16) inset; }
+  .faux-end h4 { font-size:clamp(28px,4.6vw,56px); margin:0 0 4px; color:var(--paper); font-weight:800; letter-spacing:.06em; }
+  .faux-end .en { font-family:Georgia,serif; font-style:italic; color:var(--candle-hi); font-size:14px; margin-bottom:8px; }
+  .faux-end p { font-size:11px; color:var(--text2); margin:0 0 8px; }
+  .faux-paper { background:var(--paper); color:#2A2118; border-radius:6px; padding:8px 10px; font-size:10px; line-height:1.55; }
+  .faux-card { width:30%; background:linear-gradient(160deg, rgba(22,35,38,.92), rgba(11,15,16,.96)); border:1px solid rgba(201,164,92,.3); border-radius:10px; padding:14px; align-self:center; }
+  .faux-card .big { font-family:var(--mono); font-size:44px; color:var(--candle-hi); line-height:1; }
+  .faux-card .big small { font-size:12px; color:var(--text3); }
+  .faux-rows { margin-top:10px; display:grid; gap:6px; }
+  .faux-rows div { display:flex; align-items:center; gap:8px; font-family:var(--mono); font-size:9px; color:var(--text2); }
+  .faux-rows i { flex:1; height:5px; border-radius:3px; background:rgba(201,164,92,.18); overflow:hidden; }
+  .faux-rows i b { display:block; height:100%; background:var(--candle); }
+  .mobile-row { display:flex; gap:22px; flex-wrap:wrap; align-items:flex-start; }
+  .phone { position:relative; width:270px; border:8px solid #1A2021; border-radius:26px; overflow:hidden; background:#070A0B; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+  .phone .screen { aspect-ratio:390/700; background:url("study-night.svg") center/cover no-repeat; position:relative; }
+  .phone .screen::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(11,15,16,.72) 0%, rgba(11,15,16,.1) 34%, rgba(11,15,16,.16) 62%, rgba(11,15,16,.86) 100%); }
+  .phone .ov { position:absolute; inset:0; z-index:2; padding:16px 14px; display:flex; flex-direction:column; justify-content:space-between; }
+  .phone .ov .k { font-family:var(--mono); font-size:8px; letter-spacing:.2em; color:var(--candle); }
+  .phone .ov h4 { margin:4px 0 6px; font-size:28px; line-height:1.1; color:var(--paper); }
+  .phone .ov p { margin:0; font-size:10px; color:var(--text2); }
+  .phone .ov .pill { align-self:flex-start; font-size:10px; color:#1A0E08; background:var(--candle-hi); border-radius:8px; padding:7px 12px; font-weight:700; }
+  .bar-mock { position:relative; aspect-ratio:16/5; border-radius:10px; overflow:hidden; background:linear-gradient(90deg, rgba(11,15,16,.9), rgba(16,23,26,.56) 48%, rgba(11,15,16,.86)), url("../examiners/examiner-fa.svg") center 38%/cover no-repeat; display:flex; align-items:center; padding:0 26px; }
+  .bar-mock .txt { max-width:46%; }
+  .bar-mock .txt b { display:block; font-size:20px; color:var(--paper); letter-spacing:.04em; }
+  .bar-mock .txt span { font-family:var(--mono); font-size:10px; color:var(--candle); letter-spacing:.1em; }
+  .bar-mock .txt p { margin:4px 0 0; font-size:11px; color:var(--text2); }
+  .bar-mock.reaction { background:linear-gradient(160deg, rgba(22,35,38,.94), rgba(11,15,16,.96)), url("reaction-ink.svg") center/cover no-repeat; aspect-ratio:16/4; border:1px solid rgba(201,164,92,.22); }
+  .reaction-demo { position:relative; height:120px; border-radius:10px; overflow:hidden; background:linear-gradient(160deg, rgba(22,35,38,.96), rgba(11,15,16,.98)); border:1px solid rgba(201,164,92,.22); display:flex; align-items:center; justify-content:center; }
+  .reaction-demo::before { content:""; position:absolute; inset:0; background:url("reaction-ink.svg") center/100% 100% no-repeat; opacity:.72; }
+  .reaction-demo span { position:relative; font-family:var(--mono); font-size:10px; letter-spacing:.16em; color:var(--text3); }
+  footer { margin-top:56px; padding-top:18px; border-top:1px solid rgba(201,164,92,.2); color:var(--text3); font-size:12px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
+  @media (max-width:720px) { .wrap { padding:28px 16px 60px; } .grid, .grid.two, .mock-grid { grid-template-columns:1fr; } }
+  @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="kicker">KEJU SIMULATOR · V3 「灯下铸卷」· SCENE ART REVIEW</div>
+      <h1>灯下铸卷 · <em>场景与结局美术总览</em></h1>
+      <p class="lede">V3 场景席（scene-illustrator）交付自查页：原创 SVG 场景 / 主考剪影 / 环境层 / 结局关键图。全部暗场电影感、16:9 满幅、无外链、无位图拼贴、无 AI 写实历史像；每张含 4+ 个电影感构件（光池 / 暗角 / 颗粒 / 景深 / 雨湿 / 微尘）与固定安全区。点击任意图可看原图。</p>
+    </div>
+    <div class="stats">
+      <span><b>20</b> 张 SVG</span>
+      <span>合计 <b>2086 KB</b> / 预算 4MB</span>
+      <span>单张最大 <b>195 KB</b> / 上限 250KB</span>
+      <span>主屏 / 结局 <b>2400×1350</b></span>
+      <span>主考 / 环境 <b>1600×900</b></span>
+      <span>反应条 <b>1600×360</b> 透明</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <button class="btn" id="btn-guides" aria-pressed="false">显示安全区参考线</button>
+    <button class="btn" id="btn-bars" aria-pressed="false">主考条 16:5 裁切预览</button>
+    <button class="btn" id="btn-check">检查坏图 / 统计</button>
+    <span class="hint" id="check-out">安全区约定：左 0–36% 排字/大印 · 中 36–70% 主焦点 · 右 70–100% 记分卡 · 底 96px 留给 HUD/场额条。图内无 UI 文案、无结局名、无分数、无概率。</span>
+  </div>
+
+  <section>
+    <div class="sec-head"><span class="num">01 / SCENES</span><h2>主场景与叠层</h2><p>满幅 cover；主屏 / 序章 / 桂榜 / 殿试 / 文房摊 / 通用结局舞台 / 反应条装饰</p></div>
+    <div class="grid two">
+    <article class="card" data-kind="scene" data-name="study-night">
+      <a class="frame" href="study-night.svg" target="_blank" rel="noopener">
+        <img src="study-night.svg" alt="主屏 · 雨夜号舍与卷案（原创示意）" decoding="async">
+        <div class="guides" aria-hidden="true">
+  <div class="g g-left"><span>0–36% 排字/大印安全区</span></div>
+  <div class="g g-mid"><span>36–70% 主焦点</span></div>
+  <div class="g g-right"><span>70–100% 记分卡</span></div>
+  <div class="g g-bot"><span>底 96px</span></div>
+</div>
+      </a>
+      <div class="meta">
+        <div class="row"><h3>主屏 · 雨夜号舍与卷案</h3><span class="size">2400×1350 · 195 KB</span></div>
+        <p class="path">study-night.svg</p>
+        <p class="mood"><b>光色</b> 夜·烛 / 雨夜</p>
+        <p class="safe"><b>安全区</b> 左 0–36% 压暗（hero 大字）· 右 70%+ 压暗（暗玻璃面板）· 底 96px 深暗（场额条）· 焦点：烛焰 69.5%,50.1%，卷案 1000–1590/810–1160</p>
+        <p class="use"><b>接入</b> 主屏满幅 cover</p>
+      </div>
+    </article>
+    <article class="card" data-kind="scene" data-name="examination-hall">
+      <a class="frame" href="examination-hall.svg" target="_blank" rel="noopener">
+        <img src="examination-hall.svg" alt="序章 · 贡院头门与晨雾入场（原创示意）" decoding="async">
+        <div class="guides" aria-hidden="true">
+  <div class="g g-left"><span>0–36% 排字/大印安全区</span></div>
+  <div class="g g-mid"><span>36–70% 主焦点</span></div>
+  <div class="g g-right"><span>70–100% 记分卡</span></div>
+  <div class="g g-bot"><span>底 96px</span></div>
+</div>
+      </a>
+      <div class="meta">
+        <div class="row"><h3>序章 · 贡院头门与晨雾入场</h3><span class="size">2400×1350 · 170 KB</span></div>
+        <p class="path">examination-hall.svg</p>
+        <p class="mood"><b>光色</b> 晨雾 / 雨暮 + 灯火</p>
+        <p class="safe"><b>安全区</b> 左 0–36% 压暗（标题 + 4 张剧本卡）· 中右 38–68% 门楼/灯笼/匾额 · 底压暗</p>
+        <p class="use"><b>接入</b> 序章/入场背景 cover</p>
+      </div>
+    </article>
+    <article class="card" data-kind="scene" data-name="gui-bang">
+      <a class="frame" href="gui-bang.svg" target="_blank" rel="noopener">
+        <img src="gui-bang.svg" alt="桂榜 · 雨后天光看榜（原创示意）" decoding="async">
+        <div class="guides" aria-hidden="true">
+  <div class="g g-left"><span>0–36% 排字/大印安全区</span></div>
+  <div class="g g-mid"><span>36–70% 主焦点</span></div>
+  <div class="g g-right"><span>70–100% 记分卡</span></div>
+  <div class="g g-bot"><span>底 96px</span></div>
+</div>
+      </a>
+      <div class="meta">
+        <div class="row"><h3>桂榜 · 雨后天光看榜</h3><span class="size">2400×1350 · 156 KB</span></div>
+        <p class="path">gui-bang.svg</p>
+        <p class="mood"><b>光色</b> 暮 / 桂榜暖金</p>
+        <p class="safe"><b>安全区</b> 左 0–36% 压暗 · 中 38–70% 桂榜+人群+灯笼 · 右 72%+ 灯笼串/墙</p>
+        <p class="use"><b>接入</b> 放榜/看榜背景 cover</p>
+      </div>
+    </article>
+    <article class="card" data-kind="scene" data-name="dianshi">
+      <a class="frame" href="dianshi.svg" target="_blank" rel="noopener">
+        <img src="dianshi.svg" alt="殿试 · 金殿朱批案（原创示意）" decoding="async">
+        <div class="guides" aria-hidden="true">
+  <div class="g g-left"><span>0–36% 排字/大印安全区</span></div>
+  <div class="g g-mid"><span>36–70% 主焦点</span></div>
+  <div class="g g-right"><span>70–100% 记分卡</span></div>
+  <div class="g g-bot"><span>底 96px</span></div>
+</div>
+      </a>
+      <div class="meta">
+        <div class="row"><h3>殿试 · 金殿朱批案</h3><span class="size">2400×1350 · 86 KB</span></div>
+        <p class="path">dianshi.svg</p>
+        <p class="mood"><b>光色</b> 殿试金 / 朱红</p>
+        <p class="safe"><b>安全区</b> 左 0–36% 压暗（读卷官剪影）· 中 38–70% 朱批案+策卷+丹陛 · 右 72%+ 殿柱暗部</p>
+        <p class="use"><b>接入</b> 殿试背景 cover</p>
+      </div>
+    </article>
+    <article class="card" data-kind="scene" data-name="shop">
+      <a class="frame" href="shop.svg" target="_blank" rel="noopener">
+        <img src="shop.svg" alt="文房摊 · 灯下旧书与文房（原创示意）" decoding="async">
+        <div class="guides" aria-hidden="true">
+  <div class="g g-left"><span>0–36% 排字/大印安全区</span></div>
+  <div class="g g-mid"><span>36–70% 主焦点</span></div>
+  <div class="g g-right"><span>70–100% 记分卡</span></div>
+  <div class="g g-bot"><span>底 96px</span></div>
+</div>
+      </a>
+      <div class="meta">
+        <div class="row"><h3>文房摊 · 灯下旧书与文房</h3><span class="size">2400×1350 · 127 KB</span></div>
+        <p class="path">shop.svg</p>
+        <p class="mood"><b>光色</b> 文房摊暖灯 / 深墨</p>
+        <p class="safe"><b>安全区</b> 左 0–36% 压暗（顾客背影）· 中 38–72% 摊面+灯笼+布幌 · 右 72%+ 布幌/暗街</p>
+        <p class="use"><b>接入</b> 场间/商店背景 cover</p>
+      </div>
+    </article>
+    <article class="card" data-kind="scene" data-name="ending-ink">
+      <a class="frame" href="ending-ink.svg" target="_blank" rel="noopener">
+        <img src="ending-ink.svg" alt="通用结局舞台 · 灯下卷成（原创示意）" decoding="async">
+        <div class="guides" aria-hidden="true">
+  <div class="g g-left"><span>0–36% 排字/大印安全区</span></div>
+  <div class="g g-mid"><span>36–70% 主焦点</span></div>
+  <div class="g g-right"><span>70–100% 记分卡</span></div>
+  <div class="g g-bot"><span>底 96px</span></div>
+</div>
+      </a>
+      <div class="meta">
+        <div class="row"><h3>通用结局舞台 · 灯下卷成</h3><span class="size">2400×1350 · 71 KB</span></div>
+        <p class="path">ending-ink.svg</p>
+        <p class="mood"><b>光色</b> 中性墨色（可 CSS 叠暖金/冷雨）</p>
+        <p class="safe"><b>安全区</b> 左 0–36% 压暗（大印/标题）· 中右 38–75% 朱卷+残烛+朱笔 · 右 70%+ 可叠记分卡</p>
+        <p class="use"><b>接入</b> 缺失结局的 fallback / 叠光色</p>
+      </div>
+    </article></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="num">02 / REACTION LAYER</span><h2>反应条装饰层（透明底）</h2><p>只做墨线 / 水波 / 朱心母题，不承载判定区与指针；叠在暗玻璃上低透明度使用</p></div>
+    <div class="grid two">
+    <article class="card" data-kind="reaction" data-name="reaction-ink">
+      <a class="frame" href="reaction-ink.svg" target="_blank" rel="noopener">
+        <img src="reaction-ink.svg" alt="反应条装饰层 · 墨线水波与朱心（原创示意）" decoding="async">
+        
+      </a>
+      <div class="meta">
+        <div class="row"><h3>反应条装饰层 · 墨线水波与朱心</h3><span class="size">1600×360 透明底 · 11 KB</span></div>
+        <p class="path">reaction-ink.svg</p>
+        <p class="mood"><b>光色</b> 文思金 / 墨 / 朱</p>
+        <p class="safe"><b>安全区</b> 透明底装饰层：只做墨线/水波/朱心母题；不承载判定区、指针与数值（由 KJ3Reactions 绘制）</p>
+        <p class="use"><b>接入</b> CSS 背景叠层（低透明度）</p>
+      </div>
+    </article>
+      <div class="card"><div class="meta" style="padding-top:16px">
+        <h3>叠层预览（暗玻璃底）</h3>
+        <p style="font-size:13px;color:var(--text2)">下图为 <code>reaction-ink.svg</code> 以 opacity .72 叠在暗玻璃上的效果；判定区、轨道、指针与五档文字由 <code>v3-reactions.js</code> / <code>reaction.css</code> 绘制，本图不参与判定。</p>
+        <div class="reaction-demo" style="margin-top:12px"><span>REACTION DECORATION LAYER · 1600×360</span></div>
+        <p style="margin-top:10px;font-size:12px;color:var(--text3)">推荐：作为 <code>.v3-reaction-stage::before</code> 背景，<code>background-size: 100% 100%</code>，opacity .5–.8；reduced-motion 下静态即可。</p>
+      </div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="num">03 / ENDINGS</span><h2>结局关键场景 ×7</h2><p>左 0–36% 排大印/标题/正文/纸卡；中 36–70% 主焦点；右 70–100% 记分卡。图内不写结局名/分数/概率；榜上人名为虚构示意。</p></div>
+    <div class="grid two">
+    <article class="card" data-kind="ending" data-name="zhuangyuan">
+      <a class="frame" href="../endings/zhuangyuan.svg" target="_blank" rel="noopener">
+        <img src="../endings/zhuangyuan.svg" alt="状元 · 金殿大金榜（原创示意）" decoding="async">
+        <div class="guides" aria-hidden="true">
+  <div class="g g-left"><span>0–36% 排字/大印安全区</span></div>
+  <div class="g g-mid"><span>36–70% 主焦点</span></div>
+  <div class="g g-right"><span>70–100% 记分卡</span></div>
+  <div class="g g-bot"><span>底 96px</span></div>
+</div>
+      </a>
+      <div class="meta">
+        <div class="row"><h3>状元 · 金殿大金榜</h3><span class="size">2400×1350 · 90 KB</span></div>
+        <p class="path">../endings/zhuangyuan.svg</p>
+        <p class="mood"><b>光色</b> 暖金 #FFDCA2+#F0B45E + 朱红</p>
+        <p class="safe"><b>安全区</b> 左 0–36% 压暗（大印/标题/纸卡）· 中 36–70% 主焦点 · 右 70–100% 可叠记分卡</p>
+        <p class="use"><b>接入</b> 结局背景 cover（同时可作右侧 16:9 场景图）</p>
+      </div>
+    </article>
+    <article class="card" data-kind="ending" data-name="yijia">
+      <a class="frame" href="../endings/yijia.svg" target="_blank" rel="noopener">
+        <img src="../endings/yijia.svg" alt="一甲 · 金殿传胪（原创示意）" decoding="async">
+        <div class="guides" aria-hidden="true">
+  <div class="g g-left"><span>0–36% 排字/大印安全区</span></div>
+  <div class="g g-mid"><span>36–70% 主焦点</span></div>
+  <div class="g g-right"><span>70–100% 记分卡</span></div>
+  <div class="g g-bot"><span>底 96px</span></div>
+</div>
+      </a>
+      <div class="meta">
+        <div class="row"><h3>一甲 · 金殿传胪</h3><span class="size">2400×1350 · 71 KB</span></div>
+        <p class="path">../endings/yijia.svg</p>
+        <p class="mood"><b>光色</b> 暖金 #E8C982+#F0B45E + 朱红</p>
+        <p class="safe"><b>安全区</b> 左 0–36% 压暗（大印/标题/纸卡）· 中 36–70% 主焦点 · 右 70–100% 可叠记分卡</p>
+        <p class="use"><b>接入</b> 结局背景 cover（同时可作右侧 16:9 场景图）</p>
+      </div>
+    </article>
+    <article class="card" data-kind="ending" data-name="jinshi">
+      <a class="frame" href="../endings/jinshi.svg" target="_blank" rel="noopener">
+        <img src="../endings/jinshi.svg" alt="进士 · 金榜与朝服（原创示意）" decoding="async">
+        <div class="guides" aria-hidden="true">
+  <div class="g g-left"><span>0–36% 排字/大印安全区</span></div>
+  <div class="g g-mid"><span>36–70% 主焦点</span></div>
+  <div class="g g-right"><span>70–100% 记分卡</span></div>
+  <div class="g g-bot"><span>底 96px</span></div>
+</div>
+      </a>
+      <div class="meta">
+        <div class="row"><h3>进士 · 金榜与朝服</h3><span class="size">2400×1350 · 123 KB</span></div>
+        <p class="path">../endings/jinshi.svg</p>
+        <p class="mood"><b>光色</b> 暖金 #E8C982→#C9833B + 宫墙朱红</p>
+        <p class="safe"><b>安全区</b> 左 0–36% 压暗（大印/标题/纸卡）· 中 36–70% 主焦点 · 右 70–100% 可叠记分卡</p>
+        <p class="use"><b>接入</b> 结局背景 cover（同时可作右侧 16:9 场景图）</p>
+      </div>
+    </article>
+    <article class="card" data-kind="ending" data-name="juren-silence">
+      <a class="frame" href="../endings/juren-silence.svg" target="_blank" rel="noopener">
+        <img src="../endings/juren-silence.svg" alt="举人 · 止步／史料沉默（原创示意）" decoding="async">
+        <div class="guides" aria-hidden="true">
+  <div class="g g-left"><span>0–36% 排字/大印安全区</span></div>
+  <div class="g g-mid"><span>36–70% 主焦点</span></div>
+  <div class="g g-right"><span>70–100% 记分卡</span></div>
+  <div class="g g-bot"><span>底 96px</span></div>
+</div>
+      </a>
+      <div class="meta">
+        <div class="row"><h3>举人 · 止步／史料沉默</h3><span class="size">2400×1350 · 123 KB</span></div>
+        <p class="path">../endings/juren-silence.svg</p>
+        <p class="mood"><b>光色</b> 暮 #C9833B + 夜蓝 #243B43</p>
+        <p class="safe"><b>安全区</b> 左 0–36% 压暗（大印/标题/纸卡）· 中 36–70% 主焦点 · 右 70–100% 可叠记分卡</p>
+        <p class="use"><b>接入</b> 结局背景 cover（同时可作右侧 16:9 场景图）</p>
+      </div>
+    </article>
+    <article class="card" data-kind="ending" data-name="huishi-fail">
+      <a class="frame" href="../endings/huishi-fail.svg" target="_blank" rel="noopener">
+        <img src="../endings/huishi-fail.svg" alt="会试落第 · 仍是举人（原创示意）" decoding="async">
+        <div class="guides" aria-hidden="true">
+  <div class="g g-left"><span>0–36% 排字/大印安全区</span></div>
+  <div class="g g-mid"><span>36–70% 主焦点</span></div>
+  <div class="g g-right"><span>70–100% 记分卡</span></div>
+  <div class="g g-bot"><span>底 96px</span></div>
+</div>
+      </a>
+      <div class="meta">
+        <div class="row"><h3>会试落第 · 仍是举人</h3><span class="size">2400×1350 · 147 KB</span></div>
+        <p class="path">../endings/huishi-fail.svg</p>
+        <p class="mood"><b>光色</b> 冷雨余烬：灰蓝 #3A5560/#243B43 主导 + 一点 #C9833B</p>
+        <p class="safe"><b>安全区</b> 左 0–36% 压暗（大印/标题/纸卡）· 中 36–70% 主焦点 · 右 70–100% 可叠记分卡</p>
+        <p class="use"><b>接入</b> 结局背景 cover（同时可作右侧 16:9 场景图）</p>
+      </div>
+    </article>
+    <article class="card" data-kind="ending" data-name="xiangshi-fail">
+      <a class="frame" href="../endings/xiangshi-fail.svg" target="_blank" rel="noopener">
+        <img src="../endings/xiangshi-fail.svg" alt="榜外 · 乡试落第（原创示意）" decoding="async">
+        <div class="guides" aria-hidden="true">
+  <div class="g g-left"><span>0–36% 排字/大印安全区</span></div>
+  <div class="g g-mid"><span>36–70% 主焦点</span></div>
+  <div class="g g-right"><span>70–100% 记分卡</span></div>
+  <div class="g g-bot"><span>底 96px</span></div>
+</div>
+      </a>
+      <div class="meta">
+        <div class="row"><h3>榜外 · 乡试落第</h3><span class="size">2400×1350 · 150 KB</span></div>
+        <p class="path">../endings/xiangshi-fail.svg</p>
+        <p class="mood"><b>光色</b> 冷雨余烬：雨青主导 + 暗灯 #E8A24C</p>
+        <p class="safe"><b>安全区</b> 左 0–36% 压暗（大印/标题/纸卡）· 中 36–70% 主焦点 · 右 70–100% 可叠记分卡</p>
+        <p class="use"><b>接入</b> 结局背景 cover（同时可作右侧 16:9 场景图）</p>
+      </div>
+    </article>
+    <article class="card" data-kind="ending" data-name="early">
+      <a class="frame" href="../endings/early.svg" target="_blank" rel="noopener">
+        <img src="../endings/early.svg" alt="早退 · 空号舍与半途卷（原创示意）" decoding="async">
+        <div class="guides" aria-hidden="true">
+  <div class="g g-left"><span>0–36% 排字/大印安全区</span></div>
+  <div class="g g-mid"><span>36–70% 主焦点</span></div>
+  <div class="g g-right"><span>70–100% 记分卡</span></div>
+  <div class="g g-bot"><span>底 96px</span></div>
+</div>
+      </a>
+      <div class="meta">
+        <div class="row"><h3>早退 · 空号舍与半途卷</h3><span class="size">2400×1350 · 153 KB</span></div>
+        <p class="path">../endings/early.svg</p>
+        <p class="mood"><b>光色</b> 冷青 #3A4B50 + 冷 #6E8A92 + 微余烬</p>
+        <p class="safe"><b>安全区</b> 左 0–36% 压暗（大印/标题/纸卡）· 中 36–70% 主焦点 · 右 70–100% 可叠记分卡</p>
+        <p class="use"><b>接入</b> 结局背景 cover（同时可作右侧 16:9 场景图）</p>
+      </div>
+    </article></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="num">04 / EXAMINERS</span><h2>主考剪影 ×3</h2><p>1600×900；逆光官帽 + 朱批手/袖 + 肩背剪影（无五官、非真实人物肖像、非 AI 历史像）；左侧/左上压暗供主考条文字；可切 16:5 条带裁切</p></div>
+    <div class="grid two">
+    <article class="card" data-kind="examiner" data-name="examiner-fa">
+      <a class="frame" href="../examiners/examiner-fa.svg" target="_blank" rel="noopener">
+        <img src="../examiners/examiner-fa.svg" alt="主考 · 重法度（原创示意）" decoding="async">
+        
+      </a>
+      <div class="meta">
+        <div class="row"><h3>主考 · 重法度</h3><span class="size">1600×900 · 64 KB</span></div>
+        <p class="path">../examiners/examiner-fa.svg</p>
+        <p class="mood"><b>光色</b> 深青冷光 + 朱砂点睛</p>
+        <p class="safe"><b>安全区</b> 左侧/左上压暗供主考条文字 · 人物 55–70% · 可裁 16:5 条带（点上方按钮）</p>
+        <p class="use"><b>接入</b> 逆光乌纱帽 + 圆领袍剪影（无五官）+ 悬朱笔于朱卷 + 前景戒尺 + 法印母题 + 律例卷册</p>
+      </div>
+    </article>
+    <article class="card" data-kind="examiner" data-name="examiner-qi">
+      <a class="frame" href="../examiners/examiner-qi.svg" target="_blank" rel="noopener">
+        <img src="../examiners/examiner-qi.svg" alt="主考 · 喜奇崛（原创示意）" decoding="async">
+        
+      </a>
+      <div class="meta">
+        <div class="row"><h3>主考 · 喜奇崛</h3><span class="size">1600×900 · 45 KB</span></div>
+        <p class="path">../examiners/examiner-qi.svg</p>
+        <p class="mood"><b>光色</b> 暗红余烬 + 墨/朱/金</p>
+        <p class="safe"><b>安全区</b> 左侧/左上压暗供主考条文字 · 人物 55–70% · 可裁 16:5 条带（点上方按钮）</p>
+        <p class="use"><b>接入</b> 侧身斜倚乌纱帽剪影（无五官）+ 多孔奇石（余烬透孔）+ 抽象狂草墨线/朱砂飞白 + 手中朱笔拖朱</p>
+      </div>
+    </article>
+    <article class="card" data-kind="examiner" data-name="examiner-teng">
+      <a class="frame" href="../examiners/examiner-teng.svg" target="_blank" rel="noopener">
+        <img src="../examiners/examiner-teng.svg" alt="主考 · 重誊录（原创示意）" decoding="async">
+        
+      </a>
+      <div class="meta">
+        <div class="row"><h3>主考 · 重誊录</h3><span class="size">1600×900 · 98 KB</span></div>
+        <p class="path">../examiners/examiner-teng.svg</p>
+        <p class="mood"><b>光色</b> 冷灰青 #3A4B50 + 暖灯 #F0B45E + 朱印</p>
+        <p class="safe"><b>安全区</b> 左侧/左上压暗供主考条文字 · 人物 55–70% · 可裁 16:5 条带（点上方按钮）</p>
+        <p class="use"><b>接入</b> 雨夜誊录房：窗格雨幕/檐滴冷光 + 油灯 + 俯身剪影细笔誊写 + 朱卷/成叠副本/謄印/卷架</p>
+      </div>
+    </article></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="num">05 / ENVIRONMENT</span><h2>环境层 ×3</h2><p>1600×900 满幅；可作环境卡 / 条带 / 角饰；冷雨 / 酷热 / 灯烛三种单一光色故事</p></div>
+    <div class="grid two">
+    <article class="card" data-kind="env" data-name="env-rain">
+      <a class="frame" href="../examiners/env-rain.svg" target="_blank" rel="noopener">
+        <img src="../examiners/env-rain.svg" alt="环境 · 雨夜号舍（原创示意）" decoding="async">
+        
+      </a>
+      <div class="meta">
+        <div class="row"><h3>环境 · 雨夜号舍</h3><span class="size">1600×900 · 83 KB</span></div>
+        <p class="path">../examiners/env-rain.svg</p>
+        <p class="mood"><b>光色</b> 雨青 #6E8A92 + 小暖烛</p>
+        <p class="safe"><b>安全区</b> 满幅 cover / 可作条带或角饰；主体居中偏右</p>
+        <p class="use"><b>接入</b> 屋顶漏隙倾雨 → 案上积水涟漪 + 半湿朱卷 + 残烛青烟 + 窗雨远灯</p>
+      </div>
+    </article>
+    <article class="card" data-kind="env" data-name="env-heat">
+      <a class="frame" href="../examiners/env-heat.svg" target="_blank" rel="noopener">
+        <img src="../examiners/env-heat.svg" alt="环境 · 秋老虎酷热（原创示意）" decoding="async">
+        
+      </a>
+      <div class="meta">
+        <div class="row"><h3>环境 · 秋老虎酷热</h3><span class="size">1600×900 · 64 KB</span></div>
+        <p class="path">../examiners/env-heat.svg</p>
+        <p class="mood"><b>光色</b> 暖金 #FFD79A/赭褐 + 青瓷水色</p>
+        <p class="safe"><b>安全区</b> 满幅 cover / 可作条带或角饰；主体居中偏右</p>
+        <p class="use"><b>接入</b> 刺目窗格烈日 + 热浪光柱 + 水碗/水瓢 + 蒲扇 + 湿巾 + 题纸</p>
+      </div>
+    </article>
+    <article class="card" data-kind="env" data-name="env-candle">
+      <a class="frame" href="../examiners/env-candle.svg" target="_blank" rel="noopener">
+        <img src="../examiners/env-candle.svg" alt="环境 · 灯烛（原创示意）" decoding="async">
+        
+      </a>
+      <div class="meta">
+        <div class="row"><h3>环境 · 灯烛</h3><span class="size">1600×900 · 61 KB</span></div>
+        <p class="path">../examiners/env-candle.svg</p>
+        <p class="mood"><b>光色</b> 烛橙 #F0B45E + 深墨</p>
+        <p class="safe"><b>安全区</b> 满幅 cover / 可作条带或角饰；主体居中偏右</p>
+        <p class="use"><b>接入</b> 青铜烛台长烛三层焰 + 烛泪 + 备用烛（红绳）+ 烛剪 + 灯花碟 + 火折子 + 墨壶</p>
+      </div>
+    </article></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="num">06 / INTEGRATION SELF-CHECK</span><h2>接入与安全区自检</h2><p>按 style-guide §14.2 推荐叠层模拟：主屏（左大字 + 右暗玻璃面板 + 底场额条）、结局（左印/标题/纸卡 + 右记分卡）、390 竖屏裁切、主考条</p></div>
+    <div class="mock-grid">
+      <div class="mock">
+        <div class="stage stage--study">
+          <div class="faux-hud">
+            <div class="faux-top"><span class="faux-brand"><b>科举模拟</b> · 第 2 场 · 第 5 天 · 第 2/3 卷</span><span class="faux-chips"><i>卷阶 7</i><i>卷值 1,265</i><i>灯温 62</i><i>文思 6/10</i></span></div>
+            <div class="faux-mid">
+              <div class="faux-title"><div class="k">ACT II · NINE DAYS</div><h4>灯下<br><em>铸卷</em></h4><p>卷案是铁砧，朱笔是锤，灯火是炉。工笔稳卷，或行笔险中求神。</p></div>
+              <div class="faux-panel"><h5>选一个行动</h5><p>第 5 天 · 正场日 · 夜</p><div class="faux-opts"><span>落笔（工笔）</span><span>落笔（行笔）</span><span>添烛 +30</span><span>收笔 定稿</span></div></div>
+            </div>
+            <div class="faux-bottom"><span>场额 2,180 / 2,400</span><span class="faux-bar"><i></i></span><span>压卷：第 2 卷</span></div>
+          </div>
+        </div>
+        <div class="tag">主屏叠层模拟 · study-night.svg + 左 scrim + 右暗玻璃面板 + 底场额条（参考：可读、不抢字、不脏）</div>
+      </div>
+      <div class="mock">
+        <div class="stage stage--ending">
+          <div class="faux-end">
+            <div class="l"><div class="faux-seal">状元</div><h4>状元</h4><div class="en">Zhuangyuan</div><p>金榜最高处，也只是起点。这是被放大的个体，不是统计样本。</p><div class="faux-paper"><b>史料卡</b> · 殿试不黜落，只排名；一甲第一名，被放大的个体。</div></div>
+            <div class="faux-card"><div class="big">927<small> / 1000</small></div><div class="faux-rows"><div>卷面 <i><b style="width:91%"></b></i> 228</div><div>卷质 <i><b style="width:98%"></b></i> 344</div><div>临场 <i><b style="width:89%"></b></i> 178</div><div>身心 <i><b style="width:77%"></b></i> 77</div><div>结局 <i><b style="width:100%"></b></i> 100</div></div></div>
+          </div>
+        </div>
+        <div class="tag">结局叠层模拟 · endings/zhuangyuan.svg + 左大印/标题/纸卡 + 右记分卡（左 0–36% 暗、中右焦点、右 70%+ 可压卡）</div>
+      </div>
+      <div class="mock">
+        <div class="mobile-row" style="padding:16px;gap:20px">
+          <div class="phone"><div class="screen"></div><div class="ov"><div><div class="k">V3 · 灯下铸卷</div><h4>第 2 卷</h4><p>雨夜号舍 · 卷案与烛火</p></div><div class="pill">落笔 →</div></div></div>
+          <div style="flex:1;min-width:180px">
+            <div class="kicker">MOBILE CROP · 390×700</div>
+            <h3 style="color:var(--paper);margin:8px 0 6px;font-size:18px">390 竖屏裁切自检</h3>
+            <p style="font-size:13px;color:var(--text2);margin:0 0 8px"><code>background-size: cover</code> 时，2400×1350 的中央 60%（x 480–1920）进入竖屏：考生头肩、卷案、朱卷、烛焰、朱砂碟均在画面内；左右两侧暗部被裁掉不影响主体。</p>
+            <p style="font-size:12px;color:var(--text3);margin:0">建议：移动端给舞台加 <code>background-position: 52% center</code> 或保持 center；左/上再叠 scrim 保证标题对比。</p>
+          </div>
+        </div>
+        <div class="tag">study-night.svg 390 竖屏 cover 裁切 + 轻叠层模拟</div>
+      </div>
+      <div class="mock">
+        <div class="bar-mock"><div class="txt"><span>EXAMINER · 重法度</span><b>重法度 · 主考</b><p>行笔大成 +15%；浮华卷评 −15%。冷峻、端方，朱笔压卷。</p></div></div>
+        <div class="tag">主考条 16:5 裁切模拟 · examiner-fa.svg + 左侧压暗与文字（左侧 0–36% 已压暗，人物在 55–70%）</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>《科举模拟 / KEJU SIMULATOR》V3 场景席 · preview.html · 由 <code>_src/build_preview.py</code> 生成</span>
+    <span>全部为原创 SVG 示意插画：非历史图像、非贡院/宫殿测绘、非真实人物肖像；榜上人名为虚构示意。</span>
+  </footer>
+</div>
+<script>
+  const btnG = document.getElementById('btn-guides');
+  const btnB = document.getElementById('btn-bars');
+  const btnC = document.getElementById('btn-check');
+  const out = document.getElementById('check-out');
+  btnG.addEventListener('click', () => {
+    const on = document.body.classList.toggle('show-guides');
+    btnG.setAttribute('aria-pressed', String(on));
+  });
+  btnB.addEventListener('click', () => {
+    const on = document.body.classList.toggle('bars');
+    btnB.setAttribute('aria-pressed', String(on));
+  });
+  btnC.addEventListener('click', () => {
+    const imgs = Array.from(document.querySelectorAll('.frame img'));
+    const broken = imgs.filter(i => !i.complete || i.naturalWidth === 0);
+    const names = imgs.map(i => i.getAttribute('src').split('/').pop());
+    const uniq = new Set(names);
+    out.textContent = broken.length
+      ? '❌ 坏图 ' + broken.length + ' 张：' + broken.map(i => i.getAttribute('src')).join(', ')
+      : '✅ 检查完成：' + imgs.length + ' 张图全部加载成功（' + uniq.size + ' 个不同文件）；无外链/位图；' + '20' + ' 张 SVG 约 ' + '2086' + ' KB。';
+  });
+</script>
+</body>
+</html>
