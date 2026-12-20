@@ -3,250 +3,973 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<meta name="description" content="FTC 20106 / HDKWA · BIOBUZZ 2026–27：以真实机器人程序为教材的 FTC 深度学习课程、代码、工程记录、调参报告、技术研究与宣传创意。">
-<title>FTC 20106 · HDKWA · BIOBUZZ 2026–27</title>
+<meta name="color-scheme" content="light">
+<title>FTC 20106 · HDKWA — 把真实程序，写成一套教材</title>
+<meta name="description" content="FTC 20106 / HDKWA 的 BIOBUZZ 2026–27 开源工程档案：机器人程序、飞轮静态整定数据、PC 工具链、12 章系统课程，以及清楚的未验证清单。">
+<meta name="author" content="FTC 20106 / HDKWA">
+<meta name="theme-color" content="#F0E6D0">
+<link rel="canonical" href="https://fan18541181273-stack.github.io/ftc-20106/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="mask-icon" href="../favicon-mask.svg" color="#A63B2A">
+<link rel="preload" href="../assets/fonts/noto-serif-sc.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="../assets/fonts/newsreader.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="creative/media/robot-front-three-quarter.jpg" as="image">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FTC 20106 / HDKWA">
+<meta property="og:title" content="FTC 20106 / HDKWA — 把真实程序，写成一套教材">
+<meta property="og:description" content="一套以真实 FTC 机器人程序为教材的 12 章系统课程，以及它背后的代码、实验、PC 工具链和未验证清单。">
+<meta property="og:url" content="https://fan18541181273-stack.github.io/ftc-20106/">
+<meta property="og:image" content="https://fan18541181273-stack.github.io/ftc-20106/creative/media/robot-front-three-quarter.jpg">
+<meta property="og:image:alt" content="FTC 20106 / HDKWA 机器人前侧 3/4 视角">
+<meta property="og:image:width" content="1706">
+<meta property="og:image:height" content="1279">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FTC 20106 / HDKWA — 把真实程序，写成一套教材">
+<meta name="twitter:description" content="机器人程序、飞轮静态整定数据、PC 工具链、12 章系统课程与未验证清单。">
+<meta name="twitter:image" content="https://fan18541181273-stack.github.io/ftc-20106/creative/media/robot-front-three-quarter.jpg">
 <style>
-  :root {
-    --bg: #0b0f14;
-    --panel: #121a23;
-    --panel2: #161f2a;
-    --line: #243140;
-    --ink: #edf3f8;
-    --muted: #9eafc0;
-    --yellow: #f2c744;
-    --blue: #5b84ff;
-    --max: 1120px;
+  /* Type and colour system shared with the parent site. */
+  @font-face {
+    font-family: "Noto Serif SC";
+    src: url("../assets/fonts/noto-serif-sc.woff") format("woff");
+    font-weight: 200 900;
+    font-style: normal;
+    font-display: swap;
   }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  @font-face {
+    font-family: "Newsreader";
+    src: url("../assets/fonts/newsreader.woff") format("woff");
+    font-weight: 200 800;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "IBM Plex Mono";
+    src: url("../assets/fonts/ibm-plex-mono.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --paper: #F0E6D0;
+    --paper-2: #E7DAC0;
+    --paper-deep: #D9C5A2;
+    --cream: #F8F2E3;
+    --cream-2: #FBF7EC;
+    --ink: #1A1713;
+    --ink-soft: #3D3429;
+    --muted: #6C5E4C;
+    --red: #A63B2A;
+    --red-deep: #7E2A20;
+    --red-bright: #B8452F;
+    --gold: #B98A42;
+    --gold-light: #D8B26B;
+    --gold-pale: #EBD3A6;
+    --brick: #4C5B57;
+    --brick-deep: #36443F;
+    --rule: rgba(26, 23, 19, .16);
+    --rule-strong: rgba(26, 23, 19, .32);
+    --rule-light: rgba(248, 242, 227, .22);
+    --serif-zh: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    --serif-en: "Newsreader", "Iowan Old Style", Georgia, "Noto Serif SC", "Songti SC", serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --focus: #1F5C8B;
+    --header-h: 70px;
+    --gutter: clamp(20px, 4.4vw, 64px);
+    --max: 1240px;
+    --ease: cubic-bezier(.22, .61, .36, 1);
+    --shadow-plate: 0 24px 58px -26px rgba(64, 38, 18, .36), 0 2px 0 rgba(255, 255, 255, .55) inset;
+    --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 24px);
+  }
   body {
     margin: 0;
     color: var(--ink);
-    background:
-      radial-gradient(900px 520px at 82% 4%, rgba(91,132,255,.14), transparent 65%),
-      radial-gradient(700px 480px at 8% 26%, rgba(242,199,68,.08), transparent 60%),
-      var(--bg);
-    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-    line-height: 1.72;
+    background: var(--paper);
+    font-family: var(--serif-zh);
+    font-size: 17px;
+    line-height: 1.85;
+    font-synthesis-weight: none;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
   }
-  a { color: inherit; }
-  .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
-  .topbar {
-    display: flex; justify-content: space-between; align-items: center; gap: 18px;
-    padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,.08);
-    font-size: 13px; letter-spacing: .08em;
+  ::selection { background: rgba(166, 59, 42, .22); color: var(--ink); }
+  img, svg { display: block; max-width: 100%; }
+  img { height: auto; }
+  a { color: var(--red-deep); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+  a:hover { color: var(--ink); }
+  p { margin: 0 0 1em; }
+  h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.28; text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  :focus:not(:focus-visible) { outline: none; }
+  [hidden] { display: none !important; }
+
+  .wrap { width: min(var(--max), 100%); margin-inline: auto; padding-inline: var(--gutter); }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
   }
-  .brand { color: var(--yellow); font-weight: 700; letter-spacing: .14em; text-decoration: none; }
-  .topbar nav { display: flex; gap: 18px; flex-wrap: wrap; }
-  .topbar nav a { color: var(--muted); text-decoration: none; }
-  .topbar nav a:hover { color: var(--ink); }
-  .hero {
-    display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(280px, .84fr);
-    gap: 46px; align-items: center; padding: 64px 0 48px;
+  .skip-link {
+    position: fixed; top: 10px; left: 10px; z-index: 300;
+    transform: translateY(-160%);
+    background: var(--ink); color: var(--cream);
+    padding: 12px 18px; font-family: var(--sans); font-size: 14px;
+    text-decoration: none; border: 2px solid var(--cream);
   }
-  .kicker { margin: 0 0 14px; color: var(--yellow); font-size: 13px; letter-spacing: .14em; font-weight: 700; }
-  h1 {
-    margin: 0; font-size: clamp(48px, 8vw, 92px); line-height: .98;
-    letter-spacing: -.045em; font-weight: 800;
+  .skip-link:focus { transform: none; color: var(--cream); }
+  .arrow { display: inline-block; font-family: var(--mono); line-height: 1; transition: transform .2s var(--ease); }
+  .btn:hover .arrow { transform: translateX(4px); }
+  .nb { white-space: nowrap; }
+
+  /* Masthead */
+  .site-header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(240, 230, 208, .94);
+    border-bottom: 1px solid var(--rule);
+    -webkit-backdrop-filter: blur(12px) saturate(1.08);
+    backdrop-filter: blur(12px) saturate(1.08);
   }
-  h1 span { display: block; color: var(--yellow); font-size: .43em; letter-spacing: .02em; margin-top: 16px; line-height: 1.25; }
-  .lead { max-width: 620px; margin: 24px 0 0; color: var(--muted); font-size: 17px; }
-  .lead strong { color: var(--ink); font-weight: 600; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .site-header-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px; min-height: var(--header-h);
+  }
+  .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; flex: none; }
+  .brand-mark {
+    width: 18px; height: 18px; flex: none; position: relative;
+    border: 1px solid var(--ink);
+  }
+  .brand-mark::after {
+    content: ""; position: absolute; inset: 4px; background: var(--red);
+  }
+  .brand-text { display: grid; gap: 2px; }
+  .brand-name { font-family: var(--mono); font-size: 12px; letter-spacing: .09em; line-height: 1.2; }
+  .brand-sub { font-family: var(--mono); font-size: 8px; letter-spacing: .15em; color: var(--muted); line-height: 1.25; }
+  .site-nav { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 6px 22px; font-family: var(--sans); font-size: 13px; letter-spacing: .04em; }
+  .site-nav a { color: var(--ink-soft); text-decoration: none; padding: 5px 0; border-bottom: 1px solid transparent; transition: color .2s var(--ease), border-color .2s var(--ease); }
+  .site-nav a:hover, .site-nav a.is-current { color: var(--red-deep); border-color: currentColor; }
+  .site-nav .nav-github { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; color: var(--red-deep); }
+  .read-progress { position: absolute; left: 0; bottom: -1px; width: 100%; height: 2px; pointer-events: none; }
+  .read-progress span { display: block; width: 0; height: 100%; background: var(--red); transition: width .12s linear; }
+
+  /* Shared section furniture */
+  .section { padding: clamp(68px, 9vw, 124px) 0; }
+  .band { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .section-label {
+    display: flex; align-items: center; gap: 13px;
+    margin: 0 0 28px; color: var(--red-deep);
+    font-family: var(--mono); font-size: 10.5px; font-weight: 400;
+    letter-spacing: .16em; line-height: 1.4; text-transform: uppercase;
+  }
+  .section-label::before { content: ""; width: 30px; height: 1px; background: currentColor; flex: none; }
+  .section-label .num { color: var(--ink); }
+  .section-label--light { color: var(--gold-light); }
+  .section-label--light .num { color: var(--gold-light); }
+  .section h2 { font-size: clamp(34px, 4.4vw, 56px); letter-spacing: .015em; line-height: 1.28; }
+  .section-intro { max-width: 49em; color: var(--ink-soft); font-size: clamp(16.5px, 1.5vw, 18.5px); line-height: 1.85; }
+  .small { font-family: var(--sans); font-size: 12.5px; line-height: 1.75; color: var(--muted); }
+  .meta { font-family: var(--mono); font-size: 10.5px; letter-spacing: .07em; color: var(--muted); line-height: 1.65; }
+  .inline-list { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  .inline-list > * + *::before { content: "·"; margin-right: 14px; color: var(--red); }
+
+  /* Buttons */
   .btn {
-    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px;
-    border: 1px solid var(--line); border-radius: 999px; text-decoration: none;
-    font-size: 14px; font-weight: 600;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 48px; padding: 12px 22px;
+    border: 1px solid var(--ink); border-radius: 0;
+    color: var(--ink); background: transparent;
+    font-family: var(--serif-zh); font-size: 15px; font-weight: 600;
+    letter-spacing: .1em; line-height: 1.2; text-decoration: none;
+    cursor: pointer;
+    transition: background .22s var(--ease), color .22s var(--ease), border-color .22s var(--ease);
   }
-  .btn:hover { border-color: rgba(255,255,255,.35); }
-  .btn.primary { background: var(--yellow); color: #10151b; border-color: var(--yellow); }
-  .btn.primary:hover { filter: brightness(1.06); }
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 0; }
-  .tag { padding: 5px 10px; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); font-size: 12px; }
-  .photo-card {
-    border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--panel);
-    box-shadow: 0 24px 70px rgba(0,0,0,.34); transform: rotate(1.1deg);
+  .btn--primary { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  .btn--primary:hover { background: var(--red-deep); border-color: var(--red-deep); color: var(--cream); }
+  .btn--ghost:hover { background: var(--ink); color: var(--cream); }
+
+  /* Hero */
+  .hero {
+    display: grid; grid-template-columns: minmax(0, 1.33fr) minmax(290px, .67fr);
+    gap: clamp(34px, 5vw, 78px); align-items: start;
+    padding-top: clamp(58px, 8.6vw, 112px); padding-bottom: clamp(54px, 7.5vw, 98px);
   }
-  .photo-card img { display: block; width: 100%; height: auto; }
-  .photo-card figcaption { padding: 12px 16px; color: var(--muted); font-size: 12px; }
-  .strip {
-    border-top: 1px solid rgba(255,255,255,.08); border-bottom: 1px solid rgba(255,255,255,.08);
-    display: grid; grid-template-columns: repeat(4, 1fr);
+  .kicker {
+    display: flex; align-items: center; gap: 12px;
+    margin: 0 0 20px; color: var(--red-deep);
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .13em;
+    line-height: 1.5; text-transform: uppercase;
   }
-  .strip div { padding: 20px 18px; border-right: 1px solid rgba(255,255,255,.08); }
-  .strip div:last-child { border-right: 0; }
-  .strip b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 3px; }
-  .strip span { color: var(--muted); font-size: 12px; }
-  section { padding: 58px 0 12px; }
-  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
-  .section-head h2 { margin: 0; font-size: 28px; letter-spacing: -.02em; }
-  .section-head p { margin: 0; color: var(--muted); font-size: 13px; }
-  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  .card {
-    display: flex; flex-direction: column; min-height: 180px; padding: 20px;
-    background: linear-gradient(160deg, var(--panel2), var(--panel));
-    border: 1px solid var(--line); border-radius: 14px; text-decoration: none;
-    transition: transform .16s ease, border-color .16s ease;
+  .kicker-rule { width: 34px; height: 1px; background: currentColor; flex: none; }
+  .hero h1 {
+    margin: 0 0 26px;
+    font-size: clamp(48px, 6.6vw, 88px);
+    line-height: 1.1; letter-spacing: .015em;
+    font-weight: 700;
   }
-  .card:hover { transform: translateY(-3px); border-color: rgba(242,199,68,.55); }
-  .card .label { color: var(--yellow); font-size: 11px; letter-spacing: .12em; font-weight: 700; }
-  .card h3 { margin: 12px 0 8px; font-size: 19px; line-height: 1.3; }
-  .card p { margin: 0; color: var(--muted); font-size: 13px; }
-  .card .more { margin-top: auto; padding-top: 16px; color: var(--ink); font-size: 12px; font-weight: 600; }
-  .note {
-    margin-top: 22px; padding: 18px 20px; border-left: 3px solid var(--blue);
-    background: rgba(91,132,255,.07); color: var(--muted); font-size: 13px; border-radius: 0 10px 10px 0;
+  .hero h1 .accent { color: var(--red-deep); }
+  .lead {
+    max-width: 36em; margin: 0 0 24px;
+    color: var(--ink-soft); font-size: clamp(17px, 1.55vw, 20px); line-height: 1.78;
   }
-  .note strong { color: var(--ink); }
-  .license { margin: 40px 0 0; padding: 20px 0 0; border-top: 1px solid rgba(255,255,255,.08); color: var(--muted); font-size: 12.5px; }
-  .license a { color: var(--ink); }
-  footer { padding: 44px 0 52px; color: #728394; font-size: 12px; }
-  @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; gap: 30px; padding-top: 42px; }
-    .photo-card { transform: none; max-width: 560px; }
-    .strip { grid-template-columns: repeat(2, 1fr); }
-    .strip div:nth-child(2) { border-right: 0; }
-    .strip div:nth-child(-n+2) { border-bottom: 1px solid rgba(255,255,255,.08); }
-    .cards { grid-template-columns: 1fr 1fr; }
+  .lead strong { color: var(--ink); font-weight: 700; }
+  .hero-status {
+    max-width: 40em; margin: 0 0 26px; padding: 0 0 0 13px;
+    border-left: 2px solid var(--red);
+    color: var(--muted); font-family: var(--sans); font-size: 12.5px; line-height: 1.8;
   }
-  @media (max-width: 560px) {
-    .wrap { width: min(100% - 32px, var(--max)); }
-    .topbar { align-items: flex-start; flex-direction: column; }
-    .cards { grid-template-columns: 1fr; }
-    .strip { grid-template-columns: 1fr 1fr; }
-    h1 { font-size: clamp(44px, 15vw, 68px); }
+  .hero-status strong { color: var(--ink-soft); font-weight: 600; }
+  .hero-status .stat { display: inline-block; white-space: nowrap; }
+  .hero-status strong + .stat::before, .hero-status .stat + .stat::before { content: "·"; margin: 0 .55em; color: var(--red); }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 11px; }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 5px 17px; margin: 24px 0 0;
+    color: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: .055em; line-height: 1.7;
+  }
+  .hero-meta span + span::before { content: "·"; margin-right: 17px; color: var(--red); }
+  .hero-figure { margin: clamp(10px, 2vw, 28px) 0 0; }
+  .photo-plate { padding: 10px; background: var(--cream); border: 1px solid var(--rule-strong); box-shadow: var(--shadow-plate); }
+  .photo-plate img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .hero-figure figcaption, .course-figure figcaption {
+    display: flex; gap: 10px; margin: 13px 0 0; color: var(--muted);
+    font-family: var(--sans); font-size: 12px; line-height: 1.65;
+  }
+  .fig { flex: none; color: var(--red-deep); font-family: var(--mono); font-size: 10px; letter-spacing: .06em; padding-top: 2px; }
+
+  /* Overview / boundaries */
+  .overview { background: var(--cream); background-image: repeating-linear-gradient(90deg, transparent 0 67px, rgba(166, 59, 42, .075) 67px 68px); }
+  .overview-grid { display: grid; grid-template-columns: minmax(0, 1.07fr) minmax(0, .93fr); gap: clamp(34px, 5vw, 80px); align-items: start; }
+  .overview-copy h2 { margin-bottom: 22px; }
+  .overview-copy p { max-width: 35em; color: var(--ink-soft); }
+  .overview-copy p:last-of-type { margin-bottom: 24px; }
+  .audience {
+    max-width: 37em; margin: 0; padding-top: 17px; border-top: 1px solid var(--rule);
+    color: var(--muted); font-family: var(--sans); font-size: 12.5px; line-height: 1.8;
+  }
+  .audience strong { color: var(--ink-soft); font-weight: 600; }
+  .ledger {
+    margin: 0; padding: 21px 22px 19px; background: var(--cream-2);
+    border: 1px solid var(--rule); border-top: 3px solid var(--ink);
+  }
+  .ledger-head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 8px; padding-bottom: 13px; border-bottom: 1px solid var(--rule); }
+  .ledger-title { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; color: var(--red-deep); text-transform: uppercase; }
+  .ledger-date { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; color: var(--muted); white-space: nowrap; }
+  .ledger-row { display: grid; grid-template-columns: 103px minmax(0, 1fr); gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--rule); }
+  .ledger-row p { margin: 0; color: var(--ink-soft); font-size: 14.5px; line-height: 1.7; }
+  .ledger-row strong { font-weight: 700; color: var(--ink); }
+  .status-tag { display: inline-flex; align-items: center; gap: 7px; align-self: start; margin-top: 2px; padding: 3px 7px; border: 1px solid var(--rule-strong); color: var(--ink-soft); font-family: var(--mono); font-size: 9px; letter-spacing: .04em; line-height: 1.45; white-space: nowrap; }
+  .status-tag::before { content: ""; width: 6px; height: 6px; flex: none; background: var(--gold); }
+  .status-tag--measured::before { background: var(--brick); }
+  .status-tag--unverified::before { background: var(--red); }
+  .ledger-foot { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 16px 0 0; font-family: var(--sans); font-size: 12px; line-height: 1.6; }
+
+  /* Evidence, on an ink band */
+  .evidence {
+    color: var(--cream); background: var(--ink);
+    background-image: repeating-linear-gradient(90deg, transparent 0 67px, rgba(248, 242, 227, .055) 67px 68px);
+  }
+  .evidence h2 { color: var(--cream); }
+  .evidence .accent { color: var(--gold-light); }
+  .evidence a { color: var(--gold-light); }
+  .evidence a:hover { color: var(--cream); }
+  .evidence-intro { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(28px, 4vw, 70px); align-items: end; margin-bottom: 34px; }
+  .evidence-intro p { margin: 0; color: #D7CBB6; font-size: clamp(16.5px, 1.45vw, 18px); line-height: 1.85; }
+  .evidence-grid { display: grid; grid-template-columns: minmax(0, 1.48fr) minmax(250px, .52fr); gap: clamp(28px, 4vw, 58px); align-items: start; }
+  .chart-card { margin: 0; padding: 21px 21px 17px; border: 1px solid var(--rule-light); background: rgba(248, 242, 227, .035); }
+  .chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px 24px; margin-bottom: 8px; }
+  .figure-title { margin: 0 0 2px; color: var(--cream); font-size: 21px; font-weight: 600; line-height: 1.4; }
+  .figure-sub { margin: 0; color: #CBBEA8; font-family: var(--sans); font-size: 12px; line-height: 1.6; }
+  .legend { display: flex; flex-wrap: wrap; gap: 7px 15px; color: #D7CBB6; font-family: var(--sans); font-size: 11.5px; line-height: 1.55; }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+  .legend i { width: 10px; height: 10px; display: inline-block; }
+  .legend-before { background: #B98A42; }
+  .legend-after { background: #F8F2E3; }
+  .error-chart { width: 100%; height: auto; margin: 8px 0 5px; overflow: visible; }
+  .error-chart--mobile { display: none; }
+  .chart-data { margin: 6px 0 5px; border-top: 1px solid var(--rule-light); padding-top: 10px; }
+  .chart-data summary { display: inline-flex; align-items: center; gap: 8px; color: var(--gold-light); font-family: var(--sans); font-size: 11.5px; line-height: 1.6; cursor: pointer; list-style: none; }
+  .chart-data summary::-webkit-details-marker { display: none; }
+  .chart-data summary::before { content: "+"; display: inline-block; width: 11px; color: var(--gold-light); font-family: var(--mono); }
+  .chart-data[open] summary::before { content: "−"; }
+  .chart-data summary:focus-visible { outline-color: var(--gold-light); }
+  .data-scroll { overflow-x: auto; margin: 10px 0 0; }
+  .chart-data table { width: 100%; min-width: 420px; border-collapse: collapse; color: #D7CBB6; font-family: var(--sans); font-size: 11.5px; line-height: 1.55; }
+  .chart-data caption { caption-side: bottom; padding-top: 8px; text-align: left; color: #BAAA92; font-size: 10.5px; }
+  .chart-data th, .chart-data td { padding: 6px 8px; border-bottom: 1px solid rgba(248, 242, 227, .13); text-align: right; }
+  .chart-data th:first-child, .chart-data td:first-child { text-align: left; }
+  .chart-data th { color: var(--gold-light); font-weight: 400; letter-spacing: .02em; }
+  .chart-data figcaption, .chart-card figcaption { display: block; margin: 8px 0 0; padding-top: 12px; border-top: 1px solid var(--rule-light); color: #CBBEA8; font-family: var(--sans); font-size: 11.5px; line-height: 1.75; }
+  .chart-card figcaption a { color: var(--gold-pale); }
+  .evidence-aside { display: grid; gap: 26px; }
+  .big-stat { padding-bottom: 19px; border-bottom: 1px solid var(--rule-light); }
+  .big-stat .label { display: block; margin-bottom: 2px; color: var(--gold-light); font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; line-height: 1.6; text-transform: uppercase; }
+  .big-stat .value { display: flex; align-items: baseline; gap: 8px; color: var(--cream); font-family: var(--serif-en); font-size: clamp(55px, 6vw, 82px); line-height: .95; letter-spacing: -.03em; }
+  .big-stat .value small { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--gold-light); }
+  .big-stat p { margin: 10px 0 0; color: #D7CBB6; font-family: var(--sans); font-size: 12px; line-height: 1.65; }
+  .formula { padding: 17px 0; border-top: 1px solid var(--rule-light); border-bottom: 1px solid var(--rule-light); }
+  .formula-label { display: block; margin-bottom: 9px; color: var(--gold-light); font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; }
+  .formula code { display: block; color: var(--cream); font-family: var(--mono); font-size: 11.5px; line-height: 1.75; white-space: normal; overflow-wrap: anywhere; }
+  .formula code + code { margin-top: 4px; }
+  .formula sub { font-size: .75em; vertical-align: -0.2em; }
+  .facts { margin: 0; padding: 0; list-style: none; color: #D7CBB6; font-family: var(--sans); font-size: 12.5px; line-height: 1.7; }
+  .facts li { padding: 7px 0; border-bottom: 1px solid rgba(248, 242, 227, .12); }
+  .facts li:last-child { border-bottom: 0; }
+  .source-links { display: flex; flex-wrap: wrap; gap: 7px 18px; margin: 0; font-family: var(--sans); font-size: 12px; line-height: 1.65; }
+  .evidence-note { display: grid; grid-template-columns: 158px minmax(0, 1fr); gap: 20px 30px; align-items: start; margin-top: 31px; padding-top: 21px; border-top: 1px solid var(--rule-light); }
+  .evidence-note .note-label { color: var(--gold-light); font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+  .evidence-note p { margin: 0; color: #D7CBB6; font-size: 14.5px; line-height: 1.75; }
+  .evidence-note .source-links { margin-top: 10px; }
+
+  /* Curriculum */
+  .curriculum-head { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(28px, 5vw, 80px); align-items: end; margin-bottom: 36px; }
+  .curriculum-head h2 { font-size: clamp(36px, 4.6vw, 60px); }
+  .curriculum-head p { margin: 0; color: var(--ink-soft); }
+  .curriculum-grid { display: grid; grid-template-columns: minmax(0, 1.48fr) minmax(220px, .52fr); gap: clamp(30px, 5vw, 70px); align-items: start; }
+  .arcs { margin: 0; padding: 0; list-style: none; counter-reset: arcs; }
+  .arc { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 21px; padding: 19px 0; border-top: 1px solid var(--rule); }
+  .arc:last-child { border-bottom: 1px solid var(--rule); }
+  .arc-num { color: var(--red-deep); font-family: var(--mono); font-size: 11px; letter-spacing: .06em; line-height: 1.65; }
+  .arc h3 { margin: 0 0 5px; font-size: 22px; line-height: 1.45; }
+  .arc p { margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.75; }
+  .course-figure { margin: 0; }
+  .course-figure .photo-plate { box-shadow: var(--shadow-plate); }
+  .course-figure .photo-plate img { aspect-ratio: 4 / 3; }
+  .course-summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); margin-top: 40px; padding-top: 27px; border-top: 1px solid var(--rule); }
+  .course-summary h3 { margin: 0 0 12px; font-family: var(--mono); font-size: 10px; font-weight: 400; letter-spacing: .12em; color: var(--red-deep); text-transform: uppercase; }
+  .course-summary ul { margin: 0; padding: 0; list-style: none; }
+  .course-summary li { position: relative; padding: 0 0 7px 16px; color: var(--ink-soft); font-size: 15px; line-height: 1.75; }
+  .course-summary li::before { content: ""; position: absolute; left: 0; top: .76em; width: 6px; height: 6px; background: var(--red); }
+  .course-facts { display: grid; grid-template-columns: 1fr; gap: 0; margin: 0; }
+  .course-facts > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+  .course-facts > div:first-child { border-top: 1px solid var(--rule); }
+  .course-facts dt { color: var(--muted); font-family: var(--sans); font-size: 12px; line-height: 1.8; }
+  .course-facts dd { margin: 0; color: var(--ink-soft); font-size: 14px; line-height: 1.8; }
+  .section-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 34px; }
+
+  /* Routes */
+  .routes { background: var(--cream); }
+  .routes h2 { margin-bottom: 30px; }
+  .routes-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 80px); }
+  .route-head { margin: 0 0 8px; padding-bottom: 10px; border-bottom: 1px solid var(--rule-strong); color: var(--red-deep); font-family: var(--mono); font-size: 10px; font-weight: 400; letter-spacing: .13em; text-transform: uppercase; }
+  .route-list { margin: 0; padding: 0; list-style: none; }
+  .route-list li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 17px; padding: 17px 0; border-bottom: 1px solid var(--rule); }
+  .route-key { color: var(--ink); font-family: var(--mono); font-size: 11px; letter-spacing: .02em; line-height: 1.7; }
+  .route-body { margin: 0; }
+  .route-body a { font-weight: 600; }
+  .route-body p { margin: 3px 0 0; color: var(--muted); font-family: var(--sans); font-size: 12.5px; line-height: 1.65; }
+  .source-rule { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 15px; align-items: start; margin: 30px 0 0; padding: 16px 0 0; border-top: 1px solid var(--rule); color: var(--muted); font-family: var(--sans); font-size: 12.5px; line-height: 1.75; }
+  .source-rule strong { color: var(--red-deep); font-family: var(--mono); font-size: 10px; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; }
+
+  /* Further reading and index */
+  .further h2 { margin-bottom: 20px; }
+  .further-intro { max-width: 44em; margin: 0 0 30px; color: var(--ink-soft); }
+  .research-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(22px, 4vw, 58px); margin-bottom: clamp(52px, 7vw, 90px); }
+  .research-note { padding-top: 15px; border-top: 1px solid var(--rule-strong); }
+  .research-note .label { display: block; margin-bottom: 10px; color: var(--red-deep); font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; line-height: 1.6; text-transform: uppercase; }
+  .research-note p { margin: 0 0 13px; color: var(--ink-soft); font-size: 14.5px; line-height: 1.78; }
+  .research-note a { font-family: var(--sans); font-size: 12px; }
+  .materials { padding-top: 30px; border-top: 1px solid var(--rule-strong); }
+  .materials h3 { margin: 0 0 22px; font-size: 28px; line-height: 1.35; }
+  .material-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 4vw, 52px); }
+  .material-heading { margin: 0 0 9px; padding-bottom: 10px; border-bottom: 1px solid var(--rule-strong); color: var(--red-deep); font-family: var(--mono); font-size: 10px; font-weight: 400; letter-spacing: .11em; text-transform: uppercase; }
+  .material-list { margin: 0; padding: 0; list-style: none; }
+  .material-list li { padding: 9px 0; border-bottom: 1px solid var(--rule); }
+  .material-list a { display: block; font-size: 14px; font-weight: 600; line-height: 1.65; }
+  .material-list span { display: block; margin-top: 2px; color: var(--muted); font-family: var(--sans); font-size: 11.5px; line-height: 1.55; }
+  .license-line { margin: 30px 0 0; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--muted); font-family: var(--sans); font-size: 11.5px; line-height: 1.75; }
+
+  /* Footer */
+  .site-footer { color: var(--cream); background: var(--ink); background-image: repeating-linear-gradient(90deg, transparent 0 67px, rgba(248, 242, 227, .055) 67px 68px); }
+  .footer-grid { display: grid; grid-template-columns: 1.2fr .9fr .7fr; gap: clamp(26px, 5vw, 76px); padding-top: clamp(42px, 6vw, 76px); padding-bottom: 36px; }
+  .footer-label { margin: 0 0 10px; color: var(--gold-light); font-family: var(--mono); font-size: 9.5px; letter-spacing: .12em; line-height: 1.6; text-transform: uppercase; }
+  .footer-brand { margin: 0 0 8px; font-size: clamp(35px, 4vw, 54px); font-weight: 600; line-height: 1.1; color: var(--cream); }
+  .footer-grid p:not(.footer-brand):not(.footer-label) { margin: 0 0 .55em; color: #D7CBB6; font-size: 13px; line-height: 1.75; }
+  .footer-grid a { color: var(--gold-pale); }
+  .footer-grid a:hover { color: var(--cream); }
+  .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 28px; padding-top: 18px; padding-bottom: 26px; border-top: 1px solid var(--rule-light); color: #BAAA92; font-family: var(--sans); font-size: 11px; line-height: 1.65; }
+  .footer-bottom p { margin: 0; }
+  .footer-bottom a { color: var(--gold-light); }
+
+  /* Motion */
+  .reveal.will-reveal { opacity: 0; transform: translateY(13px); }
+  .reveal.will-reveal.is-visible { opacity: 1; transform: none; transition: opacity .7s var(--ease), transform .7s var(--ease); }
+
+  @media (max-width: 1000px) {
+    .hero { grid-template-columns: 1fr; gap: 34px; }
+    .hero-figure { max-width: 720px; margin-top: 0; }
+    .hero h1 { max-width: 13em; }
+    .overview-grid, .evidence-intro, .evidence-grid, .curriculum-head, .curriculum-grid, .routes-grid { grid-template-columns: 1fr; }
+    .curriculum-head { align-items: start; }
+    .course-figure { max-width: 680px; }
+    .evidence-intro { gap: 16px; }
+    .evidence-note { grid-template-columns: 1fr; gap: 10px; }
+    .research-grid, .material-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .course-summary { grid-template-columns: 1fr; gap: 26px; }
+    .course-facts { max-width: 620px; }
+    .site-header { position: static; }
+    .read-progress { display: none; }
+  }
+  @media (max-width: 820px) {
+    .error-chart--desktop { display: none; }
+    .error-chart--mobile { display: block; }
+  }
+  @media (max-width: 720px) {
+    body { font-size: 16.5px; line-height: 1.8; }
+    .site-header-inner { align-items: flex-start; flex-direction: column; gap: 9px; padding-top: 15px; padding-bottom: 12px; }
+    .site-nav { justify-content: flex-start; gap: 5px 17px; width: 100%; font-size: 12px; }
+    .brand-sub { font-size: 7.5px; }
+    .hero { padding-top: 46px; padding-bottom: 52px; }
+    .hero h1 { font-size: clamp(41px, 12.4vw, 66px); line-height: 1.12; }
+    .lead { font-size: 16.5px; }
+    .ledger { padding: 18px 16px 16px; }
+    .ledger-row { grid-template-columns: 1fr; gap: 6px; }
+    .chart-card { padding: 15px 12px 14px; }
+    .error-chart { margin-top: 2px; }
+    .curve-title { font-size: 18px; }
+    .evidence-aside { gap: 21px; }
+    .evidence-note { margin-top: 24px; }
+    .arcs { margin-bottom: 8px; }
+    .arc { grid-template-columns: 75px minmax(0, 1fr); gap: 12px; }
+    .arc h3 { font-size: 20px; }
+    .curriculum-head h2, .further h2, .routes h2, .section h2 { font-size: clamp(31px, 8vw, 45px); }
+    .route-list li { grid-template-columns: 78px minmax(0, 1fr); gap: 12px; }
+    .research-grid, .material-grid { grid-template-columns: 1fr; gap: 26px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 25px; padding-top: 43px; }
+    .source-rule { grid-template-columns: 1fr; gap: 6px; }
+    .hero-meta span + span::before { margin-right: 10px; }
+    .hero-meta { gap: 5px 10px; }
+    .hero-meta span + span { margin-left: 0; }
+    .btn { font-size: 14px; padding-inline: 18px; }
+  }
+  @media (max-width: 420px) {
+    .site-nav { gap: 5px 13px; }
+    .site-nav .nav-github { font-size: 9.5px; }
+    .hero h1 { font-size: clamp(37px, 12.2vw, 52px); }
+    .photo-plate { padding: 7px; }
+    .big-stat .value { font-size: 58px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: .001ms !important; animation-duration: .001ms !important; }
+    .reveal.will-reveal { opacity: 1; transform: none; }
+  }
+  @media print {
+    :root { --paper: #fff; --cream: #fff; --ink: #000; --ink-soft: #222; --muted: #444; }
+    .site-header, .skip-link, .read-progress, .hero-actions, .section-actions, .site-footer .footer-bottom a { display: none; }
+    body { background: #fff; font-size: 11pt; }
+    .hero, .section, .overview { padding-top: 22px; padding-bottom: 22px; }
+    .evidence { background: #fff; color: #000; }
+    .evidence a { color: #000; }
   }
 </style>
 </head>
-<body>
-<div class="wrap">
-  <header class="topbar">
-    <a class="brand" href="./">20106 / HDKWA</a>
-    <nav aria-label="页面导航">
-      <a href="#read">阅读入口</a>
-      <a href="#status">当前状态</a>
-      <a href="#license">许可</a>
-      <a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/tree/main/ftc-20106" target="_blank" rel="noopener">GitHub ↗</a>
+<body id="top">
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap site-header-inner">
+    <a class="brand" href="#top" aria-label="FTC 20106 / HDKWA，返回页面顶部">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">
+        <span class="brand-name">20106 / HDKWA</span>
+        <span class="brand-sub">OPEN ENGINEERING ARCHIVE · BIOBUZZ 2026–27</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="页面导航">
+      <a href="#overview">概览</a>
+      <a href="#evidence">证据</a>
+      <a href="#curriculum">课程</a>
+      <a href="#routes">路径</a>
+      <a href="#further">延伸</a>
+      <a class="nav-github" href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/tree/main/ftc-20106" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
-  </header>
+  </div>
+  <div class="read-progress" aria-hidden="true"><span id="read-progress"></span></div>
+</header>
 
-  <main>
-    <section class="hero" style="padding-top:58px">
-      <div>
-        <p class="kicker">FIRST TECH CHALLENGE · BIOBUZZ 2026–27</p>
-        <h1>FTC 20106<span>HDKWA · 机器人代码与工程记录</span></h1>
-        <p class="lead">
-          这是 20106 在 BIOBUZZ 赛季的<strong>代码、实验、调参报告、技术研究与宣传创意</strong>。
-          我们把它变成了一套 <strong>从零基础到进阶的 12 章深度学习课程</strong>：不只看完成果，更拆开每一段代码、每一次失败和每一个没验证的假设。
-        </p>
-        <div class="actions">
-          <a class="btn primary" href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/LEARN.md" target="_blank" rel="noopener">从零开始学 ↗</a>
-          <a class="btn" href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/tree/main/ftc-20106" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
-          <a class="btn" href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/README.md" target="_blank" rel="noopener">阅读总览 ↗</a>
-          <a class="btn" href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/READING-GUIDE.md" target="_blank" rel="noopener">阅读指引 ↗</a>
-        </div>
-        <div class="tags" aria-label="技术关键词">
-          <span class="tag">12 章深度学习课程</span>
-          <span class="tag">FTC SDK 12.0.0</span>
-          <span class="tag">Pedro Pathing 3</span>
-          <span class="tag">kS/kV + 电压补偿</span>
-          <span class="tag">MIT + CC BY 4.0</span>
-        </div>
+<main id="main">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="kicker"><span class="kicker-rule" aria-hidden="true"></span>FTC 20106 · HDKWA · BIOBUZZ 2026–27</p>
+      <h1 id="hero-title">把真实程序，<br>写成一套<span class="accent">教材</span>。</h1>
+      <p class="lead">
+        FTC 20106 / HDKWA 将 BIOBUZZ 赛季的 <strong>代码、飞轮调参、PC 工具链与<span class="nb">失败记录</span></strong>公开，并拆成 12 章系统课程。从程序如何运行，到哪些结论还不能下，都按证据顺序展开。
+      </p>
+      <p class="hero-status"><strong>截至 2026-12-17</strong><span class="stat">飞轮静态整定</span><span class="stat">自动未上机</span><span class="stat">无视觉相机</span></p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/learn/01-FTC%E7%A8%8B%E5%BA%8F%E5%85%A8%E6%99%AF%E4%B8%8E%E8%BF%90%E8%A1%8C%E5%8E%9F%E7%90%86.md" target="_blank" rel="noopener">从第 1 章开始 <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="#overview">5 分钟读懂现状 <span class="arrow" aria-hidden="true">↓</span></a>
       </div>
-      <figure class="photo-card">
-        <img src="creative/media/robot-front-three-quarter.jpg" alt="FTC 20106 机器人前侧 3/4 视角：麦轮底盘、吸球轮、转塔与 20106 蓝牌">
-        <figcaption>20106 / HDKWA · BIOBUZZ 2026–27 · 机械与代码仍在迭代中</figcaption>
-      </figure>
-    </section>
-
-    <div class="strip" id="status" aria-label="项目速览">
-      <div><b>飞轮静态整定完成</b><span>生产 ShooterSubsystem 的 kS/kV 静态验证</span></div>
-      <div><b>自动路线尚未上机</b><span>稳2 / 蠕动 / 路径测试已编译并装车</span></div>
-      <div><b>没有视觉相机</b><span>视觉与移动自瞄只完成了研究</span></div>
-      <div><b>完整保留过程</b><span>状态看板、调参记录、失败与教训</span></div>
+      <p class="hero-meta">
+        <span>12 章 + 附录 A</span><span>4 周路线</span><span>大多数章节无需机器人</span><span>代码 MIT · 内容 CC BY 4.0</span>
+      </p>
     </div>
 
-    <section id="read">
-      <div class="section-head">
-        <h2>从这里读</h2>
-        <p>文档在 GitHub 上渲染；创意手册可直接在本站打开。</p>
+    <figure class="hero-figure">
+      <div class="photo-plate">
+        <img src="creative/media/robot-front-three-quarter.jpg" width="1706" height="1279" alt="FTC 20106 / HDKWA 的机器人前侧 3/4 视角：麦轮底盘、吸球轮、双飞轮与 20106 蓝牌。" fetchpriority="high" decoding="async">
       </div>
-      <div class="cards">
-        <a class="card" href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/LEARN.md" target="_blank" rel="noopener">
-          <span class="label">LEARN FROM ZERO</span>
-          <h3>从零到 20106 深度学习</h3>
-          <p>以真实程序为教材的 12 章课程：生命周期、架构、控制、自动、调试、视觉与练习。</p>
-          <span class="more">打开课程地图 ↗</span>
-        </a>
-        <a class="card" href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/README.md" target="_blank" rel="noopener">
-          <span class="label">START HERE</span>
-          <h3>项目总览</h3>
-          <p>当前状态、核心成果、仓库结构与构建方式。</p>
-          <span class="more">打开 README ↗</span>
-        </a>
-        <a class="card" href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/READING-GUIDE.md" target="_blank" rel="noopener">
-          <span class="label">READING GUIDE</span>
-          <h3>阅读指引</h3>
-          <p>只有 5 分钟、15 分钟或 1 小时时，各看什么。</p>
-          <span class="more">打开指引 ↗</span>
-        </a>
-        <a class="card" href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/FtcRobotController/reports/STATUS.md" target="_blank" rel="noopener">
-          <span class="label">STATUS</span>
-          <h3>当前状态看板</h3>
-          <p>硬件、程序、部署版本，以及明确标记的“未验证”。</p>
-          <span class="more">打开 STATUS ↗</span>
-        </a>
-        <a class="card" href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/docs/PID%E8%87%AA%E5%8A%A8%E6%95%B4%E5%AE%9A%E6%8A%A5%E5%91%8A.md" target="_blank" rel="noopener">
-          <span class="label">CONTROL</span>
-          <h3>PID 自动整定报告</h3>
-          <p>从静态模型辨识、kF 修正到 8 次喂球实验的完整过程与局限。</p>
-          <span class="more">打开报告 ↗</span>
-        </a>
-        <a class="card" href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/research/FTC-%E7%BC%96%E7%A8%8B%E7%A0%94%E7%A9%B6%E6%80%BB%E6%8A%A5%E5%91%8A.md" target="_blank" rel="noopener">
-          <span class="label">RESEARCH</span>
-          <h3>技术研究总报告</h3>
-          <p>规则、框架、自动、视觉、控制与工程流程，以及视觉/自瞄/机械专项。</p>
-          <span class="more">打开研究 ↗</span>
-        </a>
-        <a class="card" href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/learn/11-%E7%BB%83%E4%B9%A0%E6%B5%8B%E9%AA%8C%E4%B8%8E%E5%9B%9B%E5%91%A8%E8%B7%AF%E7%BA%BF.md" target="_blank" rel="noopener">
-          <span class="label">4-WEEK ROADMAP</span>
-          <h3>四周学习路线与练习</h3>
-          <p>每周读什么、做什么、怎么验收；附带答案要点的综合测验。</p>
-          <span class="more">打开学习路线 ↗</span>
-        </a>
-        <a class="card" href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/learn/10-%E5%B7%B2%E7%9F%A5%E4%B8%8D%E8%B6%B3%E9%A3%8E%E9%99%A9%E4%B8%8E%E4%B8%8B%E4%B8%80%E6%AD%A5.md" target="_blank" rel="noopener">
-          <span class="label">HONEST ENGINEERING</span>
-          <h3>已知不足、风险与下一步</h3>
-          <p>所有未验证项集中在一页；读懂“专业”与“吹嘘”的区别。</p>
-          <span class="more">打开风险清单 ↗</span>
-        </a>
-        <a class="card" href="creative/创意手册.html" target="_blank" rel="noopener">
-          <span class="label">CREATIVE</span>
-          <h3>APEX POLLINATOR 创意手册</h3>
-          <p>四条宣传片剪法、分镜与资源库；含可交互的创意页面。</p>
-          <span class="more">打开创意手册 ↗</span>
-        </a>
-      </div>
-      <div class="note">
-        <strong>状态说明：</strong>飞轮的 kS/kV 只完成了无球静态整定；自动、动态喂球、高电压与视觉仍待验证或尚未开始。
-        文档中每个“未验证”都尽量保留了原始实验条件；不要把代码写完当作已经跑通。
-      </div>
-    </section>
+      <figcaption><span class="fig">Fig. 01</span><span>20106 / HDKWA，BIOBUZZ 2026–27。机器人前侧 3/4 视角，现场照片（2026 年 12 月）。</span></figcaption>
+    </figure>
+  </section>
 
-    <div class="license" id="license">
-      <p><strong>许可：</strong>队伍代码与脚本为 <a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/LICENSE" target="_blank" rel="noopener">MIT</a>；
-      文档、研究与创意文本为 <a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/LICENSE-CONTENT" target="_blank" rel="noopener">CC BY 4.0</a>；
-      队伍照片、视频与衍生海报保留所有权利。官方 SDK 保留 BSD-3-Clause-Clear。
-      详见 <a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/docs/%E5%BC%80%E6%BA%90%E8%AF%B4%E6%98%8E.md" target="_blank" rel="noopener">开源说明</a> 与
-      <a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/NOTICE.md" target="_blank" rel="noopener">NOTICE</a>。</p>
+  <section class="section band overview" id="overview" aria-labelledby="overview-title">
+    <div class="wrap">
+      <p class="section-label"><span class="num">01</span><span>Boundaries</span></p>
+      <div class="overview-grid">
+        <div class="overview-copy reveal">
+          <h2 id="overview-title">先看边界。</h2>
+          <p>这不是一个只展示“完成”的页面。我们把程序、实验、课程和失败记录放在一起，并区分已经验证、只是研究、还没上机。</p>
+          <p>中心材料是一套 12 章系统课程：用本仓库的真实代码讲解生命周期、定位、机构、控制、自动与调试。多数技术章节从“先看结论”开始，再回到代码、常见误区和验收。</p>
+          <p class="audience"><strong>适合</strong> 零 FTC 基础的新队员 · 其他 FTC 队伍 · 教练/导师 · 技术访客。<br><strong>门槛</strong> 能读写基本 Java；不会可先补 2–3 小时。无机器人也能完成前 8 章的大部分阅读和离线练习。</p>
+        </div>
+
+        <aside class="ledger reveal" aria-label="截至 2026-12-17 的项目状态">
+          <div class="ledger-head">
+            <span class="ledger-title">Current state</span>
+            <span class="ledger-date">AS OF 2026-12-17</span>
+          </div>
+          <div class="ledger-row">
+            <span class="status-tag status-tag--measured">已测 · 静态</span>
+            <p><strong>飞轮速度环</strong>：无球、约 12.6 V、2800–4200 RPM，4 s 均值误差 −4.7～+5.8 RPM。动态喂球、高压、位置表尚未验证。</p>
+          </div>
+          <div class="ledger-row">
+            <span class="status-tag">已装 · 未跑</span>
+            <p><strong>三套自动路线</strong>：稳2、蠕动、路径测试已编译并装车；尚未启动、未上机，不计作成功。</p>
+          </div>
+          <div class="ledger-row">
+            <span class="status-tag status-tag--unverified">未开始</span>
+            <p><strong>视觉 / 移动自瞄</strong>：没有相机，也没有 Vision / AprilTag 代码；目前只有研究。</p>
+          </div>
+          <p class="ledger-foot">
+            <a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/FtcRobotController/reports/STATUS.md" target="_blank" rel="noopener">STATUS 看板 ↗</a>
+            <span>完整风险见 <a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/learn/10-%E5%B7%B2%E7%9F%A5%E4%B8%8D%E8%B6%B3%E9%A3%8E%E9%99%A9%E4%B8%8E%E4%B8%8B%E4%B8%80%E6%AD%A5.md" target="_blank" rel="noopener">第 10 章</a></span>
+          </p>
+        </aside>
+      </div>
     </div>
-  </main>
+  </section>
 
-  <footer>
-    <p>© 2026 FTC 20106 (HDKWA). 本项目不是 FIRST 官方项目；FIRST、FIRST Tech Challenge 与 BIOBUZZ 等名称归其各自所有者。</p>
-  </footer>
-</div>
+  <section class="section evidence" id="evidence" aria-labelledby="evidence-title">
+    <div class="wrap">
+      <p class="section-label section-label--light"><span class="num">02</span><span>Evidence</span></p>
+      <div class="evidence-intro">
+        <h2 id="evidence-title">把能证明的，<span class="accent">先证明。</span></h2>
+        <p>飞轮速度环是当前证据最完整的一处：参数来自模型，整定来自静态扫点，PC 自动扫点链路可复核，失败和无效数据也保留在日志里。</p>
+      </div>
+
+      <div class="evidence-grid">
+        <figure class="chart-card reveal">
+          <div class="chart-head">
+            <div>
+              <p class="figure-title">静态稳态误差</p>
+              <p class="figure-sub">|target − filtered| / RPM · 六个无球静态点</p>
+            </div>
+            <div class="legend" aria-hidden="true">
+              <span><i class="legend-before"></i>旧前馈（第一轮）</span>
+              <span><i class="legend-after"></i>生产 kS/kV（第三轮）</span>
+            </div>
+          </div>
+          <svg class="error-chart error-chart--desktop" viewBox="0 0 760 360" role="img" aria-labelledby="error-chart-title error-chart-desc" preserveAspectRatio="xMidYMid meet">
+            <title id="error-chart-title">稳态绝对误差对比</title>
+            <desc id="error-chart-desc">无球静态。旧前馈在 2800 至 4200 RPM 的绝对稳态误差分别为 17.83、18.8、18.29、24.13、10.47、10.82 RPM；生产 kS/kV 为 1.37、4.66、1.25、5.78、1.95、2.32 RPM。</desc>
+            <rect x="66" y="30" width="672" height="280" fill="none"/>
+            <line x1="66" y1="310.0" x2="738" y2="310.0" stroke="rgba(248,242,227,.14)" stroke-width="1"/>
+            <text x="54" y="314.0" text-anchor="end" fill="#CBBEA8" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">0</text>
+            <line x1="66" y1="256.2" x2="738" y2="256.2" stroke="rgba(248,242,227,.14)" stroke-width="1"/>
+            <text x="54" y="260.2" text-anchor="end" fill="#CBBEA8" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">5</text>
+            <line x1="66" y1="202.3" x2="738" y2="202.3" stroke="rgba(248,242,227,.14)" stroke-width="1"/>
+            <text x="54" y="206.3" text-anchor="end" fill="#CBBEA8" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">10</text>
+            <line x1="66" y1="148.5" x2="738" y2="148.5" stroke="rgba(248,242,227,.14)" stroke-width="1"/>
+            <text x="54" y="152.5" text-anchor="end" fill="#CBBEA8" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">15</text>
+            <line x1="66" y1="94.6" x2="738" y2="94.6" stroke="rgba(248,242,227,.14)" stroke-width="1"/>
+            <text x="54" y="98.6" text-anchor="end" fill="#CBBEA8" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">20</text>
+            <line x1="66" y1="40.8" x2="738" y2="40.8" stroke="rgba(248,242,227,.14)" stroke-width="1"/>
+            <text x="54" y="44.8" text-anchor="end" fill="#CBBEA8" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">25</text>
+            <line x1="66" y1="310" x2="738" y2="310" stroke="rgba(248,242,227,.45)" stroke-width="1"/>
+            <text x="66" y="16" fill="#D8B26B" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing=".08em">|ERROR| · RPM</text>
+            <rect x="96.0" y="118.0" width="20" height="192.0" fill="#B98A42"/>
+            <rect x="128.0" y="295.2" width="20" height="14.8" fill="#F8F2E3"/>
+            <text x="122.0" y="334" text-anchor="middle" fill="#D8B26B" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">2800</text>
+            <rect x="208.0" y="107.5" width="20" height="202.5" fill="#B98A42"/>
+            <rect x="240.0" y="259.8" width="20" height="50.2" fill="#F8F2E3"/>
+            <text x="234.0" y="334" text-anchor="middle" fill="#D8B26B" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">3100</text>
+            <rect x="320.0" y="113.0" width="20" height="197.0" fill="#B98A42"/>
+            <rect x="352.0" y="296.5" width="20" height="13.5" fill="#F8F2E3"/>
+            <text x="346.0" y="334" text-anchor="middle" fill="#D8B26B" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">3400</text>
+            <rect x="432.0" y="50.1" width="20" height="259.9" fill="#B98A42"/>
+            <rect x="464.0" y="247.8" width="20" height="62.2" fill="#F8F2E3"/>
+            <text x="458.0" y="334" text-anchor="middle" fill="#D8B26B" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">3700</text>
+            <rect x="544.0" y="197.2" width="20" height="112.8" fill="#B98A42"/>
+            <rect x="576.0" y="289.0" width="20" height="21.0" fill="#F8F2E3"/>
+            <text x="570.0" y="334" text-anchor="middle" fill="#D8B26B" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">4000</text>
+            <rect x="656.0" y="193.5" width="20" height="116.5" fill="#B98A42"/>
+            <rect x="688.0" y="285.0" width="20" height="25.0" fill="#F8F2E3"/>
+            <text x="682.0" y="334" text-anchor="middle" fill="#D8B26B" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">4200</text>
+            <text x="442.0" y="43.1" text-anchor="middle" fill="#EBD3A6" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">24.1</text>
+            <text x="474.0" y="240.8" text-anchor="middle" fill="#F8F2E3" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">5.8</text>
+            <text x="402.0" y="346" text-anchor="middle" fill="#CBBEA8" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing=".08em">TARGET · RPM</text>
+          </svg>
+          <svg class="error-chart error-chart--mobile" viewBox="0 0 360 300" role="img" aria-labelledby="error-chart-m-title error-chart-m-desc" preserveAspectRatio="xMidYMid meet">
+            <title id="error-chart-m-title">稳态绝对误差对比</title>
+            <desc id="error-chart-m-desc">无球静态。旧前馈和 kS/kV 控制的绝对误差对比：2800 RPM 为 17.83 对 1.37；3100 为 18.8 对 4.66；3400 为 18.29 对 1.25；3700 为 24.13 对 5.78；4000 为 10.47 对 1.95；4200 为 10.82 对 2.32。</desc>
+            <line x1="46" y1="240.0" x2="350" y2="240.0" stroke="rgba(248,242,227,.14)" stroke-width="1"/>
+            <text x="38" y="243.5" text-anchor="end" fill="#CBBEA8" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">0</text>
+            <line x1="46" y1="160.8" x2="350" y2="160.8" stroke="rgba(248,242,227,.14)" stroke-width="1"/>
+            <text x="38" y="164.3" text-anchor="end" fill="#CBBEA8" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">10</text>
+            <line x1="46" y1="81.5" x2="350" y2="81.5" stroke="rgba(248,242,227,.14)" stroke-width="1"/>
+            <text x="38" y="85.0" text-anchor="end" fill="#CBBEA8" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">20</text>
+            <line x1="46" y1="240" x2="350" y2="240" stroke="rgba(248,242,227,.45)" stroke-width="1"/>
+            <text x="46" y="18" fill="#D8B26B" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing=".06em">|ERROR| · RPM</text>
+            <rect x="56.3" y="98.7" width="13" height="141.3" fill="#B98A42"/>
+            <rect x="73.3" y="229.1" width="13" height="10.9" fill="#F8F2E3"/>
+            <text x="71.3" y="263" text-anchor="middle" fill="#D8B26B" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">2800</text>
+            <rect x="107.0" y="91.0" width="13" height="149.0" fill="#B98A42"/>
+            <rect x="124.0" y="203.1" width="13" height="36.9" fill="#F8F2E3"/>
+            <text x="122.0" y="263" text-anchor="middle" fill="#D8B26B" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">3100</text>
+            <rect x="157.7" y="95.1" width="13" height="144.9" fill="#B98A42"/>
+            <rect x="174.7" y="230.1" width="13" height="9.9" fill="#F8F2E3"/>
+            <text x="172.7" y="263" text-anchor="middle" fill="#D8B26B" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">3400</text>
+            <rect x="208.3" y="48.8" width="13" height="191.2" fill="#B98A42"/>
+            <rect x="225.3" y="194.2" width="13" height="45.8" fill="#F8F2E3"/>
+            <text x="223.3" y="263" text-anchor="middle" fill="#D8B26B" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">3700</text>
+            <rect x="259.0" y="157.0" width="13" height="83.0" fill="#B98A42"/>
+            <rect x="276.0" y="224.6" width="13" height="15.4" fill="#F8F2E3"/>
+            <text x="274.0" y="263" text-anchor="middle" fill="#D8B26B" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">4000</text>
+            <rect x="309.7" y="154.3" width="13" height="85.7" fill="#B98A42"/>
+            <rect x="326.7" y="221.6" width="13" height="18.4" fill="#F8F2E3"/>
+            <text x="324.7" y="263" text-anchor="middle" fill="#D8B26B" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">4200</text>
+            <text x="198.0" y="292" text-anchor="middle" fill="#CBBEA8" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing=".06em">TARGET · RPM</text>
+          </svg>
+          <details class="chart-data">
+            <summary>数据表 / Data</summary>
+            <div class="data-scroll">
+              <table>
+                <caption>绝对稳态误差 |target − filtered|，单位 RPM；无球、静态、约 12.6 V。</caption>
+                <thead>
+                  <tr><th scope="col">目标 RPM</th><th scope="col">旧前馈（第一轮）</th><th scope="col">生产 kS/kV（第三轮）</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>2800</td><td>17.83</td><td>1.37</td></tr>
+                  <tr><td>3100</td><td>18.80</td><td>4.66</td></tr>
+                  <tr><td>3400</td><td>18.29</td><td>1.25</td></tr>
+                  <tr><td>3700</td><td>24.13</td><td>5.78</td></tr>
+                  <tr><td>4000</td><td>10.47</td><td>1.95</td></tr>
+                  <tr><td>4200</td><td>10.82</td><td>2.32</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <figcaption>
+            <strong>Fig. 02</strong> — 无球、静态、约 12.6 V；每点 3 s 稳定 + 4 s 采样，n = 37–38。旧前馈取 12-16 第一轮，生产控制律取应用新参数后的第三轮。数据见
+            <a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/FtcRobotController/tools/tuner/data/static-sweep-2026-12-16T11-34-35-105Z.json" target="_blank" rel="noopener">static-sweep JSON ↗</a>
+            与
+            <a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/FtcRobotController/reports/tuning.md" target="_blank" rel="noopener">tuning.md ↗</a>。
+          </figcaption>
+        </figure>
+
+        <aside class="evidence-aside reveal">
+          <div class="big-stat">
+            <span class="label">Max static error · 2800–4200 RPM</span>
+            <div class="value">5.8<small>RPM</small></div>
+            <p>旧前馈的首轮最大误差为 24.1 RPM；3425 RPM 单点复核为 −1.15 RPM。</p>
+          </div>
+          <div class="formula">
+            <span class="formula-label">Production control law</span>
+            <code>power = clamp(scale · (k<sub>S</sub> + k<sub>V</sub>·target + k<sub>P</sub>·error), −0.1, 1.0)</code>
+            <code>scale = clamp(V<sub>REF</sub> / V<sub>bus</sub>, 0.85, 1.15)</code>
+          </div>
+          <ul class="facts">
+            <li>kS 0.07495 · kV 1.6054 × 10<sup>−4</sup> · kP 1.0 × 10<sup>−3</sup></li>
+            <li>两轮都使用同一套静态流程；kP 保持 1.0 × 10<sup>−3</sup>，V_REF = 12.1。</li>
+            <li>旧 ShooterBasic 的 kF/kP 与生产 kS/kV 是两套参数，不能混用。</li>
+            <li>RPM 按 TICKS_PER_REV = 28 换算；该刻度尚未独立实测。</li>
+            <li>测试电压只在约 12.6 V 附近；更高或更低电压未验证。</li>
+          </ul>
+          <p class="source-links">
+            <a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/FtcRobotController/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/ShooterSubsystem.java" target="_blank" rel="noopener">读取控制源码 ↗</a>
+            <a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/FtcRobotController/reports/log/2026-12-16.md" target="_blank" rel="noopener">12-16 调参日志 ↗</a>
+            <a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/FtcRobotController/tools/tuner/README.md" target="_blank" rel="noopener">PC 调参工具 ↗</a>
+          </p>
+        </aside>
+      </div>
+
+      <div class="evidence-note reveal">
+        <span class="note-label">Still open</span>
+        <div>
+          <p>这张图只证明无球静态：动态喂球、13 V 以上电压、位置表，以及三套自动路线都还没有数据。静态均值不等于比赛性能。</p>
+          <p class="source-links">
+            <a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/FtcRobotController/reports/STATUS.md" target="_blank" rel="noopener">STATUS ↗</a>
+            <a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/docs/PID%E8%87%AA%E5%8A%A8%E6%95%B4%E5%AE%9A%E6%8A%A5%E5%91%8A.md" target="_blank" rel="noopener">PID 报告（历史对象：ShooterBasic）↗</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section curriculum" id="curriculum" aria-labelledby="curriculum-title">
+    <div class="wrap">
+      <p class="section-label"><span class="num">03</span><span>Curriculum</span></p>
+      <div class="curriculum-head reveal">
+        <h2 id="curriculum-title">一门从代码里<br>长出来的课。</h2>
+        <p class="section-intro">12 章不是 API 词典。技术章节从本仓库的代码出发，给出概念、设计取舍、常见错误和验收问题；时间不多的人可以先看大多数技术章节的“先看结论”，再回到代码。</p>
+      </div>
+      <div class="curriculum-grid">
+        <ol class="arcs reveal">
+          <li class="arc">
+            <span class="arc-num">01—02</span>
+            <div>
+              <h3>先读懂一个 OpMode</h3>
+              <p>生命周期、hardwareMap、Robot 组合根、gogogo 的主循环与边沿检测。</p>
+            </div>
+          </li>
+          <li class="arc">
+            <span class="arc-num">03—05</span>
+            <div>
+              <h3>再把机器控制对</h3>
+              <p>麦轮与 Pinpoint；吸球、云台、铲子的状态与安全；飞轮 kS/kV、模型辨识与电压补偿。</p>
+            </div>
+          </li>
+          <li class="arc">
+            <span class="arc-num">06—08</span>
+            <div>
+              <h3>让它自己走，并留下证据</h3>
+              <p>Pedro 3 与三级自动；Dashboard / WebSocket 自动整定；日志、回滚和比赛前检查。</p>
+            </div>
+          </li>
+          <li class="arc">
+            <span class="arc-num">09—12</span>
+            <div>
+              <h3>看得更远，也把边界说清楚</h3>
+              <p>视觉与 SOTM 研究；完整风险清单；四周练习；术语表和延伸资料。</p>
+            </div>
+          </li>
+        </ol>
+        <figure class="course-figure reveal">
+          <div class="photo-plate">
+            <img src="creative/media/robot-top.jpg" width="1706" height="1279" alt="FTC 20106 机器人的俯视图：吸球、云台、双飞轮与线束。" loading="lazy" decoding="async">
+          </div>
+          <figcaption><span class="fig">Fig. 03</span><span>俯视：吸球、云台、双飞轮与线束。读程序时，硬件是另一半证据。</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="course-summary reveal">
+        <div>
+          <h3>读完之后你能够</h3>
+          <ul>
+            <li>追完 gogogo 的一圈调用顺序，并指出为什么这样排序；</li>
+            <li>解释 kS/kV、电压补偿与旧 kF 的差异；</li>
+            <li>判断一条结论是静态还是动态、测过还是没测。</li>
+          </ul>
+        </div>
+        <dl class="course-facts">
+          <div><dt>路径</dt><dd>12 章 + 附录 A；多数技术章节含“先看结论”</dd></div>
+          <div><dt>时间</dt><dd>4 周 × 6–8 小时，可按第 11 章拆开</dd></div>
+          <div><dt>门槛</dt><dd>零 FTC 基础；需要读写基本 Java</dd></div>
+          <div><dt>机器人</dt><dd>前 8 章大部分可离线完成</dd></div>
+        </dl>
+      </div>
+      <div class="section-actions">
+        <a class="btn btn--primary" href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/LEARN.md" target="_blank" rel="noopener">打开课程地图 <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/learn/11-%E7%BB%83%E4%B9%A0%E6%B5%8B%E9%AA%8C%E4%B8%8E%E5%9B%9B%E5%91%A8%E8%B7%AF%E7%BA%BF.md" target="_blank" rel="noopener">四周路线与练习 <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band routes" id="routes" aria-labelledby="routes-title">
+    <div class="wrap">
+      <p class="section-label"><span class="num">04</span><span>Routes</span></p>
+      <h2 id="routes-title">先选一条路，再开始读。</h2>
+      <div class="routes-grid">
+        <div class="reveal">
+          <h3 class="route-head">By time · 按时间</h3>
+          <ol class="route-list">
+            <li>
+              <span class="route-key">5 min</span>
+              <div class="route-body"><a href="#overview">这一页的“边界”</a><p>看完三行现状，再决定是否继续。</p></div>
+            </li>
+            <li>
+              <span class="route-key">30 min</span>
+              <div class="route-body"><a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/learn/05-%E9%A3%9E%E8%BD%AE%E9%80%9F%E5%BA%A6%E7%8E%AF-%E4%BB%8E%E6%A8%A1%E5%9E%8B%E8%BE%A8%E8%AF%86%E5%88%B0kS-kV%E4%B8%8E%E7%94%B5%E5%8E%8B%E8%A1%A5%E5%81%BF.md" target="_blank" rel="noopener">第 5 章 · 飞轮速度环</a>，以及 <a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/learn/10-%E5%B7%B2%E7%9F%A5%E4%B8%8D%E8%B6%B3%E9%A3%8E%E9%99%A9%E4%B8%8E%E4%B8%8B%E4%B8%80%E6%AD%A5.md" target="_blank" rel="noopener">第 10 章 · 已知不足</a><p>看最强结果，也看它在哪里结束。</p></div>
+            </li>
+            <li>
+              <span class="route-key">4 weeks</span>
+              <div class="route-body"><a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/learn/11-%E7%BB%83%E4%B9%A0%E6%B5%8B%E9%AA%8C%E4%B8%8E%E5%9B%9B%E5%91%A8%E8%B7%AF%E7%BA%BF.md" target="_blank" rel="noopener">第 11 章 · 四周路线</a><p>12 章加练习，按周推进。</p></div>
+            </li>
+          </ol>
+        </div>
+        <div class="reveal">
+          <h3 class="route-head">By role · 按角色</h3>
+          <ol class="route-list">
+            <li>
+              <span class="route-key">新队员</span>
+              <div class="route-body"><a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/learn/01-FTC%E7%A8%8B%E5%BA%8F%E5%85%A8%E6%99%AF%E4%B8%8E%E8%BF%90%E8%A1%8C%E5%8E%9F%E7%90%86.md" target="_blank" rel="noopener">第 1 章</a> → 四周路线<p>从程序如何运行开始。</p></div>
+            </li>
+            <li>
+              <span class="route-key">FTC 程序员</span>
+              <div class="route-body"><a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/FtcRobotController/reports/tuning.md" target="_blank" rel="noopener">tuning.md</a> → 第 5/6 章<p>直接核对控制律、自动结构与数据条件。</p></div>
+            </li>
+            <li>
+              <span class="route-key">教练 / 评委</span>
+              <div class="route-body"><a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/learn/10-%E5%B7%B2%E7%9F%A5%E4%B8%8D%E8%B6%B3%E9%A3%8E%E9%99%A9%E4%B8%8E%E4%B8%8B%E4%B8%80%E6%AD%A5.md" target="_blank" rel="noopener">第 10 章风险</a> → <a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/FtcRobotController/reports/STATUS.md" target="_blank" rel="noopener">STATUS</a> → <a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/learn/11-%E7%BB%83%E4%B9%A0%E6%B5%8B%E9%AA%8C%E4%B8%8E%E5%9B%9B%E5%91%A8%E8%B7%AF%E7%BA%BF.md" target="_blank" rel="noopener">第 11 章</a><p>先看边界，再看如何排课。</p></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+      <p class="source-rule"><strong>Source priority</strong><span>STATUS / tuning / 最新日志 → 代码 → 历史快照 → 外部研究。规则以官方 Game Manual 为准。详见 <a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/READING-GUIDE.md" target="_blank" rel="noopener">阅读指引 ↗</a>。</span></p>
+    </div>
+  </section>
+
+  <section class="section further" id="further" aria-labelledby="further-title">
+    <div class="wrap">
+      <p class="section-label"><span class="num">05</span><span>Further reading</span></p>
+      <h2 id="further-title">研究不是实现，<br>但它改变问题。</h2>
+      <p class="further-intro">以下内容是研究结论与外部情报，用来说明设计约束与下一步，不冒充已经实现的功能。</p>
+
+      <div class="research-grid">
+        <div class="research-note reveal">
+          <span class="label">Vision · 31 public teams</span>
+          <p>对 31 支公开队伍的视觉方案做普查，拆出 R1–R5 五种角色。我们的研究判断是：BIOBUZZ 的 AprilTag 簇装在会翻转的 HIVE 上，不宜当全场绝对定位基准。</p>
+          <a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/research/vision/README.md" target="_blank" rel="noopener">视觉研究 ↗</a>
+        </div>
+        <div class="research-note reveal">
+          <span class="label">Shoot-on-the-move</span>
+          <p>移动射击不是“更快的 PID”，而是带时间戳的测量—解算—发射系统。距离、延迟与飞行时间必须一起对齐。</p>
+          <a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/research/aim/README.md" target="_blank" rel="noopener">移动自瞄研究 ↗</a>
+        </div>
+        <div class="research-note reveal">
+          <span class="label">External parameters</span>
+          <p>其他队的结构、参数和调参方法只作起点。电机、摩擦、电池与负载不同，所有数都要在 20106 上重测。</p>
+          <a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/research/FTC-%E7%BC%96%E7%A8%8B%E7%A0%94%E7%A9%B6%E6%80%BB%E6%8A%A5%E5%91%8A.md" target="_blank" rel="noopener">研究总报告 ↗</a>
+        </div>
+      </div>
+
+      <div class="materials" id="index">
+        <h3>全部资料</h3>
+        <div class="material-grid">
+          <div>
+            <p class="material-heading">Learn · 学习</p>
+            <ul class="material-list">
+              <li><a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/LEARN.md" target="_blank" rel="noopener">课程地图</a><span>12 章 + 附录 A；从这里开始</span></li>
+              <li><a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/learn/01-FTC%E7%A8%8B%E5%BA%8F%E5%85%A8%E6%99%AF%E4%B8%8E%E8%BF%90%E8%A1%8C%E5%8E%9F%E7%90%86.md" target="_blank" rel="noopener">第 1 章 · FTC 程序全景</a><span>45–70 分钟；先看结论</span></li>
+              <li><a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/learn/11-%E7%BB%83%E4%B9%A0%E6%B5%8B%E9%AA%8C%E4%B8%8E%E5%9B%9B%E5%91%A8%E8%B7%AF%E7%BA%BF.md" target="_blank" rel="noopener">四周学习路线与练习</a><span>进度、验收与 20 题</span></li>
+              <li><a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/learn/13-%E4%B8%80%E9%A1%B5%E9%80%9F%E6%9F%A5%E5%8D%A1%E4%B8%8E%E4%BB%A3%E7%A0%81%E5%9C%B0%E5%9B%BE.md" target="_blank" rel="noopener">一页速查卡</a><span>硬件表、公式与手柄</span></li>
+            </ul>
+          </div>
+          <div>
+            <p class="material-heading">Engineering · 工程</p>
+            <ul class="material-list">
+              <li><a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/README.md" target="_blank" rel="noopener">项目总览</a><span>状态、成果、结构与构建</span></li>
+              <li><a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/FtcRobotController/reports/STATUS.md" target="_blank" rel="noopener">STATUS 看板</a><span>当前事实的唯一权威</span></li>
+              <li><a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/FtcRobotController/reports/tuning.md" target="_blank" rel="noopener">tuning.md</a><span>所有上机调参数据</span></li>
+              <li><a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/FtcRobotController/reports/log/2026-12-16.md" target="_blank" rel="noopener">2026-12-16 日志</a><span>从旧模型到生产律</span></li>
+              <li><a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/docs/PID%E8%87%AA%E5%8A%A8%E6%95%B4%E5%AE%9A%E6%8A%A5%E5%91%8A.md" target="_blank" rel="noopener">PID 自动整定报告</a><span>方法完整；对象是旧 ShooterBasic</span></li>
+            </ul>
+          </div>
+          <div>
+            <p class="material-heading">Code &amp; tools · 代码与工具</p>
+            <ul class="material-list">
+              <li><a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/tree/main/ftc-20106/FtcRobotController/TeamCode/src/main/java/org/firstinspires/ftc/teamcode" target="_blank" rel="noopener">源码目录</a><span>Robot、gogogo 与各子系统</span></li>
+              <li><a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/FtcRobotController/README.md" target="_blank" rel="noopener">代码说明</a><span>构建、部署与代码结构</span></li>
+              <li><a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/docs/%E6%8A%80%E6%9C%AF%E6%A1%A3%E6%A1%88.md" target="_blank" rel="noopener">技术档案</a><span>硬件、OpMode、接线与风险</span></li>
+              <li><a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/tree/main/ftc-20106/FtcRobotController/tools/tuner" target="_blank" rel="noopener">PC 调参工具</a><span>WebSocket、扫点与阶跃</span></li>
+            </ul>
+          </div>
+          <div>
+            <p class="material-heading">Research &amp; more · 延伸</p>
+            <ul class="material-list">
+              <li><a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/research/README.md" target="_blank" rel="noopener">研究资料库</a><span>视觉、自瞄、机械与情报</span></li>
+              <li><a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/READING-GUIDE.md" target="_blank" rel="noopener">阅读指引</a><span>按时间与角色找资料</span></li>
+              <li><a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/learn/10-%E5%B7%B2%E7%9F%A5%E4%B8%8D%E8%B6%B3%E9%A3%8E%E9%99%A9%E4%B8%8E%E4%B8%8B%E4%B8%80%E6%AD%A5.md" target="_blank" rel="noopener">已知不足</a><span>完整未验证清单</span></li>
+              <li><a href="creative/%E5%88%9B%E6%84%8F%E6%89%8B%E5%86%8C.html" target="_blank" rel="noopener">APEX POLLINATOR 创意手册</a><span>非编程主线；本站直接打开</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-label">Open engineering archive</p>
+      <p class="footer-brand">20106 / HDKWA</p>
+      <p>FTC 20106 · Beijing Kaiwen Academy<br>BIOBUZZ 2026–27</p>
+    </div>
+    <div>
+      <p class="footer-label">Colophon</p>
+      <p>Type: Noto Serif SC · Newsreader · IBM Plex Mono（OFL）<br>Code state: 2026-12-17<br>Page: 2026-12-20</p>
+    </div>
+    <div>
+      <p class="footer-label">Elsewhere</p>
+      <p><a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/tree/main/ftc-20106" target="_blank" rel="noopener">GitHub ↗</a><br><a href="../">主站 · KEJU SIMULATOR ↗</a></p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>队伍代码 MIT · 文本（研究/课程/创意）CC BY 4.0 · 照片/视频保留所有权利 · 官方 SDK BSD-3-Clause-Clear。详见 <a href="https://github.com/fan18541181273-stack/fan18541181273-stack.github.io/blob/main/ftc-20106/docs/%E5%BC%80%E6%BA%90%E8%AF%B4%E6%98%8E.md" target="_blank" rel="noopener">开源说明</a>。<br>本项目不是 FIRST 官方项目；FIRST、FIRST Tech Challenge 与 BIOBUZZ 等名称归其各自所有者。</p>
+    <p><a href="#top">回到顶部 ↑</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var progress = document.getElementById('read-progress');
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav a[href^="#"]'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var ticking = false;
+
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - window.innerHeight;
+      if (progress) progress.style.width = (max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0) + '%';
+      var current = '';
+      for (var i = 0; i < sections.length; i++) {
+        if (sections[i].getBoundingClientRect().top <= 130) current = sections[i].id;
+        else break;
+      }
+      navLinks.forEach(function (a) {
+        a.classList.toggle('is-current', current && a.getAttribute('href') === '#' + current);
+      });
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  var reveal = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if (reduce || !('IntersectionObserver' in window)) {
+    reveal.forEach(function (el) { el.classList.add('is-visible'); });
+  } else {
+    reveal.forEach(function (el) { el.classList.add('will-reveal'); });
+    var observer = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -5% 0px' });
+    reveal.forEach(function (el) { observer.observe(el); });
+    window.setTimeout(function () {
+      reveal.forEach(function (el) { el.classList.add('is-visible'); });
+    }, 2500);
+  }
+})();
+</script>
 </body>
 </html>
